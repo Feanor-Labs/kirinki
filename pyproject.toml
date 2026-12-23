@@ -1,0 +1,71 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kirinki"
+version = "0.1.0"
+description = "Ultra-compact on-device speech recognition and disfluency-cleaning SDK for Apple Silicon Core ML and cross-platform runtimes."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Feanor Labs" }]
+requires-python = ">=3.10"
+keywords = [
+    "speech-to-text",
+    "asr",
+    "coreml",
+    "apple-silicon",
+    "neural-engine",
+    "on-device-ai",
+    "disfluency-removal",
+    "multilingual-asr",
+    "edge-ai",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Multimedia :: Sound/Audio :: Speech",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "numpy>=1.26.0",
+    "huggingface-hub>=0.25.0",
+]
+
+[project.optional-dependencies]
+coreml = [
+    "coremltools>=8.0",
+]
+transformers = [
+    "torch>=2.3.0",
+    "transformers>=5.27.0",
+    "soundfile>=0.12.0",
+]
+onnx = [
+    "onnxruntime>=1.18.0",
+    "soundfile>=0.12.0",
+]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[project.scripts]
+kirinki = "kirinki.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Feanor-Labs/kirinki"
+Repository = "https://github.com/Feanor-Labs/kirinki"
+"Hugging Face (Kirinki-110M)" = "https://huggingface.co/FeanorLabs/Kirinki-110M"
+"Hugging Face (Kirinki-Global)" = "https://huggingface.co/FeanorLabs/Kirinki-Global"
+"Live Demo" = "https://huggingface.co/spaces/FeanorLabs/Kirinki-110M-Demo"
+
+[tool.setuptools.packages.find]
+where = ["python"]
+
+[tool.pytest.ini_options]
+testpaths = ["python/tests"]

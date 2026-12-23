@@ -1,0 +1,2332 @@
+{
+  "measured_at_utc": "2026-12-18T07:47:05Z",
+  "methodology": "Fresh standalone Swift CoreML process per model/mode using Darwin Mach TASK_VM_INFO (phys_footprint, ledger_tag_neural_nofootprint, resident_size) sampled every 10ms across simultaneous load of all .mlmodelc components + 1 cold + 2 warm forward predictions.",
+  "results": [
+    {
+      "slug": "kirinki_full_stack",
+      "label": "Kirinki-110M + Edit-14M (Core ML lut4/lut6)",
+      "vendor": "Feanor Labs",
+      "repo": "mgrev/Kirinki-110M",
+      "disk_mb": 79.64,
+      "ane_cold": {
+        "afterInfer": {
+          "neuralNoFootprintMB": 94.06,
+          "physFootprintMB": 24.59,
+          "residentMB": 46.69
+        },
+        "afterLoad": {
+          "neuralNoFootprintMB": 75.53,
+          "physFootprintMB": 23.27,
+          "residentMB": 31.97
+        },
+        "baseline": {
+          "neuralNoFootprintMB": 0,
+          "physFootprintMB": 1.64,
+          "residentMB": 5.67
+        },
+        "components": [
+          {
+            "coldInferMs": 22.22,
+            "diskMB": 67.67,
+            "loadMs": 137.8,
+            "name": "Preprocessor.mlmodelc",
+            "warmInferMs": 11.96
+          },
+          {
+            "coldInferMs": 13.61,
+            "diskMB": 3.78,
+            "loadMs": 18.3,
+            "name": "Decoder.mlmodelc",
+            "warmInferMs": 0.19
+          },
+          {
+            "coldInferMs": 4.84,
+            "diskMB": 1.35,
+            "loadMs": 16.7,
+            "name": "JointDecision.mlmodelc",
+            "warmInferMs": 0.16
+          },
+          {
+            "coldInferMs": 3.32,
+            "diskMB": 6.84,
+            "loadMs": 28.3,
+            "name": "KirinkiEdit.mlmodelc",
+            "warmInferMs": 1.29
+          }
+        ],
+        "computeUnits": "ane",
+        "diskMB": 79.64,
+        "label": "Kirinki-110M + Edit-14M (Core ML lut4/lut6)",
+        "peakNeuralNoFootprintMB": 94.06,
+        "peakPhysFootprintMB": 27.38,
+        "peakResidentMB": 46.69,
+        "totalLoadMs": 204.3
+      },
+      "ane_warm": {
+        "afterInfer": {
+          "neuralNoFootprintMB": 94.06,
+          "physFootprintMB": 24.52,
+          "residentMB": 46.61
+        },
+        "afterLoad": {
+          "neuralNoFootprintMB": 75.53,
+          "physFootprintMB": 23.22,
+          "residentMB": 31.92
+        },
+        "baseline": {
+          "neuralNoFootprintMB": 0,
+          "physFootprintMB": 1.64,
+          "residentMB": 5.67
+        },
+        "components": [
+          {
+            "coldInferMs": 13.39,
+            "diskMB": 67.67,
+            "loadMs": 59.6,
+            "name": "Preprocessor.mlmodelc",
+            "warmInferMs": 11.11
+          },
+          {
+            "coldInferMs": 0.68,
+            "diskMB": 3.78,
+            "loadMs": 7.4,
+            "name": "Decoder.mlmodelc",
+            "warmInferMs": 0.13
+          },
+          {
+            "coldInferMs": 0.31,
+            "diskMB": 1.35,
+            "loadMs": 6.3,
+            "name": "JointDecision.mlmodelc",
+            "warmInferMs": 0.11
+          },
+          {
+            "coldInferMs": 1.65,
+            "diskMB": 6.84,
+            "loadMs": 20,
+            "name": "KirinkiEdit.mlmodelc",
+            "warmInferMs": 1.28
+          }
+        ],
+        "computeUnits": "ane",
+        "diskMB": 79.64,
+        "label": "Kirinki-110M + Edit-14M (Core ML lut4/lut6)",
+        "peakNeuralNoFootprintMB": 94.06,
+        "peakPhysFootprintMB": 27.3,
+        "peakResidentMB": 46.61,
+        "totalLoadMs": 95.6
+      },
+      "cpu_only": {
+        "afterInfer": {
+          "neuralNoFootprintMB": 0,
+          "physFootprintMB": 5.67,
+          "residentMB": 281.53
+        },
+        "afterLoad": {
+          "neuralNoFootprintMB": 0,
+          "physFootprintMB": 3.69,
+          "residentMB": 10.83
+        },
+        "baseline": {
+          "neuralNoFootprintMB": 0,
+          "physFootprintMB": 1.64,
+          "residentMB": 5.67
+        },
+        "components": [
+          {
+            "coldInferMs": 565.95,
+            "diskMB": 67.67,
+            "loadMs": 7.5,
+            "name": "Preprocessor.mlmodelc",
+            "warmInferMs": 34.64
+          },
+          {
+            "coldInferMs": 15.21,
+            "diskMB": 3.78,
+            "loadMs": 0.9,
+            "name": "Decoder.mlmodelc",
+            "warmInferMs": 0.18
+          },
+          {
+            "coldInferMs": 4.87,
+            "diskMB": 1.35,
+            "loadMs": 0.6,
+            "name": "JointDecision.mlmodelc",
+            "warmInferMs": 0.11
+          },
+          {
+            "coldInferMs": 37.03,
+            "diskMB": 6.84,
+            "loadMs": 0.7,
+            "name": "KirinkiEdit.mlmodelc",
+            "warmInferMs": 2.93
+          }
+        ],
+        "computeUnits": "cpu",
+        "diskMB": 79.64,
+        "label": "Kirinki-110M + Edit-14M (Core ML lut4/lut6)",
+        "peakNeuralNoFootprintMB": 0,
+        "peakPhysFootprintMB": 39.25,
+        "peakResidentMB": 281.53,
+        "totalLoadMs": 11.4
+      }
+    },
+    {
+      "slug": "kirinki_asr_only",
+      "label": "Kirinki-110M ASR only (Core ML lut4/lut6)",
+      "vendor": "Feanor Labs",
+      "repo": "mgrev/Kirinki-110M",
+      "disk_mb": 72.8,
+      "ane_cold": {
+        "afterInfer": {
+          "neuralNoFootprintMB": 88.89,
+          "physFootprintMB": 24.19,
+          "residentMB": 45.98
+        },
+        "afterLoad": {
+          "neuralNoFootprintMB": 70.55,
+          "physFootprintMB": 22.97,
+          "residentMB": 31.66
+        },
+        "baseline": {
+          "neuralNoFootprintMB": 0,
+          "physFootprintMB": 1.64,
+          "residentMB": 5.67
+        },
+        "components": [
+          {
+            "coldInferMs": 13.54,
+            "diskMB": 67.67,
+            "loadMs": 61.2,
+            "name": "Preprocessor.mlmodelc",
+            "warmInferMs": 10.85
+          },
+          {
+            "coldInferMs": 0.71,
+            "diskMB": 3.78,
+            "loadMs": 6.6,
+            "name": "Decoder.mlmodelc",
+            "warmInferMs": 0.15
+          },
+          {
+            "coldInferMs": 0.32,
+            "diskMB": 1.35,
+            "loadMs": 6.2,
+            "name": "JointDecision.mlmodelc",
+            "warmInferMs": 0.14
+          }
+        ],
+        "computeUnits": "ane",
+        "diskMB": 72.8,
+        "label": "Kirinki-110M ASR only (Core ML lut4/lut6)",
+        "peakNeuralNoFootprintMB": 88.89,
+        "peakPhysFootprintMB": 27.11,
+        "peakResidentMB": 45.98,
+        "totalLoadMs": 75.8
+      },
+      "ane_warm": {
+        "afterInfer": {
+          "neuralNoFootprintMB": 88.89,
+          "physFootprintMB": 24.13,
+          "residentMB": 45.94
+        },
+        "afterLoad": {
+          "neuralNoFootprintMB": 70.55,
+          "physFootprintMB": 22.94,
+          "residentMB": 31.64
+        },
+        "baseline": {
+          "neuralNoFootprintMB": 0,
+          "physFootprintMB": 1.64,
+          "residentMB": 5.67
+        },
+        "components": [
+          {
+            "coldInferMs": 13.52,
+            "diskMB": 67.67,
+            "loadMs": 59.8,
+            "name": "Preprocessor.mlmodelc",
+            "warmInferMs": 10.85
+          },
+          {
+            "coldInferMs": 0.69,
+            "diskMB": 3.78,
+            "loadMs": 6.4,
+            "name": "Decoder.mlmodelc",
+            "warmInferMs": 0.14
+          },
+          {
+            "coldInferMs": 0.34,
+            "diskMB": 1.35,
+            "loadMs": 6.1,
+            "name": "JointDecision.mlmodelc",
+            "warmInferMs": 0.16
+          }
+        ],
+        "computeUnits": "ane",
+        "diskMB": 72.8,
+        "label": "Kirinki-110M ASR only (Core ML lut4/lut6)",
+        "peakNeuralNoFootprintMB": 88.89,
+        "peakPhysFootprintMB": 24.13,
+        "peakResidentMB": 45.94,
+        "totalLoadMs": 74
+      },
+      "cpu_only": {
+        "afterInfer": {
+          "neuralNoFootprintMB": 0,
+          "physFootprintMB": 5.5,
+          "residentMB": 262.27
+        },
+        "afterLoad": {
+          "neuralNoFootprintMB": 0,
+          "physFootprintMB": 3.52,
+          "residentMB": 10.59
+        },
+        "baseline": {
+          "neuralNoFootprintMB": 0,
+          "physFootprintMB": 1.64,
+          "residentMB": 5.67
+        },
+        "components": [
+          {
+            "coldInferMs": 45.17,
+            "diskMB": 67.67,
+            "loadMs": 5.8,
+            "name": "Preprocessor.mlmodelc",
+            "warmInferMs": 33.87
+          },
+          {
+            "coldInferMs": 0.71,
+            "diskMB": 3.78,
+            "loadMs": 0.4,
+            "name": "Decoder.mlmodelc",
+            "warmInferMs": 0.14
+          },
+          {
+            "coldInferMs": 0.31,
+            "diskMB": 1.35,
+            "loadMs": 0.3,
+            "name": "JointDecision.mlmodelc",
+            "warmInferMs": 0.13
+          }
+        ],
+        "computeUnits": "cpu",
+        "diskMB": 72.8,
+        "label": "Kirinki-110M ASR only (Core ML lut4/lut6)",
+        "peakNeuralNoFootprintMB": 0,
+        "peakPhysFootprintMB": 39.11,
+        "peakResidentMB": 262.27,
+        "totalLoadMs": 8.3
+      }
+    },
+    {
+      "slug": "whisper_tiny_en",
+      "label": "OpenAI Whisper tiny.en (Core ML FP16)",
+      "vendor": "OpenAI (WhisperKit)",
+      "repo": "argmaxinc/whisperkit-coreml",
+      "disk_mb": 73.07,
+      "ane_cold": {
+        "afterInfer": {
+          "neuralNoFootprintMB": 79.98,
+          "physFootprintMB": 62.72,
+          "residentMB": 35.78
+        },
+        "afterLoad": {
+          "neuralNoFootprintMB": 72.28,
+          "physFootprintMB": 48.81,
+          "residentMB": 25.52
+        },
+        "baseline": {
+          "neuralNoFootprintMB": 0,
+          "physFootprintMB": 1.64,
+          "residentMB": 5.67
+        },
+        "components": [
+          {
+            "coldInferMs": 20.79,
+            "diskMB": 0.35,
+            "loadMs": 533.8,
+            "name": "MelSpectrogram.mlmodelc",
+            "warmInferMs": 1.59
+          },
+          {
+            "coldInferMs": 9.64,
+            "diskMB": 16.01,
+            "loadMs": 4037.5,
+            "name": "AudioEncoder.mlmodelc",
+            "warmInferMs": 7.83
+          },
+          {
+            "coldInferMs": 5.98,
+            "diskMB": 56.71,
+            "loadMs": 1555.6,
+            "name": "TextDecoder.mlmodelc",
+            "warmInferMs": 2.03
+          }
+        ],
+        "computeUnits": "ane",
+        "diskMB": 73.07,
+        "label": "OpenAI Whisper tiny.en (Core ML FP16)",
+        "peakNeuralNoFootprintMB": 79.98,
+        "peakPhysFootprintMB": 152.19,
+        "peakResidentMB": 159.69,
+        "totalLoadMs": 6128.7
+      },
+      "ane_warm": {
+        "afterInfer": {
+          "neuralNoFootprintMB": 79.98,
+          "physFootprintMB": 26.03,
+          "residentMB": 36.97
+        },
+        "afterLoad": {
+          "neuralNoFootprintMB": 72.28,
+          "physFootprintMB": 12.45,
+          "residentMB": 20.66
+        },
+        "baseline": {
+          "neuralNoFootprintMB": 0,
+          "physFootprintMB": 1.63,
+          "residentMB": 5.67
+        },
+        "components": [
+          {
+            "coldInferMs": 2.54,
+            "diskMB": 0.35,
+            "loadMs": 25.2,
+            "name": "MelSpectrogram.mlmodelc",
+            "warmInferMs": 1.33
+          },
+          {
+            "coldInferMs": 9.79,
+            "diskMB": 16.01,
+            "loadMs": 29.5,
+            "name": "AudioEncoder.mlmodelc",
+            "warmInferMs": 8.15
+          },
+          {
+            "coldInferMs": 3.67,
+            "diskMB": 56.71,
+            "loadMs": 18.1,
+            "name": "TextDecoder.mlmodelc",
+            "warmInferMs": 2.03
+          }
+        ],
+        "computeUnits": "ane",
+        "diskMB": 73.07,
+        "label": "OpenAI Whisper tiny.en (Core ML FP16)",
+        "peakNeuralNoFootprintMB": 79.98,
+        "peakPhysFootprintMB": 26.03,
+        "peakResidentMB": 36.97,
+        "totalLoadMs": 77.7
+      },
+      "cpu_only": {
+        "afterInfer": {
+          "neuralNoFootprintMB": 0,
+          "physFootprintMB": 24.75,
+          "residentMB": 113.73
+        },
+        "afterLoad": {
+          "neuralNoFootprintMB": 0,
+          "physFootprintMB": 18.73,
+          "residentMB": 26.2
+        },
+        "baseline": {
+          "neuralNoFootprintMB": 0,
+          "physFootprintMB": 1.64,
+          "residentMB": 5.67
+        },
+        "components": [
+          {
+            "coldInferMs": 2.55,
+            "diskMB": 0.35,
+            "loadMs": 31.2,
+            "name": "MelSpectrogram.mlmodelc",
+            "warmInferMs": 1.47
+          },
+          {
+            "coldInferMs": 34.17,
+            "diskMB": 16.01,
+            "loadMs": 161.2,
+            "name": "AudioEncoder.mlmodelc",
+            "warmInferMs": 26.78
+          },
+          {
+            "coldInferMs": 5.26,
+            "diskMB": 56.71,
+            "loadMs": 104.5,
+            "name": "TextDecoder.mlmodelc",
+            "warmInferMs": 2.83
+          }
+        ],
+        "computeUnits": "cpu",
+        "diskMB": 73.07,
+        "label": "OpenAI Whisper tiny.en (Core ML FP16)",
+        "peakNeuralNoFootprintMB": 0,
+        "peakPhysFootprintMB": 28.19,
+        "peakResidentMB": 141.41,
+        "totalLoadMs": 298.7
+      }
+    },
+    {
+      "slug": "whisper_base_en",
+      "label": "OpenAI Whisper base.en (Core ML FP16)",
+      "vendor": "OpenAI (WhisperKit)",
+      "repo": "argmaxinc/whisperkit-coreml",
+      "disk_mb": 139.91,
+      "ane_cold": {
+        "afterInfer": {
+          "neuralNoFootprintMB": 149.25,
+          "physFootprintMB": 41.13,
+          "residentMB": 76.03
+        },
+        "afterLoad": {
+          "neuralNoFootprintMB": 138.97,
+          "physFootprintMB": 25.75,
+          "residentMB": 58.52
+        },
+        "baseline": {
+          "neuralNoFootprintMB": 0,
+          "physFootprintMB": 1.64,
+          "residentMB": 5.67
+        },
+        "components": [
+          {
+            "coldInferMs": 2.56,
+            "diskMB": 0.35,
+            "loadMs": 441.8,
+            "name": "MelSpectrogram.mlmodelc",
+            "warmInferMs": 1.36
+          },
+          {
+            "coldInferMs": 17.51,
+            "diskMB": 39.91,
+            "loadMs": 6580.1,
+            "name": "AudioEncoder.mlmodelc",
+            "warmInferMs": 16.44
+          },
+          {
+            "coldInferMs": 5.72,
+            "diskMB": 99.65,
+            "loadMs": 1238.7,
+            "name": "TextDecoder.mlmodelc",
+            "warmInferMs": 3.31
+          }
+        ],
+        "computeUnits": "ane",
+        "diskMB": 139.91,
+        "label": "OpenAI Whisper base.en (Core ML FP16)",
+        "peakNeuralNoFootprintMB": 149.25,
+        "peakPhysFootprintMB": 152.78,
+        "peakResidentMB": 161.56,
+        "totalLoadMs": 8262.9
+      },
+      "ane_warm": {
+        "afterInfer": {
+          "neuralNoFootprintMB": 149.25,
+          "physFootprintMB": 32.25,
+          "residentMB": 81.05
+        },
+        "afterLoad": {
+          "neuralNoFootprintMB": 138.97,
+          "physFootprintMB": 17.58,
+          "residentMB": 64.28
+        },
+        "baseline": {
+          "neuralNoFootprintMB": 0,
+          "physFootprintMB": 1.64,
+          "residentMB": 5.67
+        },
+        "components": [
+          {
+            "coldInferMs": 2.64,
+            "diskMB": 0.35,
+            "loadMs": 422.2,
+            "name": "MelSpectrogram.mlmodelc",
+            "warmInferMs": 1.42
+          },
+          {
+            "coldInferMs": 17.54,
+            "diskMB": 39.91,
+            "loadMs": 5903.5,
+            "name": "AudioEncoder.mlmodelc",
+            "warmInferMs": 15.81
+          },
+          {
+            "coldInferMs": 5.65,
+            "diskMB": 99.65,
+            "loadMs": 26.1,
+            "name": "TextDecoder.mlmodelc",
+            "warmInferMs": 3.32
+          }
+        ],
+        "computeUnits": "ane",
+        "diskMB": 139.91,
+        "label": "OpenAI Whisper base.en (Core ML FP16)",
+        "peakNeuralNoFootprintMB": 149.25,
+        "peakPhysFootprintMB": 150.06,
+        "peakResidentMB": 157.58,
+        "totalLoadMs": 6353.5
+      },
+      "cpu_only": {
+        "afterInfer": {
+          "neuralNoFootprintMB": 0,
+          "physFootprintMB": 35.34,
+          "residentMB": 198.09
+        },
+        "afterLoad": {
+          "neuralNoFootprintMB": 0,
+          "physFootprintMB": 29.47,
+          "residentMB": 37.03
+        },
+        "baseline": {
+          "neuralNoFootprintMB": 0,
+          "physFootprintMB": 1.64,
+          "residentMB": 5.67
+        },
+        "components": [
+          {
+            "coldInferMs": 2.32,
+            "diskMB": 0.35,
+            "loadMs": 33.8,
+            "name": "MelSpectrogram.mlmodelc",
+            "warmInferMs": 1.38
+          },
+          {
+            "coldInferMs": 61.93,
+            "diskMB": 39.91,
+            "loadMs": 252.1,
+            "name": "AudioEncoder.mlmodelc",
+            "warmInferMs": 57.79
+          },
+          {
+            "coldInferMs": 8.59,
+            "diskMB": 99.65,
+            "loadMs": 182.1,
+            "name": "TextDecoder.mlmodelc",
+            "warmInferMs": 5.36
+          }
+        ],
+        "computeUnits": "cpu",
+        "diskMB": 139.91,
+        "label": "OpenAI Whisper base.en (Core ML FP16)",
+        "peakNeuralNoFootprintMB": 0,
+        "peakPhysFootprintMB": 41.56,
+        "peakResidentMB": 241.69,
+        "totalLoadMs": 469.9
+      }
+    },
+    {
+      "slug": "whisper_small_en",
+      "label": "OpenAI Whisper small.en (Core ML FP16)",
+      "vendor": "OpenAI (WhisperKit)",
+      "repo": "argmaxinc/whisperkit-coreml",
+      "disk_mb": 463.97,
+      "ane_cold": {
+        "afterInfer": {
+          "neuralNoFootprintMB": 480.38,
+          "physFootprintMB": 88.13,
+          "residentMB": 119.38
+        },
+        "afterLoad": {
+          "neuralNoFootprintMB": 462.77,
+          "physFootprintMB": 60.41,
+          "residentMB": 90.84
+        },
+        "baseline": {
+          "neuralNoFootprintMB": 0,
+          "physFootprintMB": 1.64,
+          "residentMB": 5.67
+        },
+        "components": [
+          {
+            "coldInferMs": 8.86,
+            "diskMB": 0.35,
+            "loadMs": 519.5,
+            "name": "MelSpectrogram.mlmodelc",
+            "warmInferMs": 1.96
+          },
+          {
+            "coldInferMs": 59.04,
+            "diskMB": 169.87,
+            "loadMs": 36609.5,
+            "name": "AudioEncoder.mlmodelc",
+            "warmInferMs": 55.5
+          },
+          {
+            "coldInferMs": 14.99,
+            "diskMB": 293.75,
+            "loadMs": 3698,
+            "name": "TextDecoder.mlmodelc",
+            "warmInferMs": 10.01
+          }
+        ],
+        "computeUnits": "ane",
+        "diskMB": 463.97,
+        "label": "OpenAI Whisper small.en (Core ML FP16)",
+        "peakNeuralNoFootprintMB": 480.38,
+        "peakPhysFootprintMB": 152.42,
+        "peakResidentMB": 383.8,
+        "totalLoadMs": 40829.8
+      },
+      "ane_warm": {
+        "afterInfer": {
+          "neuralNoFootprintMB": 480.38,
+          "physFootprintMB": 110.55,
+          "residentMB": 103.39
+        },
+        "afterLoad": {
+          "neuralNoFootprintMB": 462.77,
+          "physFootprintMB": 86.8,
+          "residentMB": 77.81
+        },
+        "baseline": {
+          "neuralNoFootprintMB": 0,
+          "physFootprintMB": 1.64,
+          "residentMB": 5.67
+        },
+        "components": [
+          {
+            "coldInferMs": 2.64,
+            "diskMB": 0.35,
+            "loadMs": 432.1,
+            "name": "MelSpectrogram.mlmodelc",
+            "warmInferMs": 1.45
+          },
+          {
+            "coldInferMs": 57.98,
+            "diskMB": 169.87,
+            "loadMs": 17575.7,
+            "name": "AudioEncoder.mlmodelc",
+            "warmInferMs": 54.63
+          },
+          {
+            "coldInferMs": 15.13,
+            "diskMB": 293.75,
+            "loadMs": 3344.5,
+            "name": "TextDecoder.mlmodelc",
+            "warmInferMs": 9.81
+          }
+        ],
+        "computeUnits": "ane",
+        "diskMB": 463.97,
+        "label": "OpenAI Whisper small.en (Core ML FP16)",
+        "peakNeuralNoFootprintMB": 480.38,
+        "peakPhysFootprintMB": 152.36,
+        "peakResidentMB": 385.63,
+        "totalLoadMs": 21355.4
+      },
+      "cpu_only": {
+        "afterInfer": {
+          "neuralNoFootprintMB": 0,
+          "physFootprintMB": 41.08,
+          "residentMB": 575
+        },
+        "afterLoad": {
+          "neuralNoFootprintMB": 0,
+          "physFootprintMB": 31.61,
+          "residentMB": 81.23
+        },
+        "baseline": {
+          "neuralNoFootprintMB": 0,
+          "physFootprintMB": 1.64,
+          "residentMB": 5.67
+        },
+        "components": [
+          {
+            "coldInferMs": 2.44,
+            "diskMB": 0.35,
+            "loadMs": 23.6,
+            "name": "MelSpectrogram.mlmodelc",
+            "warmInferMs": 1.38
+          },
+          {
+            "coldInferMs": 219.73,
+            "diskMB": 169.87,
+            "loadMs": 923.3,
+            "name": "AudioEncoder.mlmodelc",
+            "warmInferMs": 202.2
+          },
+          {
+            "coldInferMs": 32.18,
+            "diskMB": 293.75,
+            "loadMs": 509.8,
+            "name": "TextDecoder.mlmodelc",
+            "warmInferMs": 20.34
+          }
+        ],
+        "computeUnits": "cpu",
+        "diskMB": 463.97,
+        "label": "OpenAI Whisper small.en (Core ML FP16)",
+        "peakNeuralNoFootprintMB": 0,
+        "peakPhysFootprintMB": 49.63,
+        "peakResidentMB": 694.52,
+        "totalLoadMs": 1458.4
+      }
+    },
+    {
+      "slug": "parakeet_0_6b_v3",
+      "label": "NVIDIA Parakeet TDT 0.6B v3 (Core ML FP16)",
+      "vendor": "NVIDIA",
+      "repo": "FluidInference/parakeet-tdt-0.6b-v3-coreml",
+      "disk_mb": 460.58,
+      "ane_cold": {
+        "afterInfer": {
+          "neuralNoFootprintMB": 467.77,
+          "physFootprintMB": 68.39,
+          "residentMB": 90.48
+        },
+        "afterLoad": {
+          "neuralNoFootprintMB": 438.42,
+          "physFootprintMB": 64.38,
+          "residentMB": 58.06
+        },
+        "baseline": {
+          "neuralNoFootprintMB": 0,
+          "physFootprintMB": 1.64,
+          "residentMB": 5.67
+        },
+        "components": [
+          {
+            "coldInferMs": 4.18,
+            "diskMB": 0.5,
+            "loadMs": 209.1,
+            "name": "Preprocessor.mlmodelc",
+            "warmInferMs": 1.52
+          },
+          {
+            "coldInferMs": 42.17,
+            "diskMB": 425.48,
+            "loadMs": 15196.8,
+            "name": "Encoder.mlmodelc",
+            "warmInferMs": 27.92
+          },
+          {
+            "coldInferMs": 1.8,
+            "diskMB": 22.53,
+            "loadMs": 74.8,
+            "name": "Decoder.mlmodelc",
+            "warmInferMs": 0.24
+          },
+          {
+            "coldInferMs": 1.1,
+            "diskMB": 12.07,
+            "loadMs": 44.7,
+            "name": "JointDecision.mlmodelc",
+            "warmInferMs": 0.25
+          }
+        ],
+        "computeUnits": "ane",
+        "diskMB": 460.58,
+        "label": "NVIDIA Parakeet TDT 0.6B v3 (Core ML FP16)",
+        "peakNeuralNoFootprintMB": 467.77,
+        "peakPhysFootprintMB": 125.49,
+        "peakResidentMB": 503.06,
+        "totalLoadMs": 15527.9
+      },
+      "ane_warm": {
+        "afterInfer": {
+          "neuralNoFootprintMB": 467.77,
+          "physFootprintMB": 18.08,
+          "residentMB": 78.75
+        },
+        "afterLoad": {
+          "neuralNoFootprintMB": 438.42,
+          "physFootprintMB": 14.06,
+          "residentMB": 46.31
+        },
+        "baseline": {
+          "neuralNoFootprintMB": 0,
+          "physFootprintMB": 1.64,
+          "residentMB": 5.67
+        },
+        "components": [
+          {
+            "coldInferMs": 2.43,
+            "diskMB": 0.5,
+            "loadMs": 207.6,
+            "name": "Preprocessor.mlmodelc",
+            "warmInferMs": 1.49
+          },
+          {
+            "coldInferMs": 34.14,
+            "diskMB": 425.48,
+            "loadMs": 74.6,
+            "name": "Encoder.mlmodelc",
+            "warmInferMs": 27.14
+          },
+          {
+            "coldInferMs": 1.01,
+            "diskMB": 22.53,
+            "loadMs": 6.7,
+            "name": "Decoder.mlmodelc",
+            "warmInferMs": 0.27
+          },
+          {
+            "coldInferMs": 0.66,
+            "diskMB": 12.07,
+            "loadMs": 5.9,
+            "name": "JointDecision.mlmodelc",
+            "warmInferMs": 0.23
+          }
+        ],
+        "computeUnits": "ane",
+        "diskMB": 460.58,
+        "label": "NVIDIA Parakeet TDT 0.6B v3 (Core ML FP16)",
+        "peakNeuralNoFootprintMB": 467.77,
+        "peakPhysFootprintMB": 91.66,
+        "peakResidentMB": 99.42,
+        "totalLoadMs": 296.5
+      },
+      "cpu_only": {
+        "afterInfer": {
+          "neuralNoFootprintMB": 0,
+          "physFootprintMB": 27.89,
+          "residentMB": 1252.94
+        },
+        "afterLoad": {
+          "neuralNoFootprintMB": 0,
+          "physFootprintMB": 23.75,
+          "residentMB": 53.73
+        },
+        "baseline": {
+          "neuralNoFootprintMB": 0,
+          "physFootprintMB": 1.64,
+          "residentMB": 5.67
+        },
+        "components": [
+          {
+            "coldInferMs": 2.4,
+            "diskMB": 0.5,
+            "loadMs": 23.4,
+            "name": "Preprocessor.mlmodelc",
+            "warmInferMs": 1.51
+          },
+          {
+            "coldInferMs": 166.99,
+            "diskMB": 425.48,
+            "loadMs": 3625.2,
+            "name": "Encoder.mlmodelc",
+            "warmInferMs": 107.22
+          },
+          {
+            "coldInferMs": 1.05,
+            "diskMB": 22.53,
+            "loadMs": 46.9,
+            "name": "Decoder.mlmodelc",
+            "warmInferMs": 0.2
+          },
+          {
+            "coldInferMs": 0.62,
+            "diskMB": 12.07,
+            "loadMs": 25,
+            "name": "JointDecision.mlmodelc",
+            "warmInferMs": 0.25
+          }
+        ],
+        "computeUnits": "cpu",
+        "diskMB": 460.58,
+        "label": "NVIDIA Parakeet TDT 0.6B v3 (Core ML FP16)",
+        "peakNeuralNoFootprintMB": 0,
+        "peakPhysFootprintMB": 81.41,
+        "peakResidentMB": 1614.14,
+        "totalLoadMs": 3722.3
+      }
+    },
+    {
+      "slug": "whisper_large_v3_turbo_632mb",
+      "label": "OpenAI Whisper large-v3-turbo (Core ML quantized 632MB)",
+      "vendor": "OpenAI (WhisperKit)",
+      "repo": "argmaxinc/whisperkit-coreml",
+      "disk_mb": 604.03,
+      "ane_cold": {
+        "afterInfer": {
+          "neuralNoFootprintMB": 666.25,
+          "physFootprintMB": 213.2,
+          "residentMB": 210.36
+        },
+        "afterLoad": {
+          "neuralNoFootprintMB": 595.33,
+          "physFootprintMB": 185.27,
+          "residentMB": 185.59
+        },
+        "baseline": {
+          "neuralNoFootprintMB": 0,
+          "physFootprintMB": 1.64,
+          "residentMB": 5.67
+        },
+        "components": [
+          {
+            "coldInferMs": 17.14,
+            "diskMB": 0.37,
+            "loadMs": 716.8,
+            "name": "MelSpectrogram.mlmodelc",
+            "warmInferMs": 1.83
+          },
+          {
+            "coldInferMs": 367.66,
+            "diskMB": 409.66,
+            "loadMs": 158912.8,
+            "name": "AudioEncoder.mlmodelc",
+            "warmInferMs": 360.66
+          },
+          {
+            "coldInferMs": 15.7,
+            "diskMB": 194,
+            "loadMs": 6193.2,
+            "name": "TextDecoder.mlmodelc",
+            "warmInferMs": 9.17
+          }
+        ],
+        "computeUnits": "ane",
+        "diskMB": 604.03,
+        "label": "OpenAI Whisper large-v3-turbo (Core ML quantized 632MB)",
+        "peakNeuralNoFootprintMB": 666.25,
+        "peakPhysFootprintMB": 233.91,
+        "peakResidentMB": 606.92,
+        "totalLoadMs": 165825.3
+      },
+      "ane_warm": {
+        "afterInfer": {
+          "neuralNoFootprintMB": 666.25,
+          "physFootprintMB": 277.27,
+          "residentMB": 210.22
+        },
+        "afterLoad": {
+          "neuralNoFootprintMB": 595.33,
+          "physFootprintMB": 249.33,
+          "residentMB": 185.52
+        },
+        "baseline": {
+          "neuralNoFootprintMB": 0,
+          "physFootprintMB": 1.64,
+          "residentMB": 5.67
+        },
+        "components": [
+          {
+            "coldInferMs": 16.03,
+            "diskMB": 0.37,
+            "loadMs": 498.4,
+            "name": "MelSpectrogram.mlmodelc",
+            "warmInferMs": 1.78
+          },
+          {
+            "coldInferMs": 368.06,
+            "diskMB": 409.66,
+            "loadMs": 161023.5,
+            "name": "AudioEncoder.mlmodelc",
+            "warmInferMs": 361.45
+          },
+          {
+            "coldInferMs": 13.34,
+            "diskMB": 194,
+            "loadMs": 7140.9,
+            "name": "TextDecoder.mlmodelc",
+            "warmInferMs": 9.19
+          }
+        ],
+        "computeUnits": "ane",
+        "diskMB": 604.03,
+        "label": "OpenAI Whisper large-v3-turbo (Core ML quantized 632MB)",
+        "peakNeuralNoFootprintMB": 666.25,
+        "peakPhysFootprintMB": 277.27,
+        "peakResidentMB": 626.45,
+        "totalLoadMs": 168665.6
+      },
+      "cpu_only": {
+        "afterInfer": {
+          "neuralNoFootprintMB": 0,
+          "physFootprintMB": 159.75,
+          "residentMB": 2167.02
+        },
+        "afterLoad": {
+          "neuralNoFootprintMB": 0,
+          "physFootprintMB": 149.67,
+          "residentMB": 193.94
+        },
+        "baseline": {
+          "neuralNoFootprintMB": 0,
+          "physFootprintMB": 1.64,
+          "residentMB": 5.67
+        },
+        "components": [
+          {
+            "coldInferMs": 6.48,
+            "diskMB": 0.37,
+            "loadMs": 32,
+            "name": "MelSpectrogram.mlmodelc",
+            "warmInferMs": 1.48
+          },
+          {
+            "coldInferMs": 1884.88,
+            "diskMB": 409.66,
+            "loadMs": 16749.2,
+            "name": "AudioEncoder.mlmodelc",
+            "warmInferMs": 1762.1
+          },
+          {
+            "coldInferMs": 47.6,
+            "diskMB": 194,
+            "loadMs": 2311.9,
+            "name": "TextDecoder.mlmodelc",
+            "warmInferMs": 33.54
+          }
+        ],
+        "computeUnits": "cpu",
+        "diskMB": 604.03,
+        "label": "OpenAI Whisper large-v3-turbo (Core ML quantized 632MB)",
+        "peakNeuralNoFootprintMB": 0,
+        "peakPhysFootprintMB": 288.14,
+        "peakResidentMB": 2222.84,
+        "totalLoadMs": 19095.8
+      }
+    },
+    {
+      "slug": "whisper_large_v3_turbo_fp16",
+      "label": "OpenAI Whisper large-v3-turbo (Core ML FP16)",
+      "vendor": "OpenAI (WhisperKit)",
+      "repo": "argmaxinc/whisperkit-coreml",
+      "disk_mb": 1550.83,
+      "ane_cold": {
+        "afterInfer": {
+          "neuralNoFootprintMB": 335.63,
+          "physFootprintMB": 53.3,
+          "residentMB": 1306.25
+        },
+        "afterLoad": {
+          "neuralNoFootprintMB": 327.02,
+          "physFootprintMB": 188.52,
+          "residentMB": 111.27
+        },
+        "baseline": {
+          "neuralNoFootprintMB": 0,
+          "physFootprintMB": 1.64,
+          "residentMB": 5.67
+        },
+        "components": [
+          {
+            "coldInferMs": 25.04,
+            "diskMB": 0.37,
+            "loadMs": 648.9,
+            "name": "MelSpectrogram.mlmodelc",
+            "warmInferMs": 1.74
+          },
+          {
+            "coldInferMs": 4354.24,
+            "diskMB": 1222.22,
+            "loadMs": 16587.8,
+            "name": "AudioEncoder.mlmodelc",
+            "warmInferMs": 1158.07
+          },
+          {
+            "coldInferMs": 47.32,
+            "diskMB": 328.24,
+            "loadMs": 2998.6,
+            "name": "TextDecoder.mlmodelc",
+            "warmInferMs": 10.4
+          }
+        ],
+        "computeUnits": "ane",
+        "diskMB": 1550.83,
+        "label": "OpenAI Whisper large-v3-turbo (Core ML FP16)",
+        "peakNeuralNoFootprintMB": 335.63,
+        "peakPhysFootprintMB": 279.92,
+        "peakResidentMB": 2699.7,
+        "totalLoadMs": 20238.7
+      },
+      "ane_warm": {
+        "afterInfer": {
+          "neuralNoFootprintMB": 335.63,
+          "physFootprintMB": 51.78,
+          "residentMB": 1387.8
+        },
+        "afterLoad": {
+          "neuralNoFootprintMB": 327.02,
+          "physFootprintMB": 78.75,
+          "residentMB": 141.22
+        },
+        "baseline": {
+          "neuralNoFootprintMB": 0,
+          "physFootprintMB": 1.64,
+          "residentMB": 5.67
+        },
+        "components": [
+          {
+            "coldInferMs": 8.89,
+            "diskMB": 0.37,
+            "loadMs": 643.3,
+            "name": "MelSpectrogram.mlmodelc",
+            "warmInferMs": 1.62
+          },
+          {
+            "coldInferMs": 1543.6,
+            "diskMB": 1222.22,
+            "loadMs": 16405,
+            "name": "AudioEncoder.mlmodelc",
+            "warmInferMs": 1208.47
+          },
+          {
+            "coldInferMs": 16.25,
+            "diskMB": 328.24,
+            "loadMs": 2762.8,
+            "name": "TextDecoder.mlmodelc",
+            "warmInferMs": 9.56
+          }
+        ],
+        "computeUnits": "ane",
+        "diskMB": 1550.83,
+        "label": "OpenAI Whisper large-v3-turbo (Core ML FP16)",
+        "peakNeuralNoFootprintMB": 335.63,
+        "peakPhysFootprintMB": 212.17,
+        "peakResidentMB": 2718.88,
+        "totalLoadMs": 19818
+      },
+      "cpu_only": {
+        "afterInfer": {
+          "neuralNoFootprintMB": 0,
+          "physFootprintMB": 30.42,
+          "residentMB": 1603.83
+        },
+        "afterLoad": {
+          "neuralNoFootprintMB": 0,
+          "physFootprintMB": 37.36,
+          "residentMB": 62.59
+        },
+        "baseline": {
+          "neuralNoFootprintMB": 0,
+          "physFootprintMB": 1.64,
+          "residentMB": 5.67
+        },
+        "components": [
+          {
+            "coldInferMs": 4.59,
+            "diskMB": 0.37,
+            "loadMs": 25.2,
+            "name": "MelSpectrogram.mlmodelc",
+            "warmInferMs": 1.42
+          },
+          {
+            "coldInferMs": 1287.15,
+            "diskMB": 1222.22,
+            "loadMs": 16078.4,
+            "name": "AudioEncoder.mlmodelc",
+            "warmInferMs": 1238.83
+          },
+          {
+            "coldInferMs": 31.31,
+            "diskMB": 328.24,
+            "loadMs": 1627.3,
+            "name": "TextDecoder.mlmodelc",
+            "warmInferMs": 18.04
+          }
+        ],
+        "computeUnits": "cpu",
+        "diskMB": 1550.83,
+        "label": "OpenAI Whisper large-v3-turbo (Core ML FP16)",
+        "peakNeuralNoFootprintMB": 0,
+        "peakPhysFootprintMB": 203.83,
+        "peakResidentMB": 2591.78,
+        "totalLoadMs": 17734.2
+      }
+    },
+    {
+      "slug": "whisper_large_v3_947mb",
+      "label": "OpenAI Whisper large-v3 (Core ML quantized 947MB)",
+      "vendor": "OpenAI (WhisperKit)",
+      "repo": "argmaxinc/whisperkit-coreml",
+      "disk_mb": 904.18,
+      "ane_cold": {
+        "afterInfer": {
+          "neuralNoFootprintMB": 1181.41,
+          "physFootprintMB": 229.52,
+          "residentMB": 234.98
+        },
+        "afterLoad": {
+          "neuralNoFootprintMB": 563.28,
+          "physFootprintMB": 59.27,
+          "residentMB": 72.52
+        },
+        "baseline": {
+          "neuralNoFootprintMB": 0,
+          "physFootprintMB": 1.64,
+          "residentMB": 5.67
+        },
+        "components": [
+          {
+            "coldInferMs": 9.43,
+            "diskMB": 0.37,
+            "loadMs": 742,
+            "name": "MelSpectrogram.mlmodelc",
+            "warmInferMs": 1.86
+          },
+          {
+            "coldInferMs": 599.28,
+            "diskMB": 338.6,
+            "loadMs": 10770.1,
+            "name": "AudioEncoder.mlmodelc",
+            "warmInferMs": 578.62
+          },
+          {
+            "coldInferMs": 75.98,
+            "diskMB": 565.21,
+            "loadMs": 12153.7,
+            "name": "TextDecoder.mlmodelc",
+            "warmInferMs": 53.14
+          }
+        ],
+        "computeUnits": "ane",
+        "diskMB": 904.18,
+        "label": "OpenAI Whisper large-v3 (Core ML quantized 947MB)",
+        "peakNeuralNoFootprintMB": 1181.41,
+        "peakPhysFootprintMB": 229.52,
+        "peakResidentMB": 651.19,
+        "totalLoadMs": 23669.8
+      },
+      "ane_warm": {
+        "afterInfer": {
+          "neuralNoFootprintMB": 1181.41,
+          "physFootprintMB": 197.02,
+          "residentMB": 218.14
+        },
+        "afterLoad": {
+          "neuralNoFootprintMB": 903.72,
+          "physFootprintMB": 27.47,
+          "residentMB": 56.39
+        },
+        "baseline": {
+          "neuralNoFootprintMB": 0,
+          "physFootprintMB": 1.64,
+          "residentMB": 5.67
+        },
+        "components": [
+          {
+            "coldInferMs": 3.04,
+            "diskMB": 0.37,
+            "loadMs": 21.1,
+            "name": "MelSpectrogram.mlmodelc",
+            "warmInferMs": 1.81
+          },
+          {
+            "coldInferMs": 584.19,
+            "diskMB": 338.6,
+            "loadMs": 96.7,
+            "name": "AudioEncoder.mlmodelc",
+            "warmInferMs": 576.22
+          },
+          {
+            "coldInferMs": 75.15,
+            "diskMB": 565.21,
+            "loadMs": 139.8,
+            "name": "TextDecoder.mlmodelc",
+            "warmInferMs": 52.75
+          }
+        ],
+        "computeUnits": "ane",
+        "diskMB": 904.18,
+        "label": "OpenAI Whisper large-v3 (Core ML quantized 947MB)",
+        "peakNeuralNoFootprintMB": 1181.41,
+        "peakPhysFootprintMB": 197.02,
+        "peakResidentMB": 218.14,
+        "totalLoadMs": 259.7
+      },
+      "cpu_only": {
+        "afterInfer": {
+          "neuralNoFootprintMB": 0,
+          "physFootprintMB": 91.85,
+          "residentMB": 1128.44
+        },
+        "afterLoad": {
+          "neuralNoFootprintMB": 0,
+          "physFootprintMB": 38.73,
+          "residentMB": 83.23
+        },
+        "baseline": {
+          "neuralNoFootprintMB": 0,
+          "physFootprintMB": 1.64,
+          "residentMB": 5.67
+        },
+        "components": [
+          {
+            "coldInferMs": 6.07,
+            "diskMB": 0.37,
+            "loadMs": 23.6,
+            "name": "MelSpectrogram.mlmodelc",
+            "warmInferMs": 1.49
+          },
+          {
+            "coldInferMs": 1076.61,
+            "diskMB": 338.6,
+            "loadMs": 1756.8,
+            "name": "AudioEncoder.mlmodelc",
+            "warmInferMs": 1060.39
+          },
+          {
+            "coldInferMs": 190.19,
+            "diskMB": 565.21,
+            "loadMs": 3469.5,
+            "name": "TextDecoder.mlmodelc",
+            "warmInferMs": 165.73
+          }
+        ],
+        "computeUnits": "cpu",
+        "diskMB": 904.18,
+        "label": "OpenAI Whisper large-v3 (Core ML quantized 947MB)",
+        "peakNeuralNoFootprintMB": 0,
+        "peakPhysFootprintMB": 144.06,
+        "peakResidentMB": 1394.02,
+        "totalLoadMs": 5252.3
+      }
+    },
+    {
+      "slug": "whisper_large_v3_fp16",
+      "label": "OpenAI Whisper large-v3 (Core ML FP16)",
+      "vendor": "OpenAI (WhisperKit)",
+      "repo": "argmaxinc/whisperkit-coreml",
+      "disk_mb": 2947.15,
+      "ane_cold": {
+        "afterInfer": {
+          "neuralNoFootprintMB": 0.06,
+          "physFootprintMB": 110.27,
+          "residentMB": 1825.64
+        },
+        "afterLoad": {
+          "neuralNoFootprintMB": 0.06,
+          "physFootprintMB": 15.55,
+          "residentMB": 44.55
+        },
+        "baseline": {
+          "neuralNoFootprintMB": 0,
+          "physFootprintMB": 1.64,
+          "residentMB": 5.67
+        },
+        "components": [
+          {
+            "coldInferMs": 34.13,
+            "diskMB": 0.37,
+            "loadMs": 4579.4,
+            "name": "MelSpectrogram.mlmodelc",
+            "warmInferMs": 1.95
+          },
+          {
+            "coldInferMs": 8145.47,
+            "diskMB": 1215.9,
+            "loadMs": 23217.5,
+            "name": "AudioEncoder.mlmodelc",
+            "warmInferMs": 1149.81
+          },
+          {
+            "coldInferMs": 23718.33,
+            "diskMB": 1730.88,
+            "loadMs": 15031.8,
+            "name": "TextDecoder.mlmodelc",
+            "warmInferMs": 4636.58
+          }
+        ],
+        "computeUnits": "ane",
+        "diskMB": 2947.15,
+        "label": "OpenAI Whisper large-v3 (Core ML FP16)",
+        "peakNeuralNoFootprintMB": 1.31,
+        "peakPhysFootprintMB": 152.75,
+        "peakResidentMB": 2573.78,
+        "totalLoadMs": 42834.1
+      },
+      "ane_warm": {
+        "afterInfer": {
+          "neuralNoFootprintMB": 0.06,
+          "physFootprintMB": 111.64,
+          "residentMB": 2651.61
+        },
+        "afterLoad": {
+          "neuralNoFootprintMB": 0.06,
+          "physFootprintMB": 50.42,
+          "residentMB": 47.14
+        },
+        "baseline": {
+          "neuralNoFootprintMB": 0,
+          "physFootprintMB": 1.64,
+          "residentMB": 5.67
+        },
+        "components": [
+          {
+            "coldInferMs": 31.59,
+            "diskMB": 0.37,
+            "loadMs": 819.4,
+            "name": "MelSpectrogram.mlmodelc",
+            "warmInferMs": 1.77
+          },
+          {
+            "coldInferMs": 6522.13,
+            "diskMB": 1215.9,
+            "loadMs": 8920.8,
+            "name": "AudioEncoder.mlmodelc",
+            "warmInferMs": 1045.75
+          },
+          {
+            "coldInferMs": 5090.31,
+            "diskMB": 1730.88,
+            "loadMs": 18730.2,
+            "name": "TextDecoder.mlmodelc",
+            "warmInferMs": 219.6
+          }
+        ],
+        "computeUnits": "ane",
+        "diskMB": 2947.15,
+        "label": "OpenAI Whisper large-v3 (Core ML FP16)",
+        "peakNeuralNoFootprintMB": 1.31,
+        "peakPhysFootprintMB": 156.24,
+        "peakResidentMB": 2686.75,
+        "totalLoadMs": 28473.4
+      },
+      "cpu_only": {
+        "afterInfer": {
+          "neuralNoFootprintMB": 0,
+          "physFootprintMB": 95.41,
+          "residentMB": 2518.64
+        },
+        "afterLoad": {
+          "neuralNoFootprintMB": 0,
+          "physFootprintMB": 17.69,
+          "residentMB": 37.36
+        },
+        "baseline": {
+          "neuralNoFootprintMB": 0,
+          "physFootprintMB": 1.64,
+          "residentMB": 5.67
+        },
+        "components": [
+          {
+            "coldInferMs": 6.99,
+            "diskMB": 0.37,
+            "loadMs": 52.1,
+            "name": "MelSpectrogram.mlmodelc",
+            "warmInferMs": 1.5
+          },
+          {
+            "coldInferMs": 7503.38,
+            "diskMB": 1215.9,
+            "loadMs": 9107.6,
+            "name": "AudioEncoder.mlmodelc",
+            "warmInferMs": 1082.28
+          },
+          {
+            "coldInferMs": 11780.7,
+            "diskMB": 1730.88,
+            "loadMs": 16963.4,
+            "name": "TextDecoder.mlmodelc",
+            "warmInferMs": 200.25
+          }
+        ],
+        "computeUnits": "cpu",
+        "diskMB": 2947.15,
+        "label": "OpenAI Whisper large-v3 (Core ML FP16)",
+        "peakNeuralNoFootprintMB": 0,
+        "peakPhysFootprintMB": 121.31,
+        "peakResidentMB": 3601.88,
+        "totalLoadMs": 26129
+      }
+    },
+    {
+      "slug": "parakeet_110m_int8",
+      "label": "Auri v1 Core ML int8 (110M, no edit)",
+      "vendor": "NVIDIA / Feanor Labs",
+      "repo": "nvidia/parakeet-tdt_ctc-110m",
+      "disk_mb": 114.51,
+      "ane_cold": {
+        "afterInfer": {
+          "neuralNoFootprintMB": 125.38,
+          "physFootprintMB": 39.98,
+          "residentMB": 66.36
+        },
+        "afterLoad": {
+          "neuralNoFootprintMB": 107.03,
+          "physFootprintMB": 38.8,
+          "residentMB": 52.14
+        },
+        "baseline": {
+          "neuralNoFootprintMB": 0,
+          "physFootprintMB": 1.64,
+          "residentMB": 5.67
+        },
+        "components": [
+          {
+            "coldInferMs": 6.49,
+            "diskMB": 7.52,
+            "loadMs": 99,
+            "name": "Decoder.mlmodelc",
+            "warmInferMs": 0.14
+          },
+          {
+            "coldInferMs": 1.25,
+            "diskMB": 2.68,
+            "loadMs": 40.8,
+            "name": "JointDecision.mlmodelc",
+            "warmInferMs": 0.19
+          },
+          {
+            "coldInferMs": 15.75,
+            "diskMB": 104.31,
+            "loadMs": 5543.3,
+            "name": "Preprocessor.mlmodelc",
+            "warmInferMs": 10.73
+          }
+        ],
+        "computeUnits": "ane",
+        "diskMB": 114.51,
+        "label": "Parakeet-110M int8 (Auri 4.2.2)",
+        "peakNeuralNoFootprintMB": 125.38,
+        "peakPhysFootprintMB": 116.19,
+        "peakResidentMB": 169.03,
+        "totalLoadMs": 5685
+      },
+      "ane_warm": {
+        "afterInfer": {
+          "neuralNoFootprintMB": 125.38,
+          "physFootprintMB": 24.03,
+          "residentMB": 45.83
+        },
+        "afterLoad": {
+          "neuralNoFootprintMB": 107.03,
+          "physFootprintMB": 22.8,
+          "residentMB": 31.5
+        },
+        "baseline": {
+          "neuralNoFootprintMB": 0,
+          "physFootprintMB": 1.64,
+          "residentMB": 5.67
+        },
+        "components": [
+          {
+            "coldInferMs": 1.19,
+            "diskMB": 7.52,
+            "loadMs": 13.6,
+            "name": "Decoder.mlmodelc",
+            "warmInferMs": 0.14
+          },
+          {
+            "coldInferMs": 0.39,
+            "diskMB": 2.68,
+            "loadMs": 7.5,
+            "name": "JointDecision.mlmodelc",
+            "warmInferMs": 0.17
+          },
+          {
+            "coldInferMs": 12.45,
+            "diskMB": 104.31,
+            "loadMs": 50,
+            "name": "Preprocessor.mlmodelc",
+            "warmInferMs": 10.34
+          }
+        ],
+        "computeUnits": "ane",
+        "diskMB": 114.51,
+        "label": "Parakeet-110M int8 (Auri 4.2.2)",
+        "peakNeuralNoFootprintMB": 125.38,
+        "peakPhysFootprintMB": 24.03,
+        "peakResidentMB": 45.83,
+        "totalLoadMs": 72.8
+      },
+      "cpu_only": {
+        "afterInfer": {
+          "neuralNoFootprintMB": 0,
+          "physFootprintMB": 12.75,
+          "residentMB": 290.7
+        },
+        "afterLoad": {
+          "neuralNoFootprintMB": 0,
+          "physFootprintMB": 11.91,
+          "residentMB": 40.3
+        },
+        "baseline": {
+          "neuralNoFootprintMB": 0,
+          "physFootprintMB": 1.64,
+          "residentMB": 5.67
+        },
+        "components": [
+          {
+            "coldInferMs": 1.43,
+            "diskMB": 7.52,
+            "loadMs": 42.2,
+            "name": "Decoder.mlmodelc",
+            "warmInferMs": 0.19
+          },
+          {
+            "coldInferMs": 0.45,
+            "diskMB": 2.68,
+            "loadMs": 13.6,
+            "name": "JointDecision.mlmodelc",
+            "warmInferMs": 0.18
+          },
+          {
+            "coldInferMs": 50.09,
+            "diskMB": 104.31,
+            "loadMs": 415.5,
+            "name": "Preprocessor.mlmodelc",
+            "warmInferMs": 33.63
+          }
+        ],
+        "computeUnits": "cpu",
+        "diskMB": 114.51,
+        "label": "Parakeet-110M int8 (Auri 4.2.2)",
+        "peakNeuralNoFootprintMB": 0,
+        "peakPhysFootprintMB": 46.58,
+        "peakResidentMB": 359.2,
+        "totalLoadMs": 473
+      }
+    },
+    {
+      "slug": "bark_3_0_coreml",
+      "label": "Bark 3.0 (Core ML ANE encoder)",
+      "vendor": "LoyalAI (CC-BY-NC-4.0)",
+      "repo": "LoyalAI/Underdog-Bark-3.0",
+      "disk_mb": 182.19,
+      "note": "Core ML encoder only; Bark 3.0 Core ML also loads a separate 10.65 MB NumPy/CPU decoder.npz not included in Core ML measurement.",
+      "ane_cold": {
+        "afterInfer": {
+          "neuralNoFootprintMB": 364.08,
+          "physFootprintMB": 57.22,
+          "residentMB": 72.48
+        },
+        "afterLoad": {
+          "neuralNoFootprintMB": 352.33,
+          "physFootprintMB": 32.63,
+          "residentMB": 69.98
+        },
+        "baseline": {
+          "neuralNoFootprintMB": 0,
+          "physFootprintMB": 1.64,
+          "residentMB": 5.67
+        },
+        "components": [
+          {
+            "coldInferMs": 92.62,
+            "diskMB": 182.19,
+            "loadMs": 123106.2,
+            "name": "BarkEncoder.mlmodelc",
+            "warmInferMs": 81.48
+          }
+        ],
+        "computeUnits": "ane",
+        "diskMB": 182.19,
+        "label": "Bark 3.0 (Core ML ANE encoder)",
+        "peakNeuralNoFootprintMB": 387.5,
+        "peakPhysFootprintMB": 174.72,
+        "peakResidentMB": 395.67,
+        "totalLoadMs": 123107.6
+      },
+      "ane_warm": {
+        "afterInfer": {
+          "neuralNoFootprintMB": 364.08,
+          "physFootprintMB": 48.88,
+          "residentMB": 57.03
+        },
+        "afterLoad": {
+          "neuralNoFootprintMB": 352.33,
+          "physFootprintMB": 24.22,
+          "residentMB": 54.61
+        },
+        "baseline": {
+          "neuralNoFootprintMB": 0,
+          "physFootprintMB": 1.64,
+          "residentMB": 5.67
+        },
+        "components": [
+          {
+            "coldInferMs": 88.02,
+            "diskMB": 182.19,
+            "loadMs": 203.3,
+            "name": "BarkEncoder.mlmodelc",
+            "warmInferMs": 81.95
+          }
+        ],
+        "computeUnits": "ane",
+        "diskMB": 182.19,
+        "label": "Bark 3.0 (Core ML ANE encoder)",
+        "peakNeuralNoFootprintMB": 364.08,
+        "peakPhysFootprintMB": 48.88,
+        "peakResidentMB": 57.03,
+        "totalLoadMs": 204.8
+      },
+      "cpu_only": {
+        "afterInfer": {
+          "neuralNoFootprintMB": 0,
+          "physFootprintMB": 929.25,
+          "residentMB": 2178.33
+        },
+        "afterLoad": {
+          "neuralNoFootprintMB": 0,
+          "physFootprintMB": 608.13,
+          "residentMB": 695.31
+        },
+        "baseline": {
+          "neuralNoFootprintMB": 0,
+          "physFootprintMB": 1.64,
+          "residentMB": 5.67
+        },
+        "components": [
+          {
+            "coldInferMs": 2438.3,
+            "diskMB": 182.19,
+            "loadMs": 56825.9,
+            "name": "BarkEncoder.mlmodelc",
+            "warmInferMs": 410.22
+          }
+        ],
+        "computeUnits": "cpu",
+        "diskMB": 182.19,
+        "label": "Bark 3.0 (Core ML ANE encoder)",
+        "peakNeuralNoFootprintMB": 0,
+        "peakPhysFootprintMB": 982.88,
+        "peakResidentMB": 2220.95,
+        "totalLoadMs": 56827.4
+      }
+    },
+    {
+      "slug": "cohere_transcribe_2_nano_8bit",
+      "label": "Cohere Transcribe 2 Nano (Core ML 8-bit)",
+      "vendor": "Cohere Labs (Core ML 8-bit)",
+      "repo": "FluidVoice-Labs/cohere-transcribe-2.0-nano-coreml-8bit",
+      "disk_mb": 505.73,
+      "ane_cold": {
+        "afterInfer": {
+          "neuralNoFootprintMB": 649.16,
+          "physFootprintMB": 130.56,
+          "residentMB": 173.02
+        },
+        "afterLoad": {
+          "neuralNoFootprintMB": 178.66,
+          "physFootprintMB": 25.22,
+          "residentMB": 32.14
+        },
+        "baseline": {
+          "neuralNoFootprintMB": 0,
+          "physFootprintMB": 1.64,
+          "residentMB": 5.67
+        },
+        "components": [
+          {
+            "coldInferMs": 4.25,
+            "diskMB": 9.06,
+            "loadMs": 827,
+            "name": "CohereCrossKV.mlmodelc",
+            "warmInferMs": 2.17
+          },
+          {
+            "coldInferMs": 15.31,
+            "diskMB": 89.91,
+            "loadMs": 1541.5,
+            "name": "CohereDecoderStep.mlmodelc",
+            "warmInferMs": 3.15
+          },
+          {
+            "coldInferMs": 55.38,
+            "diskMB": 91.25,
+            "loadMs": 10165.3,
+            "name": "CohereEncoder1.mlmodelc",
+            "warmInferMs": 21.62
+          },
+          {
+            "coldInferMs": 19.7,
+            "diskMB": 88.05,
+            "loadMs": 9565.9,
+            "name": "CohereEncoder2.mlmodelc",
+            "warmInferMs": 14.38
+          },
+          {
+            "coldInferMs": 22.05,
+            "diskMB": 88.05,
+            "loadMs": 9630.5,
+            "name": "CohereEncoder3.mlmodelc",
+            "warmInferMs": 14.35
+          },
+          {
+            "coldInferMs": 16.79,
+            "diskMB": 88.06,
+            "loadMs": 9823.8,
+            "name": "CohereEncoder4.mlmodelc",
+            "warmInferMs": 14.6
+          },
+          {
+            "coldInferMs": 33.74,
+            "diskMB": 51.34,
+            "loadMs": 196.5,
+            "name": "CohereTimingHeads.mlmodelc",
+            "warmInferMs": 26.82
+          }
+        ],
+        "computeUnits": "ane",
+        "diskMB": 505.73,
+        "label": "Cohere Transcribe 2 Nano (Core ML 8-bit)",
+        "peakNeuralNoFootprintMB": 649.16,
+        "peakPhysFootprintMB": 138.11,
+        "peakResidentMB": 172.92,
+        "totalLoadMs": 41754.9
+      },
+      "ane_warm": {
+        "afterInfer": {
+          "neuralNoFootprintMB": 649.16,
+          "physFootprintMB": 118.39,
+          "residentMB": 164.77
+        },
+        "afterLoad": {
+          "neuralNoFootprintMB": 458.97,
+          "physFootprintMB": 13.72,
+          "residentMB": 21.98
+        },
+        "baseline": {
+          "neuralNoFootprintMB": 0,
+          "physFootprintMB": 1.64,
+          "residentMB": 5.67
+        },
+        "components": [
+          {
+            "coldInferMs": 2.17,
+            "diskMB": 9.06,
+            "loadMs": 20.5,
+            "name": "CohereCrossKV.mlmodelc",
+            "warmInferMs": 1.61
+          },
+          {
+            "coldInferMs": 6.34,
+            "diskMB": 89.91,
+            "loadMs": 25.7,
+            "name": "CohereDecoderStep.mlmodelc",
+            "warmInferMs": 2.68
+          },
+          {
+            "coldInferMs": 29.11,
+            "diskMB": 91.25,
+            "loadMs": 33.2,
+            "name": "CohereEncoder1.mlmodelc",
+            "warmInferMs": 21.62
+          },
+          {
+            "coldInferMs": 15.81,
+            "diskMB": 88.05,
+            "loadMs": 31.9,
+            "name": "CohereEncoder2.mlmodelc",
+            "warmInferMs": 14.44
+          },
+          {
+            "coldInferMs": 16.1,
+            "diskMB": 88.05,
+            "loadMs": 31.8,
+            "name": "CohereEncoder3.mlmodelc",
+            "warmInferMs": 14.33
+          },
+          {
+            "coldInferMs": 15.98,
+            "diskMB": 88.06,
+            "loadMs": 30.7,
+            "name": "CohereEncoder4.mlmodelc",
+            "warmInferMs": 14.43
+          },
+          {
+            "coldInferMs": 30.03,
+            "diskMB": 51.34,
+            "loadMs": 9,
+            "name": "CohereTimingHeads.mlmodelc",
+            "warmInferMs": 25.75
+          }
+        ],
+        "computeUnits": "ane",
+        "diskMB": 505.73,
+        "label": "Cohere Transcribe 2 Nano (Core ML 8-bit)",
+        "peakNeuralNoFootprintMB": 649.16,
+        "peakPhysFootprintMB": 122.44,
+        "peakResidentMB": 164.69,
+        "totalLoadMs": 185.7
+      },
+      "cpu_only": {
+        "afterInfer": {
+          "neuralNoFootprintMB": 0,
+          "physFootprintMB": 156.66,
+          "residentMB": 1096.84
+        },
+        "afterLoad": {
+          "neuralNoFootprintMB": 0,
+          "physFootprintMB": 37.31,
+          "residentMB": 49.11
+        },
+        "baseline": {
+          "neuralNoFootprintMB": 0,
+          "physFootprintMB": 1.64,
+          "residentMB": 5.67
+        },
+        "components": [
+          {
+            "coldInferMs": 8.99,
+            "diskMB": 9.06,
+            "loadMs": 72.6,
+            "name": "CohereCrossKV.mlmodelc",
+            "warmInferMs": 5.52
+          },
+          {
+            "coldInferMs": 10.2,
+            "diskMB": 89.91,
+            "loadMs": 356.4,
+            "name": "CohereDecoderStep.mlmodelc",
+            "warmInferMs": 2.05
+          },
+          {
+            "coldInferMs": 121.48,
+            "diskMB": 91.25,
+            "loadMs": 623.7,
+            "name": "CohereEncoder1.mlmodelc",
+            "warmInferMs": 67.44
+          },
+          {
+            "coldInferMs": 52.45,
+            "diskMB": 88.05,
+            "loadMs": 675.4,
+            "name": "CohereEncoder2.mlmodelc",
+            "warmInferMs": 43.03
+          },
+          {
+            "coldInferMs": 51.23,
+            "diskMB": 88.05,
+            "loadMs": 652.4,
+            "name": "CohereEncoder3.mlmodelc",
+            "warmInferMs": 47.83
+          },
+          {
+            "coldInferMs": 50.86,
+            "diskMB": 88.06,
+            "loadMs": 557.9,
+            "name": "CohereEncoder4.mlmodelc",
+            "warmInferMs": 43.6
+          },
+          {
+            "coldInferMs": 24.24,
+            "diskMB": 51.34,
+            "loadMs": 96.9,
+            "name": "CohereTimingHeads.mlmodelc",
+            "warmInferMs": 21.23
+          }
+        ],
+        "computeUnits": "cpu",
+        "diskMB": 505.73,
+        "label": "Cohere Transcribe 2 Nano (Core ML 8-bit)",
+        "peakNeuralNoFootprintMB": 0,
+        "peakPhysFootprintMB": 286.27,
+        "peakResidentMB": 1096.84,
+        "totalLoadMs": 3038.1
+      }
+    },
+    {
+      "slug": "fluid_speech_mini_coreml",
+      "label": "Fluid Speech Mini (Core ML)",
+      "vendor": "FluidVoice Labs (Apache-2.0)",
+      "repo": "FluidVoice-Labs/fluid-speech-mini-coreml",
+      "disk_mb": 240.86,
+      "ane_cold": {
+        "afterInfer": {
+          "neuralNoFootprintMB": 259.52,
+          "physFootprintMB": 111.08,
+          "residentMB": 154.5
+        },
+        "afterLoad": {
+          "neuralNoFootprintMB": 247.75,
+          "physFootprintMB": 84.39,
+          "residentMB": 123.22
+        },
+        "baseline": {
+          "neuralNoFootprintMB": 0,
+          "physFootprintMB": 1.64,
+          "residentMB": 5.67
+        },
+        "components": [
+          {
+            "coldInferMs": 5.63,
+            "diskMB": 11.31,
+            "loadMs": 504.6,
+            "name": "Decoder.mlmodelc",
+            "warmInferMs": 0.21
+          },
+          {
+            "coldInferMs": 33.62,
+            "diskMB": 222.98,
+            "loadMs": 10882.2,
+            "name": "Encoder.mlmodelc",
+            "warmInferMs": 28.14
+          },
+          {
+            "coldInferMs": 3.33,
+            "diskMB": 6.07,
+            "loadMs": 56.9,
+            "name": "JointDecision.mlmodelc",
+            "warmInferMs": 0.36
+          },
+          {
+            "coldInferMs": 2.79,
+            "diskMB": 0.5,
+            "loadMs": 190,
+            "name": "Preprocessor.mlmodelc",
+            "warmInferMs": 1.56
+          }
+        ],
+        "computeUnits": "ane",
+        "diskMB": 240.86,
+        "label": "Fluid Speech Mini (Core ML)",
+        "peakNeuralNoFootprintMB": 259.52,
+        "peakPhysFootprintMB": 114.22,
+        "peakResidentMB": 341.33,
+        "totalLoadMs": 11636.9
+      },
+      "ane_warm": {
+        "afterInfer": {
+          "neuralNoFootprintMB": 259.52,
+          "physFootprintMB": 47.95,
+          "residentMB": 60.84
+        },
+        "afterLoad": {
+          "neuralNoFootprintMB": 247.75,
+          "physFootprintMB": 21.41,
+          "residentMB": 29.64
+        },
+        "baseline": {
+          "neuralNoFootprintMB": 0,
+          "physFootprintMB": 1.63,
+          "residentMB": 5.66
+        },
+        "components": [
+          {
+            "coldInferMs": 1.66,
+            "diskMB": 11.31,
+            "loadMs": 14.7,
+            "name": "Decoder.mlmodelc",
+            "warmInferMs": 0.2
+          },
+          {
+            "coldInferMs": 33.13,
+            "diskMB": 222.98,
+            "loadMs": 65.4,
+            "name": "Encoder.mlmodelc",
+            "warmInferMs": 28.08
+          },
+          {
+            "coldInferMs": 0.65,
+            "diskMB": 6.07,
+            "loadMs": 5.7,
+            "name": "JointDecision.mlmodelc",
+            "warmInferMs": 0.24
+          },
+          {
+            "coldInferMs": 1.83,
+            "diskMB": 0.5,
+            "loadMs": 6,
+            "name": "Preprocessor.mlmodelc",
+            "warmInferMs": 1.52
+          }
+        ],
+        "computeUnits": "ane",
+        "diskMB": 240.86,
+        "label": "Fluid Speech Mini (Core ML)",
+        "peakNeuralNoFootprintMB": 259.52,
+        "peakPhysFootprintMB": 51.09,
+        "peakResidentMB": 60.84,
+        "totalLoadMs": 94
+      },
+      "cpu_only": {
+        "afterInfer": {
+          "neuralNoFootprintMB": 0,
+          "physFootprintMB": 21.31,
+          "residentMB": 1291.75
+        },
+        "afterLoad": {
+          "neuralNoFootprintMB": 0,
+          "physFootprintMB": 18.92,
+          "residentMB": 43.52
+        },
+        "baseline": {
+          "neuralNoFootprintMB": 0,
+          "physFootprintMB": 1.64,
+          "residentMB": 5.67
+        },
+        "components": [
+          {
+            "coldInferMs": 1.83,
+            "diskMB": 11.31,
+            "loadMs": 62.3,
+            "name": "Decoder.mlmodelc",
+            "warmInferMs": 0.31
+          },
+          {
+            "coldInferMs": 177.88,
+            "diskMB": 222.98,
+            "loadMs": 2526.2,
+            "name": "Encoder.mlmodelc",
+            "warmInferMs": 116.79
+          },
+          {
+            "coldInferMs": 0.79,
+            "diskMB": 6.07,
+            "loadMs": 24.8,
+            "name": "JointDecision.mlmodelc",
+            "warmInferMs": 0.26
+          },
+          {
+            "coldInferMs": 1.84,
+            "diskMB": 0.5,
+            "loadMs": 16.2,
+            "name": "Preprocessor.mlmodelc",
+            "warmInferMs": 1.47
+          }
+        ],
+        "computeUnits": "cpu",
+        "diskMB": 240.86,
+        "label": "Fluid Speech Mini (Core ML)",
+        "peakNeuralNoFootprintMB": 0,
+        "peakPhysFootprintMB": 74.13,
+        "peakResidentMB": 1429.61,
+        "totalLoadMs": 2631.7
+      }
+    },
+    {
+      "slug": "parakeet_110m_stock_fp16",
+      "label": "nvidia/parakeet-tdt_ctc-110m (stock Core ML FP16)",
+      "vendor": "NVIDIA (stock)",
+      "repo": "nvidia/parakeet-tdt_ctc-110m",
+      "disk_mb": 216.85,
+      "ane_cold": {
+        "afterInfer": {
+          "neuralNoFootprintMB": 224.61,
+          "physFootprintMB": 25.72,
+          "residentMB": 68.92
+        },
+        "afterLoad": {
+          "neuralNoFootprintMB": 206.27,
+          "physFootprintMB": 24.55,
+          "residentMB": 54.77
+        },
+        "baseline": {
+          "neuralNoFootprintMB": 0,
+          "physFootprintMB": 1.64,
+          "residentMB": 5.67
+        },
+        "components": [
+          {
+            "coldInferMs": 8.19,
+            "diskMB": 7.52,
+            "loadMs": 61,
+            "name": "Decoder.mlmodelc",
+            "warmInferMs": 0.15
+          },
+          {
+            "coldInferMs": 1.86,
+            "diskMB": 2.68,
+            "loadMs": 38.4,
+            "name": "JointDecision.mlmodelc",
+            "warmInferMs": 0.15
+          },
+          {
+            "coldInferMs": 20.44,
+            "diskMB": 206.65,
+            "loadMs": 5684.1,
+            "name": "Preprocessor.mlmodelc",
+            "warmInferMs": 11.05
+          }
+        ],
+        "computeUnits": "ane",
+        "diskMB": 216.85,
+        "label": "nvidia/parakeet-tdt_ctc-110m (stock Core ML FP16)",
+        "peakNeuralNoFootprintMB": 224.61,
+        "peakPhysFootprintMB": 104.47,
+        "peakResidentMB": 260.34,
+        "totalLoadMs": 5786.1
+      },
+      "ane_warm": {
+        "afterInfer": {
+          "neuralNoFootprintMB": 224.61,
+          "physFootprintMB": 21.78,
+          "residentMB": 43.61
+        },
+        "afterLoad": {
+          "neuralNoFootprintMB": 206.27,
+          "physFootprintMB": 20.52,
+          "residentMB": 29.25
+        },
+        "baseline": {
+          "neuralNoFootprintMB": 0,
+          "physFootprintMB": 1.64,
+          "residentMB": 5.67
+        },
+        "components": [
+          {
+            "coldInferMs": 1.22,
+            "diskMB": 7.52,
+            "loadMs": 13.1,
+            "name": "Decoder.mlmodelc",
+            "warmInferMs": 0.13
+          },
+          {
+            "coldInferMs": 0.41,
+            "diskMB": 2.68,
+            "loadMs": 6.8,
+            "name": "JointDecision.mlmodelc",
+            "warmInferMs": 0.19
+          },
+          {
+            "coldInferMs": 13.76,
+            "diskMB": 206.65,
+            "loadMs": 50.6,
+            "name": "Preprocessor.mlmodelc",
+            "warmInferMs": 10.56
+          }
+        ],
+        "computeUnits": "ane",
+        "diskMB": 216.85,
+        "label": "nvidia/parakeet-tdt_ctc-110m (stock Core ML FP16)",
+        "peakNeuralNoFootprintMB": 224.61,
+        "peakPhysFootprintMB": 21.78,
+        "peakResidentMB": 43.61,
+        "totalLoadMs": 72.1
+      },
+      "cpu_only": {
+        "afterInfer": {
+          "neuralNoFootprintMB": 0,
+          "physFootprintMB": 36.53,
+          "residentMB": 293.69
+        },
+        "afterLoad": {
+          "neuralNoFootprintMB": 0,
+          "physFootprintMB": 35.69,
+          "residentMB": 43.19
+        },
+        "baseline": {
+          "neuralNoFootprintMB": 0,
+          "physFootprintMB": 1.64,
+          "residentMB": 5.67
+        },
+        "components": [
+          {
+            "coldInferMs": 1.32,
+            "diskMB": 7.52,
+            "loadMs": 38,
+            "name": "Decoder.mlmodelc",
+            "warmInferMs": 0.13
+          },
+          {
+            "coldInferMs": 0.39,
+            "diskMB": 2.68,
+            "loadMs": 16.1,
+            "name": "JointDecision.mlmodelc",
+            "warmInferMs": 0.14
+          },
+          {
+            "coldInferMs": 46.5,
+            "diskMB": 206.65,
+            "loadMs": 311.7,
+            "name": "Preprocessor.mlmodelc",
+            "warmInferMs": 33.01
+          }
+        ],
+        "computeUnits": "cpu",
+        "diskMB": 216.85,
+        "label": "nvidia/parakeet-tdt_ctc-110m (stock Core ML FP16)",
+        "peakNeuralNoFootprintMB": 0,
+        "peakPhysFootprintMB": 70.36,
+        "peakResidentMB": 454.38,
+        "totalLoadMs": 367.4
+      }
+    }
+  ]
+}

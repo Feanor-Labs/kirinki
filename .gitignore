@@ -1,0 +1,35 @@
+# SwiftPM / Xcode
+.build/
+.swiftpm/
+*.xcodeproj
+*.xcworkspace
+DerivedData/
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Downloaded model weights & local audio
+*.mlmodelc/
+*.mlpackage/
+*.safetensors
+*.onnx
+*.nemo
+*.bin
+*.zip
+*.wav
+*.m4a
+*.mp3
+*.flac
+
+# OS & editor files
+.DS_Store
+.vscode/
+.idea/

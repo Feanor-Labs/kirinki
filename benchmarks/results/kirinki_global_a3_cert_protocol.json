@@ -1,0 +1,426 @@
+{
+  "protocol_name": "kirinki_global_a3_single_shot_sealed_certification",
+  "protocol_version": "1.0.0",
+  "status": "FROZEN_PRE_UNSEALING",
+  "frozen_at_utc": "2026-12-23T15:08:00+00:00",
+  "fleurs_test_touched_at_freeze": false,
+  "open_asr_touched_at_freeze": false,
+  "hard_stop_policy": {
+    "single_shot_sealed_certification": true,
+    "a3_gpu_hard_cap_usd": 6.0,
+    "program_cap_usd": 85.0,
+    "pre_a3_remaining_under_85_cap_usd": 10.5994,
+    "min_post_a3_remaining_under_85_cap_usd": 4.6,
+    "hard_stop_before_hf_publish_or_leaderboard_pr": true,
+    "hard_stop_before_auri_integration": true,
+    "forbidden_local_repo_mutations": [
+      "<redacted-local-workspace>"
+    ]
+  },
+  "frozen_release_candidate": {
+    "arm_id": "final_3800",
+    "lane_id": "kgA_final_3800",
+    "s3_bucket": "kirinki-110m-track3",
+    "s3_key": "kirinki_global/checkpoints/kgA_final_3800_final.pt",
+    "s3_uri": "hf://FeanorLabs/Kirinki-Global/model.safetensors",
+    "s3_etag": "a589e785c3f395a09350e43f03d86ea3-642",
+    "s3_size_bytes": 5378736982,
+    "s3_last_modified_utc": "2026-12-23T11:59:01+00:00",
+    "resumable_pair_s3_key": "kirinki_global/checkpoints/kgA_final_3800_resumable.pt",
+    "resumable_pair_s3_etag": "b13054a22970369b308fde4e2d1003ea-694",
+    "resumable_pair_s3_size_bytes": 5821554840,
+    "weights_finalized": true,
+    "assert_checkpoint_is_finalized_enforced": true,
+    "architecture": "24L Cohere Transcribe 2.0 Nano (442M) — Ch2 mixed-bit lut2/lut3/lut4 (A-R2-embed3 + ffn_only_2.65MB)",
+    "recipe": "A-R2-embed3",
+    "bit_overrides_bundle": "ffn_only_2.65MB",
+    "projected_complete_zip_mb": 135.125,
+    "summary_by_bits": {
+      "2": {
+        "tensors": 133,
+        "params": 235339776
+      },
+      "3": {
+        "tensors": 201,
+        "params": 203227136
+      },
+      "4": {
+        "tensors": 3,
+        "params": 3276800
+      }
+    },
+    "training_provenance": {
+      "git_commit": "f41816b",
+      "resumed_from_s3_key": "kirinki_global/checkpoints/kgA_sb_exp_2600_resumable.pt",
+      "audio_hours_start": 2600.537,
+      "audio_hours_end": 3800.821,
+      "final_step": 10608,
+      "cumulative_unique_shards_visited": 906,
+      "total_manifest_shards": 906,
+      "shard_coverage_pct": 100.0,
+      "max_abs_lang_share_drift_pp": 0.1194,
+      "max_bn_drift": 0.0,
+      "train_dev_group_overlap_count": 0
+    },
+    "pre_unseal_fleurs_validation_summary": {
+      "source_report": "benchmarks/kirinki_global_final_qat_3800.json",
+      "core12_auto_lid_macro_pct": 5.8573,
+      "core12_explicit_lang_macro_pct": 5.836,
+      "core12_auto_lid_delta_vs_nano_pp": 0.9019,
+      "core12_explicit_lang_delta_vs_nano_pp": 0.9858,
+      "all14_auto_lid_macro_pct": 6.6958,
+      "all14_explicit_lang_macro_pct": 6.7025,
+      "both_decode_canaries_passed": true,
+      "total_empty_count": 0
+    }
+  },
+  "baseline_comparison_model": {
+    "arm_id": "nano_fp16",
+    "hf_model_id": "CohereLabs/cohere-transcribe-2.0-nano",
+    "inference_protocol": "FP32 weights + CUDA BF16 autocast, greedy decode (do_sample=False, num_beams=1, dither=0.0, BatchNorm eval locked, alignment_head disabled)",
+    "published_open_asr_v1_18_0_7set_mean_wer_pct": 5.22,
+    "published_open_asr_v1_18_0_per_dataset_wer_pct": {
+      "ami_cleaned": 7.7,
+      "earnings22_aa_chunked": 5.05,
+      "gigaspeech_cleaned": 7.33,
+      "spgispeech": 2.18,
+      "urgent2024_noisy": 9.82,
+      "monsoon_en_in": 2.85,
+      "voxpopuli": 1.6
+    },
+    "supplementary_reference_baselines": {
+      "bark_3_0_classic_7set_mean_wer_pct": 4.94,
+      "kirinki_110m_en_classic_7set_e22aa_mean_wer_pct": 6.72,
+      "kirinki_110m_en_v1_19_7set_mean_wer_pct": 8.68
+    }
+  },
+  "frozen_shipping_scope_and_disclosures": {
+    "primary_shipping_scope": "core12",
+    "primary_shipping_languages": [
+      "en",
+      "es",
+      "fr",
+      "de",
+      "it",
+      "pt",
+      "pl",
+      "zh",
+      "ja",
+      "ko",
+      "ar",
+      "vi"
+    ],
+    "diagnostic_all14_languages": [
+      "en",
+      "es",
+      "fr",
+      "de",
+      "it",
+      "pt",
+      "nl",
+      "pl",
+      "el",
+      "zh",
+      "ja",
+      "ko",
+      "ar",
+      "vi"
+    ],
+    "untrained_diagnostic_languages": [
+      "nl",
+      "el"
+    ],
+    "untrained_diagnostic_languages_disclosure": "Dutch (nl) and Greek (el) were intentionally excluded from Stage-B/Final QAT (`core12`-only training) and showed +2.22 pp (nl) and +6.88 pp (el) regression vs FP16 Nano on FLEURS validation. Both languages remain evaluated on sealed FLEURS test and are reported explicitly in the separate `all14` diagnostic table (never merged into or hidden from `core12` primary shipping claims).",
+    "internal_dev_v2_a1_gate_disclosure": {
+      "a1_gate_passed": false,
+      "macro_pass": true,
+      "decode_canary_pass": true,
+      "per_lang_pass": false,
+      "nano_core12_explicit_macro_pct": 3.6744,
+      "final_3800_core12_explicit_macro_pct": 4.7661,
+      "macro_delta_pp": 1.0916,
+      "max_macro_delta_pp_gate": 1.5,
+      "effective_max_lang_delta_pp_gate": 2.1832,
+      "failing_langs": [
+        "vi"
+      ],
+      "vi_internal_dev_n_clips": 83,
+      "vi_internal_dev_nano_wer_pct": 5.0622,
+      "vi_internal_dev_final_3800_wer_pct": 7.3859,
+      "vi_internal_dev_delta_pp": 2.3237,
+      "vi_internal_dev_miss_pp": 0.1405,
+      "vi_fleurs_val_n_clips": 361,
+      "vi_fleurs_val_auto_lid_nano_wer_pct": 6.2368,
+      "vi_fleurs_val_auto_lid_final_3800_wer_pct": 6.2944,
+      "vi_fleurs_val_auto_lid_delta_pp": 0.0576,
+      "vi_fleurs_val_auto_lid_95ci_pp": [
+        -1.065,
+        1.0626
+      ],
+      "pl_fleurs_val_n_clips": 338,
+      "pl_fleurs_val_auto_lid_nano_wer_pct": 5.7407,
+      "pl_fleurs_val_auto_lid_final_3800_wer_pct": 8.0808,
+      "pl_fleurs_val_auto_lid_delta_pp": 2.3401,
+      "note": "On small 83-clip internal-dev v2, Vietnamese missed the 2x macro_delta per-language cap (2.1832 pp) by 0.1405 pp (+2.3237 pp), while achieving +0.0576 pp vs Nano on the 4.3x larger 361-clip FLEURS validation split (p=0.875). Both `pl` and `vi` (plus `ar` and `ja` decode health) are explicitly tracked on sealed FLEURS test."
+    },
+    "explicit_fleurs_test_watch_languages": [
+      "pl",
+      "vi",
+      "ar",
+      "ja"
+    ],
+    "paired_bootstrap_replicates": 2000,
+    "paired_bootstrap_seed": 2026
+  },
+  "frozen_normalizers": {
+    "fleurs_14": {
+      "en_mode": "open_asr_english",
+      "non_en_mode": "basic_keep_diacritics",
+      "cjk_strip_spaces": true,
+      "reference_field": "transcription",
+      "frozen_on_split": "validation",
+      "spec_sha256": "e6d625cb9a9ecac16f6eff1945f22fccff023188c4b79c8249d11f74e271b880"
+    },
+    "open_asr_english": {
+      "class": "benchmarks.open_asr_normalizer.normalizer.EnglishTextNormalizer",
+      "normalizer_py_sha256": "49110dd122205f5205cf286dde5ee1a27d55da1633c3034329c3f9bc806ca303"
+    },
+    "disfluency_speech_filler_preserving": {
+      "class": "kirinki.eval_global.FillerPreservingEnglishNormalizer",
+      "spec_sha256": "64387985bc69c47865e5b9a1ac829bd6dcb3bcf7de7ec9e74bfb9184160257cd",
+      "note": "Preserves spoken hesitation/filler tokens (um, uh, umm, uhh, er, erm, ah, hmm, hm, mm, mhm, uh-huh, etc.) while normalizing casing, punctuation, contractions, numbers, and whitespace cleanly."
+    }
+  },
+  "benchmarks": {
+    "fleurs_test_14": {
+      "policy": "EVAL_ONLY_BENCHMARK_POLICY:fleurs_test_14",
+      "hf_repo": "google/fleurs",
+      "hf_split": "test",
+      "modes": [
+        "auto_lid",
+        "explicit_lang"
+      ],
+      "verified_total_clips_all14": 9911,
+      "verified_total_clips_core12": 8897,
+      "verified_clips_by_lang": {
+        "en": {
+          "config": "en_us",
+          "num_rows": 647,
+          "in_core12": true
+        },
+        "es": {
+          "config": "es_419",
+          "num_rows": 908,
+          "in_core12": true
+        },
+        "fr": {
+          "config": "fr_fr",
+          "num_rows": 676,
+          "in_core12": true
+        },
+        "de": {
+          "config": "de_de",
+          "num_rows": 862,
+          "in_core12": true
+        },
+        "it": {
+          "config": "it_it",
+          "num_rows": 865,
+          "in_core12": true
+        },
+        "pt": {
+          "config": "pt_br",
+          "num_rows": 919,
+          "in_core12": true
+        },
+        "nl": {
+          "config": "nl_nl",
+          "num_rows": 364,
+          "in_core12": false
+        },
+        "pl": {
+          "config": "pl_pl",
+          "num_rows": 758,
+          "in_core12": true
+        },
+        "el": {
+          "config": "el_gr",
+          "num_rows": 650,
+          "in_core12": false
+        },
+        "zh": {
+          "config": "cmn_hans_cn",
+          "num_rows": 945,
+          "in_core12": true
+        },
+        "ja": {
+          "config": "ja_jp",
+          "num_rows": 650,
+          "in_core12": true
+        },
+        "ko": {
+          "config": "ko_kr",
+          "num_rows": 382,
+          "in_core12": true
+        },
+        "ar": {
+          "config": "ar_eg",
+          "num_rows": 428,
+          "in_core12": true
+        },
+        "vi": {
+          "config": "vi_vn",
+          "num_rows": 857,
+          "in_core12": true
+        }
+      }
+    },
+    "open_asr_v1_18_0_official_7_set": {
+      "official_subset_ids": [
+        "ami_cleaned",
+        "earnings22_aa_chunked",
+        "gigaspeech_cleaned",
+        "spgispeech",
+        "urgent2024_noisy",
+        "monsoon_en_in",
+        "voxpopuli"
+      ],
+      "strict_isolation_rule": "NEVER mix LibriSpeech or TED-LIUM into official_v1_18_0_7_set macro average.",
+      "verified_total_clips_or_chunks": 69985,
+      "datasets": {
+        "ami_cleaned": {
+          "hf_repo": "hf-audio/open-asr-leaderboard",
+          "hf_config": "ami_cleaned",
+          "hf_split": "test",
+          "verified_num_rows": 7805,
+          "nano_published_wer_pct": 7.7
+        },
+        "earnings22_aa_chunked": {
+          "hf_repo": "ArtificialAnalysis/Earnings22-Cleaned-AA-chunked",
+          "hf_config": null,
+          "hf_split": "jsonl_v1",
+          "reference_repo": "ArtificialAnalysis/Earnings22-Cleaned-AA",
+          "verified_num_chunks": 341,
+          "verified_num_parent_calls": 6,
+          "nano_published_wer_pct": 5.05
+        },
+        "gigaspeech_cleaned": {
+          "hf_repo": "hf-audio/open-asr-leaderboard",
+          "hf_config": "gigaspeech_cleaned",
+          "hf_split": "test",
+          "verified_num_rows": 18768,
+          "nano_published_wer_pct": 7.33
+        },
+        "spgispeech": {
+          "hf_repo": "hf-audio/open-asr-leaderboard",
+          "hf_config": "spgispeech",
+          "hf_split": "test",
+          "verified_num_rows": 39341,
+          "nano_published_wer_pct": 2.18
+        },
+        "urgent2024_noisy": {
+          "hf_repo": "hf-audio/open-asr-leaderboard",
+          "hf_config": "urgent2024",
+          "hf_split": "test",
+          "verified_num_rows": 1000,
+          "nano_published_wer_pct": 9.82
+        },
+        "monsoon_en_in": {
+          "hf_repo": "VoiceArena/MonsoonASR-Open-ASR-leaderboard-en-IN",
+          "hf_config": null,
+          "hf_split": "test",
+          "verified_num_rows": 2102,
+          "nano_published_wer_pct": 2.85
+        },
+        "voxpopuli": {
+          "hf_repo": "hf-audio/open-asr-leaderboard",
+          "hf_config": "voxpopuli_cleaned_aa",
+          "hf_split": "test",
+          "verified_num_rows": 628,
+          "nano_published_wer_pct": 1.6
+        }
+      }
+    },
+    "open_asr_supplementary": {
+      "supplementary_subset_ids": [
+        "librispeech_clean",
+        "librispeech_other",
+        "tedlium_v3"
+      ],
+      "classic_7_set_ids": [
+        "librispeech_clean",
+        "librispeech_other",
+        "ami_cleaned",
+        "earnings22_aa_chunked",
+        "gigaspeech_cleaned",
+        "spgispeech",
+        "voxpopuli"
+      ],
+      "classic_8_set_ids": [
+        "librispeech_clean",
+        "librispeech_other",
+        "ami_cleaned",
+        "earnings22_aa_chunked",
+        "gigaspeech_cleaned",
+        "spgispeech",
+        "voxpopuli",
+        "tedlium_v3"
+      ],
+      "datasets": {
+        "librispeech_clean": {
+          "hf_repo": "hf-audio/open-asr-leaderboard",
+          "hf_config": "librispeech",
+          "hf_split": "test.clean",
+          "verified_num_rows": 2620
+        },
+        "librispeech_other": {
+          "hf_repo": "hf-audio/open-asr-leaderboard",
+          "hf_config": "librispeech",
+          "hf_split": "test.other",
+          "verified_num_rows": 2939
+        },
+        "tedlium_v3": {
+          "hf_repo": "sanchit-gandhi/tedlium-data",
+          "hf_config": null,
+          "hf_split": "test",
+          "verified_num_rows": 1469,
+          "verified_scored_rows_excluding_ignore_markers": 1155,
+          "skip_text_values": [
+            "ignore_time_segment_in_scoring"
+          ]
+        }
+      }
+    },
+    "disfluency_speech": {
+      "policy": "EVAL_ONLY_BENCHMARK_POLICY:disfluency_speech",
+      "hf_repo": "amaai-lab/DisfluencySpeech",
+      "hf_config": null,
+      "hf_split": "test",
+      "verified_num_rows": 250,
+      "modes": {
+        "verbatim": {
+          "prompt_mode": "verbatim",
+          "reference_column": "transcript_a",
+          "primary_scorer": "FillerPreservingEnglishNormalizer",
+          "secondary_scorer": "EnglishTextNormalizer"
+        },
+        "clean": {
+          "prompt_mode": "clean",
+          "clean_token_id": 222,
+          "reference_column": "transcript_c",
+          "primary_scorer": "FillerPreservingEnglishNormalizer",
+          "secondary_scorer": "EnglishTextNormalizer"
+        }
+      }
+    }
+  },
+  "s3_resumable_cache_prefix": "kirinki_global/evals/a3_cert",
+  "live_1clip_probe_verified": {
+    "probed_at_utc": "2026-12-23T15:07:10+00:00",
+    "active_splits_probed": 25,
+    "active_splits_ok": 25,
+    "auth_or_gated_errors": 0,
+    "note": "Probed all 14 google/fleurs test languages + all 7 Open ASR v1.18.0 sets + 3 supplementary English sets + DisfluencySpeech test with Audio(decode=False) + decode_hf_audio_obj. Note: hf-audio/open-asr-leaderboard/tedlium returned StopIteration (0 rows), so TED-LIUM v3 uses verified sanchit-gandhi/tedlium-data (1,469 rows / 1,155 scored)."
+  },
+  "protocol_sha256": "c1df3fe006ab7bb6f45a53987a40d81fe8a3b483d8e81c8a3a64608f5d26e817"
+}

@@ -1,0 +1,745 @@
+{
+  "benchmarks": {
+    "disfluency_speech": {
+      "dataset": "amaai-lab/DisfluencySpeech (test, 250 clips, 27.22 min)",
+      "kirinki_110m_raw": {
+        "cleaned_transcript_c_wer_filler_preserving": 12.86,
+        "cleaned_transcript_c_wer_oasr_norm": 11.35,
+        "verbatim_transcript_a_wer_filler_preserving": 7.27,
+        "verbatim_transcript_a_wer_oasr_norm": 5.0,
+        "timing": {
+          "clips": 250,
+          "decode_errors": 0,
+          "asr_errors": 0,
+          "total_audio_s": 1632.97,
+          "total_audio_h": 0.454,
+          "total_wall_s": 11.5,
+          "rtfx": 367.7,
+          "ms_per_min_audio": 163.2,
+          "p50_ms": 17,
+          "p95_ms": 20,
+          "peak_footprint_mb": 45.3
+        }
+      },
+      "kirinki_110m_plus_edit_14m": {
+        "default_tau": 0.65,
+        "cleaned_transcript_c_wer_filler_preserving": 10.08,
+        "cleaned_transcript_c_wer_oasr_norm": 8.93,
+        "cleaned_transcript_c_wer_plus_itn": 10.35,
+        "tau_sensitivity_filler_preserving": {
+          "0.65": 10.08,
+          "0.55": 10.11,
+          "0.5": 10.17
+        },
+        "tau_sensitivity_oasr_norm": {
+          "0.65": 8.93,
+          "0.55": 8.97,
+          "0.5": 9.05
+        },
+        "edit_mean_ms_per_clip": 1.08,
+        "edit_ms_per_min_audio": 9.9,
+        "combined_ms_per_min_audio": 173.1,
+        "combined_rtfx": 346.7
+      },
+      "baseline_parakeet_110m_int8": {
+        "cleaned_transcript_c_wer_filler_preserving": 11.87,
+        "cleaned_transcript_c_wer_oasr_norm": 10.84,
+        "verbatim_transcript_a_wer_filler_preserving": 7.83,
+        "verbatim_transcript_a_wer_oasr_norm": 5.18,
+        "timing": {
+          "clips": 250,
+          "decode_errors": 0,
+          "asr_errors": 0,
+          "total_audio_s": 1632.97,
+          "total_audio_h": 0.454,
+          "total_wall_s": 11.4,
+          "rtfx": 291.6,
+          "ms_per_min_audio": 205.8,
+          "p50_ms": 21,
+          "p95_ms": 27,
+          "peak_footprint_mb": 44.8
+        }
+      }
+    },
+    "voice_arena_dictation": {
+      "dataset": "VoiceArena/Dictation_Dataset (public test, 151 clips)",
+      "v2_native_summary": [
+        {
+          "pipeline": "shipped_4.2.2_int8 (Raw ASR)",
+          "disk_mb": 114.52,
+          "p50_ms": 48,
+          "rtfx": 370.6,
+          "peak_mb": 49.5,
+          "spoken_itn_wer": 5.24,
+          "spoken_basic_wer": 5.34,
+          "spoken_raw_wer": 13.68,
+          "intended_itn_wer": 11.71,
+          "intended_basic_wer": 15.25,
+          "intended_raw_wer": 25.27
+        },
+        {
+          "pipeline": "shipped_4.2.2_int8 + ITN v2",
+          "disk_mb": 114.52,
+          "p50_ms": 48,
+          "rtfx": 370.6,
+          "peak_mb": 49.5,
+          "spoken_itn_wer": 5.24,
+          "spoken_basic_wer": 5.34,
+          "spoken_raw_wer": 13.68,
+          "intended_itn_wer": 10.19,
+          "intended_basic_wer": 10.41,
+          "intended_raw_wer": 20.47
+        },
+        {
+          "pipeline": "kirinki_110m_mixed_lut4_lut6 (Raw ASR)",
+          "disk_mb": 72.82,
+          "p50_ms": 35,
+          "rtfx": 514.2,
+          "peak_mb": 49.5,
+          "spoken_itn_wer": 4.94,
+          "spoken_basic_wer": 5.04,
+          "spoken_raw_wer": 12.9,
+          "intended_itn_wer": 11.58,
+          "intended_basic_wer": 15.24,
+          "intended_raw_wer": 25.02
+        },
+        {
+          "pipeline": "kirinki_110m_mixed_lut4_lut6 + ITN v2",
+          "disk_mb": 72.82,
+          "p50_ms": 35,
+          "rtfx": 514.2,
+          "peak_mb": 49.5,
+          "spoken_itn_wer": 4.94,
+          "spoken_basic_wer": 5.04,
+          "spoken_raw_wer": 12.9,
+          "intended_itn_wer": 9.95,
+          "intended_basic_wer": 10.25,
+          "intended_raw_wer": 19.98
+        },
+        {
+          "pipeline": "kirinki_110m_mixed_lut4_lut6 + Kirinki-Edit-14M + ITN v2",
+          "disk_mb": 80.78,
+          "compiled_weights_mb": 79.66,
+          "p50_ms": 36.1,
+          "edit_p50_ms": 1.13,
+          "rtfx": 514.2,
+          "peak_mb": 49.5,
+          "spoken_itn_wer": 4.94,
+          "spoken_basic_wer": 5.04,
+          "spoken_raw_wer": 12.9,
+          "intended_itn_wer": 8.69,
+          "intended_basic_wer": 8.91,
+          "intended_raw_wer": 18.46
+        },
+        {
+          "pipeline": "kirinki_110m_v2_lut4_pgc16 (Raw ASR)",
+          "disk_mb": 63.31,
+          "p50_ms": 35,
+          "rtfx": 513.6,
+          "peak_mb": 50.5,
+          "spoken_itn_wer": 5.85,
+          "spoken_basic_wer": 5.95,
+          "spoken_raw_wer": 13.94,
+          "intended_itn_wer": 12.65,
+          "intended_basic_wer": 16.14,
+          "intended_raw_wer": 25.93
+        },
+        {
+          "pipeline": "kirinki_110m_v2_lut4_pgc16 + ITN v2",
+          "disk_mb": 63.31,
+          "p50_ms": 35,
+          "rtfx": 513.6,
+          "peak_mb": 50.5,
+          "spoken_itn_wer": 5.85,
+          "spoken_basic_wer": 5.95,
+          "spoken_raw_wer": 13.94,
+          "intended_itn_wer": 11.0,
+          "intended_basic_wer": 11.31,
+          "intended_raw_wer": 21.19
+        },
+        {
+          "pipeline": "kirinki_110m_v2_lut4_pgc16 + Kirinki-Edit-14M + ITN v2",
+          "disk_mb": 71.27,
+          "compiled_weights_mb": 70.15,
+          "p50_ms": 36.1,
+          "edit_p50_ms": 1.09,
+          "rtfx": 513.6,
+          "peak_mb": 50.5,
+          "spoken_itn_wer": 5.85,
+          "spoken_basic_wer": 5.95,
+          "spoken_raw_wer": 13.94,
+          "intended_itn_wer": 9.89,
+          "intended_basic_wer": 10.08,
+          "intended_raw_wer": 19.8
+        }
+      ],
+      "oasr_normalized": {
+        "baseline_110m_spoken_wer": 4.76,
+        "baseline_110m_intended_wer": 9.51,
+        "kirinki_110m_raw_spoken_wer": 4.47,
+        "kirinki_110m_itn_intended_wer": 9.12,
+        "kirinki_full_clean_intended_wer": 7.88
+      }
+    },
+    "voice_arena_entity": {
+      "dataset": "VoiceArena/Entity_ASR_Dataset (test, 931 clips, 7 English accents, 5.92 h)",
+      "kirinki_raw_oasr_wer": 20.21,
+      "kirinki_itn_oasr_wer": 19.62,
+      "kirinki_raw_basic_wer": 35.44,
+      "kirinki_itn_basic_wer": 22.4,
+      "baseline_raw_oasr_wer": 19.17,
+      "baseline_raw_basic_wer": 34.19,
+      "per_accent": {
+        "east_african": {
+          "clips": 133,
+          "kirinki_raw_oasr_wer": 20.74,
+          "kirinki_itn_oasr_wer": 20.21,
+          "kirinki_itn_basic_wer": 23.57,
+          "baseline_raw_oasr_wer": 19.64
+        },
+        "filipino": {
+          "clips": 133,
+          "kirinki_raw_oasr_wer": 19.32,
+          "kirinki_itn_oasr_wer": 18.69,
+          "kirinki_itn_basic_wer": 20.9,
+          "baseline_raw_oasr_wer": 18.05
+        },
+        "indian": {
+          "clips": 133,
+          "kirinki_raw_oasr_wer": 20.36,
+          "kirinki_itn_oasr_wer": 19.7,
+          "kirinki_itn_basic_wer": 22.63,
+          "baseline_raw_oasr_wer": 19.03
+        },
+        "mexican": {
+          "clips": 133,
+          "kirinki_raw_oasr_wer": 21.12,
+          "kirinki_itn_oasr_wer": 20.66,
+          "kirinki_itn_basic_wer": 23.34,
+          "baseline_raw_oasr_wer": 20.13
+        },
+        "nigerian": {
+          "clips": 133,
+          "kirinki_raw_oasr_wer": 23.43,
+          "kirinki_itn_oasr_wer": 22.73,
+          "kirinki_itn_basic_wer": 25.1,
+          "baseline_raw_oasr_wer": 22.85
+        },
+        "portuguese": {
+          "clips": 133,
+          "kirinki_raw_oasr_wer": 19.37,
+          "kirinki_itn_oasr_wer": 18.9,
+          "kirinki_itn_basic_wer": 21.63,
+          "baseline_raw_oasr_wer": 18.63
+        },
+        "us": {
+          "clips": 133,
+          "kirinki_raw_oasr_wer": 17.12,
+          "kirinki_itn_oasr_wer": 16.41,
+          "kirinki_itn_basic_wer": 19.61,
+          "baseline_raw_oasr_wer": 15.83
+        }
+      },
+      "timing_kirinki": {
+        "clips": 931,
+        "decode_errors": 0,
+        "asr_errors": 0,
+        "total_audio_s": 21304.63,
+        "total_audio_h": 5.918,
+        "total_wall_s": 87.7,
+        "rtfx": 496.1,
+        "ms_per_min_audio": 120.9,
+        "p50_ms": 43,
+        "p95_ms": 62,
+        "peak_footprint_mb": 45.5
+      },
+      "timing_baseline": {
+        "clips": 931,
+        "decode_errors": 0,
+        "asr_errors": 0,
+        "total_audio_s": 21304.63,
+        "total_audio_h": 5.918,
+        "total_wall_s": 98.5,
+        "rtfx": 351.8,
+        "ms_per_min_audio": 170.5,
+        "p50_ms": 61,
+        "p95_ms": 89,
+        "peak_footprint_mb": 43.5
+      }
+    },
+    "librispeech_clean": {
+      "dataset": "LibriSpeech test-clean",
+      "scored_clips": 2620,
+      "kirinki_110m_wer": 2.54,
+      "timing": {
+        "clips": 2620,
+        "decode_errors": 0,
+        "asr_errors": 0,
+        "total_audio_s": 19452.48,
+        "total_audio_h": 5.403,
+        "total_wall_s": 61.0,
+        "rtfx": 377.6,
+        "ms_per_min_audio": 158.9,
+        "p50_ms": 16,
+        "p95_ms": 42,
+        "peak_footprint_mb": 38.3
+      },
+      "baseline_110m_int8_wer": 2.4,
+      "timing_baseline": {
+        "clips": 2620,
+        "decode_errors": 0,
+        "asr_errors": 0,
+        "total_audio_s": 19452.48,
+        "total_audio_h": 5.403,
+        "total_wall_s": 76.3,
+        "rtfx": 294.4,
+        "ms_per_min_audio": 203.8,
+        "p50_ms": 21,
+        "p95_ms": 56,
+        "peak_footprint_mb": 37.5
+      }
+    },
+    "librispeech_other": {
+      "dataset": "LibriSpeech test-other",
+      "scored_clips": 2939,
+      "kirinki_110m_wer": 5.41,
+      "timing": {
+        "clips": 2939,
+        "decode_errors": 0,
+        "asr_errors": 0,
+        "total_audio_s": 19229.57,
+        "total_audio_h": 5.342,
+        "total_wall_s": 62.9,
+        "rtfx": 356.7,
+        "ms_per_min_audio": 168.2,
+        "p50_ms": 16,
+        "p95_ms": 37,
+        "peak_footprint_mb": 37.1
+      },
+      "baseline_110m_int8_wer": 5.22,
+      "timing_baseline": {
+        "clips": 2939,
+        "decode_errors": 0,
+        "asr_errors": 0,
+        "total_audio_s": 19229.57,
+        "total_audio_h": 5.342,
+        "total_wall_s": 77.7,
+        "rtfx": 280.1,
+        "ms_per_min_audio": 214.2,
+        "p50_ms": 20,
+        "p95_ms": 51,
+        "peak_footprint_mb": 38.0
+      }
+    },
+    "voxpopuli": {
+      "dataset": "VoxPopuli (AA-Cleaned)",
+      "scored_clips": 628,
+      "kirinki_110m_wer": 3.89,
+      "timing": {
+        "clips": 628,
+        "decode_errors": 0,
+        "asr_errors": 0,
+        "total_audio_s": 7122.38,
+        "total_audio_h": 1.978,
+        "total_wall_s": 23.9,
+        "rtfx": 456.7,
+        "ms_per_min_audio": 131.4,
+        "p50_ms": 20,
+        "p95_ms": 44,
+        "peak_footprint_mb": 37.0
+      },
+      "baseline_110m_int8_wer": 3.85,
+      "timing_baseline": {
+        "clips": 628,
+        "decode_errors": 0,
+        "asr_errors": 0,
+        "total_audio_s": 7122.38,
+        "total_audio_h": 1.978,
+        "total_wall_s": 34.6,
+        "rtfx": 272.2,
+        "ms_per_min_audio": 220.4,
+        "p50_ms": 31,
+        "p95_ms": 68,
+        "peak_footprint_mb": 40.0
+      }
+    },
+    "tedlium_v3": {
+      "dataset": "TED-LIUM v3 (test)",
+      "scored_clips": 1155,
+      "kirinki_110m_wer": 3.97,
+      "timing": {
+        "clips": 1155,
+        "decode_errors": 0,
+        "asr_errors": 11,
+        "total_audio_s": 9413.58,
+        "total_audio_h": 2.615,
+        "total_wall_s": 34.3,
+        "rtfx": 377.6,
+        "ms_per_min_audio": 158.9,
+        "p50_ms": 19,
+        "p95_ms": 40,
+        "peak_footprint_mb": 25.5
+      },
+      "baseline_110m_int8_wer": 4.05,
+      "timing_baseline": {
+        "clips": 1155,
+        "decode_errors": 0,
+        "asr_errors": 11,
+        "total_audio_s": 9413.58,
+        "total_audio_h": 2.615,
+        "total_wall_s": 43.9,
+        "rtfx": 271.2,
+        "ms_per_min_audio": 221.3,
+        "p50_ms": 27,
+        "p95_ms": 59,
+        "peak_footprint_mb": 25.6
+      }
+    },
+    "urgent2024_clean": {
+      "dataset": "URGENT 2024 (Clean)",
+      "scored_clips": 1000,
+      "kirinki_110m_wer": 7.07,
+      "timing": {
+        "clips": 1000,
+        "decode_errors": 0,
+        "asr_errors": 0,
+        "total_audio_s": 6928.64,
+        "total_audio_h": 1.925,
+        "total_wall_s": 29.8,
+        "rtfx": 334.7,
+        "ms_per_min_audio": 179.3,
+        "p50_ms": 19,
+        "p95_ms": 28,
+        "peak_footprint_mb": 23.8
+      },
+      "baseline_110m_int8_wer": 7.12,
+      "timing_baseline": {
+        "clips": 1000,
+        "decode_errors": 0,
+        "asr_errors": 0,
+        "total_audio_s": 6928.64,
+        "total_audio_h": 1.925,
+        "total_wall_s": 35.2,
+        "rtfx": 267.0,
+        "ms_per_min_audio": 224.8,
+        "p50_ms": 24,
+        "p95_ms": 37,
+        "peak_footprint_mb": 25.5
+      }
+    },
+    "urgent2024_noisy": {
+      "dataset": "URGENT 2024 (Noisy)",
+      "scored_clips": 1000,
+      "kirinki_110m_wer": 15.7,
+      "timing": {
+        "clips": 1000,
+        "decode_errors": 0,
+        "asr_errors": 0,
+        "total_audio_s": 6928.64,
+        "total_audio_h": 1.925,
+        "total_wall_s": 29.7,
+        "rtfx": 337.3,
+        "ms_per_min_audio": 177.9,
+        "p50_ms": 19,
+        "p95_ms": 28,
+        "peak_footprint_mb": 24.2
+      },
+      "baseline_110m_int8_wer": 15.56,
+      "timing_baseline": {
+        "clips": 1000,
+        "decode_errors": 0,
+        "asr_errors": 0,
+        "total_audio_s": 6928.64,
+        "total_audio_h": 1.925,
+        "total_wall_s": 36.8,
+        "rtfx": 250.9,
+        "ms_per_min_audio": 239.1,
+        "p50_ms": 25,
+        "p95_ms": 41,
+        "peak_footprint_mb": 23.8
+      }
+    },
+    "monsoon_en_in": {
+      "dataset": "Voice Arena Monsoon (en-IN)",
+      "scored_clips": 2102,
+      "kirinki_110m_wer": 5.97,
+      "timing": {
+        "clips": 2102,
+        "decode_errors": 0,
+        "asr_errors": 0,
+        "total_audio_s": 20247.61,
+        "total_audio_h": 5.624,
+        "total_wall_s": 54.9,
+        "rtfx": 480.6,
+        "ms_per_min_audio": 124.9,
+        "p50_ms": 20,
+        "p95_ms": 26,
+        "peak_footprint_mb": 29.7
+      }
+    },
+    "earnings22_aa_chunked": {
+      "dataset": "Earnings22-Cleaned-AA-chunked (6 calls / 341 chunks, 1.9 h)",
+      "scored_parent_calls": 6,
+      "chunks": 341,
+      "kirinki_110m_wer": 10.13,
+      "timing": {
+        "clips": 341,
+        "asr_errors": 0,
+        "total_audio_s": 6900.94,
+        "total_audio_h": 1.917,
+        "total_wall_s": 18.5,
+        "rtfx": 398.9,
+        "ms_per_min_audio": 150.4,
+        "p50_ms": 53,
+        "p95_ms": 85,
+        "peak_footprint_mb": 33.0
+      }
+    },
+    "earnings22": {
+      "dataset": "Earnings-22 (test)",
+      "scored_clips": 2737,
+      "kirinki_110m_wer": 12.99,
+      "timing": {
+        "clips": 2741,
+        "decode_errors": 0,
+        "asr_errors": 209,
+        "total_audio_s": 19417.59,
+        "total_audio_h": 5.394,
+        "total_wall_s": 69.8,
+        "rtfx": 348.8,
+        "ms_per_min_audio": 172.0,
+        "p50_ms": 18,
+        "p95_ms": 45,
+        "peak_footprint_mb": 29.8
+      }
+    },
+    "ami_cleaned": {
+      "dataset": "AMI Meeting Corpus (Cleaned)",
+      "scored_clips": 7715,
+      "kirinki_110m_wer": 12.97,
+      "timing": {
+        "clips": 7805,
+        "decode_errors": 0,
+        "asr_errors": 0,
+        "total_audio_s": 28856.7,
+        "total_audio_h": 8.016,
+        "total_wall_s": 153.3,
+        "rtfx": 228.6,
+        "ms_per_min_audio": 262.4,
+        "p50_ms": 15,
+        "p95_ms": 22,
+        "peak_footprint_mb": 23.5
+      }
+    },
+    "gigaspeech_cleaned": {
+      "dataset": "GigaSpeech (Cleaned)",
+      "scored_clips": 18757,
+      "kirinki_110m_wer": 9.49,
+      "timing": {
+        "clips": 18768,
+        "decode_errors": 0,
+        "asr_errors": 0,
+        "total_audio_s": 126528.79,
+        "total_audio_h": 35.147,
+        "total_wall_s": 446.9,
+        "rtfx": 311.5,
+        "ms_per_min_audio": 192.6,
+        "p50_ms": 18,
+        "p95_ms": 35,
+        "peak_footprint_mb": 37.3
+      }
+    },
+    "spgispeech": {
+      "dataset": "SPGISpeech (test)",
+      "scored_clips": 39341,
+      "kirinki_110m_wer": 2.61,
+      "timing": {
+        "clips": 39341,
+        "decode_errors": 0,
+        "asr_errors": 0,
+        "total_audio_s": 360007.5,
+        "total_audio_h": 100.002,
+        "total_wall_s": 899.5,
+        "rtfx": 428.3,
+        "ms_per_min_audio": 140.1,
+        "p50_ms": 19,
+        "p95_ms": 31,
+        "peak_footprint_mb": 25.8
+      }
+    }
+  },
+  "examples": {
+    "disfluency_speech": [
+      {
+        "spoken_ref": "Or, you know, what, whatever the case may be. And, and may not have any idea of what, what the standard punishment would be for it.",
+        "clean_ref": "Or, whatever the case may be. and may not have any idea of what the standard punishment would be for it.",
+        "kirinki_raw": "Or, you know, whatever the case may be and may not have any idea of what the standard punishment would be for it.",
+        "kirinki_clean": "Or whatever the case may be and may not have any idea of what the standard punishment would be for it."
+      },
+      {
+        "spoken_ref": "Boy, they've had a hard time. They said they've lost a lot of squeakers.",
+        "clean_ref": "Boy, they've had a hard time. They said they've lost a lot of squeakers.",
+        "kirinki_raw": "Boy, they've had a hard time. They said they've lost a lot of squeakers",
+        "kirinki_clean": "Boy, they've had a hard time They said they've lost a lot of squeakers"
+      },
+      {
+        "spoken_ref": "Uh, when you get to be my age and you start abusing your systems, you get blown away.",
+        "clean_ref": "when you get to be my age and you start abusing your systems, you get blown away.",
+        "kirinki_raw": "Uh, when you get to be my age and you start abusing your systems, you get blown away",
+        "kirinki_clean": "when you get to be my age and you start abusing your systems, you get blown away"
+      },
+      {
+        "spoken_ref": "For instance, that, and I could, you know, I could envision a society where that would happen and make an interesting, uh, uh, story or whatever.",
+        "clean_ref": "For instance, that, and I could envision a society where that would happen and make an interesting, story or whatever.",
+        "kirinki_raw": "For instance, that and you know, I could envision a society where that would happen and make an interesting story or whatever.",
+        "kirinki_clean": "For instance, that and I could envision a society where that would happen and make an interesting story or whatever."
+      },
+      {
+        "spoken_ref": "And that's it. You just mix it all together and pop it in the oven just to, you know, heat it through.",
+        "clean_ref": "And that's it. You just mix it all together and pop it in the oven just to, heat it through.",
+        "kirinki_raw": "And that's it. You just mix it all together and pop it in the oven just to you know, heat it through",
+        "kirinki_clean": "And that's it. You just mix it all together and pop it in the oven just to heat it through"
+      },
+      {
+        "spoken_ref": "But, but it is hard, once they get that age, I mean, their friends are the most important thing there is.",
+        "clean_ref": "but it is hard, once they get that age, their friends are the most important thing there is.",
+        "kirinki_raw": "But it is hard once they get that age. I mean, their friends are the most important thing there is.",
+        "kirinki_clean": "But it is hard once they get that age. their friends are the most important thing there is."
+      },
+      {
+        "spoken_ref": "I know, because we can go spend fifteen dollars just getting in And then if you want popcorn and stuff You know popcorn is not that expensive.",
+        "clean_ref": "I know, because we can go spend fifteen dollars just getting in And then if you want popcorn and stuff popcorn is not that expensive.",
+        "kirinki_raw": "I know because we can go spend fifteen dollars just getting in. And then if you want popcorn and stuff, you know, popcorn is not that expensive.",
+        "kirinki_clean": "I know because we can go spend fifteen dollars just getting in. And then if you want popcorn and stuff popcorn is not that expensive."
+      },
+      {
+        "spoken_ref": "Or, you know, to find a job where they can learn how to support themselves, I mean, I guess we're getting kind of off the subject, , here, but.",
+        "clean_ref": "Or, to find a job where they can learn how to support themselves, I guess we're getting kind of off the subject,, here, but.",
+        "kirinki_raw": "or you know, to find a job where they can learn how to support themselves. I mean, I guess we're getting kind of off the subject here, but",
+        "kirinki_clean": "or to find a job where they can learn how to support themselves. I guess we're getting kind of off the subject here, but"
+      }
+    ],
+    "voice_arena_dictation": [
+      {
+        "id": "dict_0014",
+        "spoken_ref": "I'm on the checkout v two feature branch, how do I undo my last git commit but keep the changes staged? Actually no, the last three commits, not just one.",
+        "intended_ref": "I'm on the checkout v2 feature branch. How do I undo my last three git commits but keep the changes staged?",
+        "kirinki_raw": "I'm on the checkout V two feature branch. How do I undo my last get commit but keep the changes staged? Actually, no. The last three commits, not just one.",
+        "kirinki_clean_itn": "I'm on the checkout v2 feature branch. How do I undo my last get commit but keep the changes staged? The last three commits, not just one."
+      },
+      {
+        "id": "dict_0023",
+        "spoken_ref": "I need a quick variance explanation for the October budget report. Marketing spent sixty two thousand against a budget of fifty five thousand, so we're over by seven thousand, wait no, the budget was fifty eight, so we're over by four thousand. Most of it was the trade show in Austin. Write two or three sentences I can drop into the report for the CFO, and keep it neutral.",
+        "intended_ref": "I need a quick variance explanation for the October budget report. Marketing spent $62,000 against a budget of $58,000, so we're over by $4,000. Most of it was the trade show in Austin. Write two or three sentences I can drop into the report for the CFO, and keep it neutral.",
+        "kirinki_raw": "I need a quick variance explanation for the October budget report. Marketing spent sixty two thousand against a budget of fifty five thousand, so we're over by seven thousand. Wait no, the budget was fifty eight, so we were over by four thousand. Most of it was the trade show in Austin. Write two or three sentences I can drop into the report for the CFO and keep it neutral",
+        "kirinki_clean_itn": "I need a quick variance explanation for the October budget report. Marketing spent 62,000 against a budget of 55,000, budget was 58, so we were over by 4000. Most of it was the trade show in Austin. Write two or three sentences I can drop into the report for the CFO and keep it neutral"
+      },
+      {
+        "id": "dict_0053",
+        "spoken_ref": "Look at the Swift crash report I dropped in the chat. It's crashing in the feed view controller when the user scrolls really fast, and it looks like an index out of range. This started in build four point two, wait, no, four point three, when we added the prefetching. Can you find where we're reading from the array after it's been reloaded and make that safe? Don't rewrite the whole data source, just fix the race.",
+        "intended_ref": "Look at the Swift crash report I dropped in the chat. It's crashing in the feed view controller when the user scrolls really fast, and it looks like an index out of range. This started in build 4.3, when we added the prefetching. Can you find where we're reading from the array after it's been reloaded and make that safe? Don't rewrite the whole data source, just fix the race.",
+        "kirinki_raw": "Look at the swift crash report I dropped in the chat. It's crashing in the feed view controller when the user scrolls really fast and it looks like an index out of range. This started in build four point two wait, no, four point three. when we added the prefetching. Can you find where we're reading from the array after it's been reloaded and make it that safe? Don't rewrite the whole data source. Just fix the race.",
+        "kirinki_clean_itn": "Look at the swift crash report I dropped in the chat. It's crashing in the feed view controller when the user scrolls really fast and it looks like an index out of range. This started in build 4.3. when we added the prefetching. Can you find where we're reading from the array after it's been reloaded and make it that safe? Don't rewrite the whole data source. Just fix the race."
+      },
+      {
+        "id": "dict_0077",
+        "spoken_ref": "Q four budget review. Marketing's at sixty two percent of their annual spend and there's ten weeks left. The Austin trade show booth came in at fourteen thousand two hundred, which is about three grand over the estimate. Jordan Okafor wants to move eight thousand from events into paid search for December, and finance needs the revised forecast by Friday, November sixth. Tracking sheet's in the shared drive under budget slash twenty twenty six.",
+        "intended_ref": "Q4 budget review: Marketing's at 62% of their annual spend and there's 10 weeks left. The Austin trade show booth came in at $14,200, which is about $3K over the estimate. Jordan Okafor wants to move $8,000 from events into paid search for December, and finance needs the revised forecast by Friday, November 6. Tracking sheet's in the shared drive under budget/2026.",
+        "kirinki_raw": "Q four budget review. Marketing is at sixty two percent of their annual spend and there's ten weeks left. The Austin Trade Show booth came in at fourteen thousand two hundred, which is about three grand over the estimate. Jordan Okafar wants to move eight thousand from events into paid search for December, and finance needs to revise forecast by Friday, november sixth, tracking sheets in the share drive under budget slash twenty twenty six",
+        "kirinki_clean_itn": "Q4 budget review. Marketing is at 62% of their annual spend and there's 10 weeks left. The Austin Trade Show booth came in at 14,200, which is about three grand over the estimate. Jordan Okafar wants to move 8000 from events into paid search for December, and finance needs to revise forecast by Friday, november 6th, tracking sheets in the share drive under budget/2026"
+      },
+      {
+        "id": "dict_0087",
+        "spoken_ref": "Hi, for the plumber visit, I'll leave the spare key at the front desk, sorry, with my neighbor across the hall, the desk closes early on Sundays. Thanks.",
+        "intended_ref": "Hi,\n\nFor the plumber visit, I'll leave the spare key with my neighbor across the hall, the desk closes early on Sundays.\n\nThanks.",
+        "kirinki_raw": "Hi, for the plumber visit, I'll leave the Spirake at the front desk. Sorry, with my neighbors across the hall, the desk closes early on Sundays. Thanks.",
+        "kirinki_clean_itn": "Hi, for the plumber visit, I'll leave the Spirake at the front with my neighbors across the hall, the desk closes early on Sundays. Thanks."
+      },
+      {
+        "id": "dict_0103",
+        "spoken_ref": "Hi Owen, so the export feature we promised for this month is going to slip a bit. We found a problem with how large files get, you know, get handled, and we'd rather fix that properly than ship something that breaks on your biggest accounts. I'm thinking it's more like, like a two week delay. I'll keep you posted as we get closer, and sorry for the change.",
+        "intended_ref": "Hi Owen,\n\nSo the export feature we promised for this month is going to slip a bit. We found a problem with how large files get handled, and we'd rather fix that properly than ship something that breaks on your biggest accounts. I'm thinking it's more like a two-week delay. I'll keep you posted as we get closer, and sorry for the change.",
+        "kirinki_raw": "Hi, Owen. So the export feature we promised for this month is going to slip a bit. We found a problem with how large files get, you know, get handled and we rather fix that properly than ship something that breaks on your biggest accounts. I'm thinking it's more like a two week delay. I'll keep you posted as we get closer and sorry for the change.",
+        "kirinki_clean_itn": "Hi, Owen. So the export feature we promised for this month is going to slip a bit. We found a problem with how large files get handled and we rather fix that properly than ship something that breaks on your biggest accounts. thinking it's more like a two week delay. I'll keep you posted as we get closer and for the change."
+      },
+      {
+        "id": "dict_0108",
+        "spoken_ref": "Hey everyone, I want to say something about the last couple of weeks before we go into planning tomorrow. I know a lot of you have been working late and picking up weekend stuff to get the launch out, and I see it, and I'm really grateful. But I also think we've, I think I've let it go on too long. When I look at the board, we're basically treating every request from sales like it's urgent, and that's on me for not pushing back. So here's what I want to try. Tomorrow I'm going to bring the full list of open asks and we're going to sort them together into what has to ship this month and what can wait. Anything that doesn't make the first bucket, I'll go have the conversation with sales myself, you don't have to. I also want people to actually take the comp days for the weekends you worked. Like, please don't just let them disappear. Put them on the calendar in the next two weeks and I'll make sure coverage is handled. If anyone wants to talk about workload one on one before tomorrow, my door's open, or just DM me. Thanks for everything, seriously.",
+        "intended_ref": "Hey everyone, I want to say something about the last couple of weeks before we go into planning tomorrow.\n\nI know a lot of you have been working late and picking up weekend stuff to get the launch out, and I see it, and I'm really grateful. But I also think I've let it go on too long. When I look at the board, we're basically treating every request from sales like it's urgent, and that's on me for not pushing back.\n\nSo here's what I want to try. Tomorrow I'm going to bring the full list of open asks and we're going to sort them together into what has to ship this month and what can wait. Anything that doesn't make the first bucket, I'll go have the conversation with sales myself, you don't have to.\n\nI also want people to actually take the comp days for the weekends you worked. Please don't just let them disappear. Put them on the calendar in the next two weeks and I'll make sure coverage is handled.\n\nIf anyone wants to talk about workload one-on-one before tomorrow, my door's open, or just DM me. Thanks for everything, seriously.",
+        "kirinki_raw": "Hey everyone, I want to say something about the last couple of weeks before we go into planning tomorrow. I know a lot of you have been working late and picking up weekend stuff to get the launch out and I see it and I'm really grateful. But I also think we've I think I've let it go on too long. When I look at the board, we're basically treating every request from sales like it's urgent, and that's on me for not pushing back. So here's what I want to try. Tomorrow I'm going to bring the full list of open asks and we're going to sort them together into what has to shipped this month and what can wait. Anything that doesn't make the first bucket, I'll go have the conversation with sales myself. You don't have to. I also want people to actually take the comp days for the weekends you worked. Like please don't just let them disappear. Put them on the calendar in the next two weeks and I'll make sure coverage is handled. If anyone wants to talk about workload one on one before tomorrow my doors open or just DM me. Thanks for everything. Seriously.",
+        "kirinki_clean_itn": "Hey everyone, I want to say something about the last couple of weeks before we go into planning tomorrow. I know a lot of you have been working late and picking up weekend stuff to get the launch out and I see it and I'm really grateful. But I also think I've let it go on too long. When I look at the board, we're basically treating every request from sales like it's urgent, and that's on me for not pushing back. So here's what I want to try. Tomorrow I'm going to bring the full list of open asks and we're going to sort them together into what has to shipped this month and what can wait. Anything that doesn't make the first bucket, I'll go have the conversation with sales myself. You don't have to. I also want people to actually take the comp days for the weekends you worked. Like please don't just let them disappear. Put them on the calendar in the next two weeks and I'll make sure coverage is handled. If anyone wants to talk about workload one on one before tomorrow my doors open or just DM me. Thanks for everything. Seriously."
+      },
+      {
+        "id": "dict_0119",
+        "spoken_ref": "Hi Mr. Castellano, I'm writing about the lease renewal notice you left for unit four B at twenty nine fifteen Linden Street. And first off, thank you for getting the heater fixed so fast last winter, I really appreciated that. I'd like to stay another year, but I wanted to talk about the new rent. The notice has it going from sixteen seventy five to nineteen hundred a month, which is about a thirteen percent jump. I looked at similar two bedrooms around here on Zillow and most of them are listed somewhere between seventeen hundred and seventeen fifty. I've paid on time every month for three years and never had a complaint, and honestly I think a reliable tenant probably saves you more than the difference. Would you consider seventeen fifty a month on a twelve month lease? And I'd be open to an eighteen month lease too if that makes it easier on your end. The notice says you need an answer by December first, so I wanted to get in touch early. I'm around most evenings after six if you'd rather just talk on the phone, my number's three one two, five five five, zero one six four. Thanks for considering it. Best, Alicia Moreno",
+        "intended_ref": "Hi Mr. Castellano,\n\nI'm writing about the lease renewal notice you left for Unit 4B at 2915 Linden Street. And first off, thank you for getting the heater fixed so fast last winter, I really appreciated that.\n\nI'd like to stay another year, but I wanted to talk about the new rent. The notice has it going from $1,675 to $1,900 a month, which is about a 13% jump. I looked at similar two-bedrooms around here on Zillow and most of them are listed somewhere between $1,700 and $1,750. I've paid on time every month for three years and never had a complaint, and honestly I think a reliable tenant probably saves you more than the difference.\n\nWould you consider $1,750 a month on a 12-month lease? And I'd be open to an 18-month lease too if that makes it easier on your end.\n\nThe notice says you need an answer by December 1, so I wanted to get in touch early. I'm around most evenings after 6 if you'd rather just talk on the phone, my number's (312) 555-0164.\n\nThanks for considering it.\n\nBest,\nAlicia Moreno",
+        "kirinki_raw": "Hi Mr Castillano. I'm writing about the leash renewal notice you left for unit four B at twenty nine fifteen Linden Street. And first off, thank you for getting the heater fixed so fast last winter. I really appreciated that. I like to stay another year, but I wanted to talk about the new rent. The notice has it going from sixteen seventy five to nineteen hundred a month, which is about a thirteen percent jump. I looked at similar two bedrooms around here on Zillow and most of them are listed somewhere between seventeen hundred and seventeen fifty. I've paid on time every month for three years and never had a complaint. And honestly, I think a reliable tenant probably saves you more than the difference. Would you consider seventeen fifty a month on a twelve month lease? And I'd be open to an eighteen month lease too if that makes it easier on your end. The notice says you need an answer by december first, so I wanted to get in touch early. I'm around most evenings after six if you'd rather just talk on the phone. My number's three, one, two, five zero one six four. Thanks for considering it. Best Alyssia Mudeno",
+        "kirinki_clean_itn": "Hi Mr Castillano. writing about the leash renewal notice you left for unit four B at 2915 Linden Street. And first off, thank you for getting the heater fixed so fast last winter. I really appreciated that. I like to stay another year, but I wanted to talk about the new rent. The notice has it going from sixteen seventy five to nineteen hundred a month, which is about a 13% jump. I looked at similar two bedrooms around here on Zillow and most of them are listed somewhere between seventeen hundred and seventeen fifty. I've paid on time every month for three years and never had a complaint. honestly, I think a reliable tenant probably saves you more than the difference. Would you consider seventeen fifty a month on a 12 month lease? And I'd be open to an 18 month lease too if that makes it easier on your end. The notice says you need an answer by december 1st, so I wanted to get in touch early. I'm around most evenings after six if you'd rather just talk on the phone. My number's three, one, two, 50164. Thanks for considering it. Best Alyssia Mudeno"
+      }
+    ]
+  },
+  "macro_averages": {
+    "open_asr_v1_19_public_7_sets": {
+      "mean_wer": 8.68,
+      "datasets": {
+        "ami_cleaned": 12.97,
+        "earnings22_aa_chunked": 10.13,
+        "gigaspeech_cleaned": 9.49,
+        "spgispeech": 2.61,
+        "urgent2024_noisy": 15.7,
+        "monsoon_en_in": 5.97,
+        "voxpopuli": 3.89
+      }
+    },
+    "open_asr_classic_7_sets": {
+      "mean_wer": 7.13,
+      "datasets": {
+        "librispeech_clean": 2.54,
+        "librispeech_other": 5.41,
+        "ami_cleaned": 12.97,
+        "earnings22": 12.99,
+        "gigaspeech_cleaned": 9.49,
+        "spgispeech": 2.61,
+        "voxpopuli": 3.89
+      }
+    },
+    "open_asr_classic_7_sets_e22aa": {
+      "mean_wer": 6.72,
+      "datasets": {
+        "librispeech_clean": 2.54,
+        "librispeech_other": 5.41,
+        "ami_cleaned": 12.97,
+        "earnings22_aa_chunked": 10.13,
+        "gigaspeech_cleaned": 9.49,
+        "spgispeech": 2.61,
+        "voxpopuli": 3.89
+      }
+    },
+    "open_asr_classic_8_sets": {
+      "mean_wer": 6.73,
+      "datasets": {
+        "librispeech_clean": 2.54,
+        "librispeech_other": 5.41,
+        "ami_cleaned": 12.97,
+        "earnings22": 12.99,
+        "gigaspeech_cleaned": 9.49,
+        "spgispeech": 2.61,
+        "voxpopuli": 3.89,
+        "tedlium_v3": 3.97
+      }
+    },
+    "open_asr_classic_8_sets_e22aa": {
+      "mean_wer": 6.38,
+      "datasets": {
+        "librispeech_clean": 2.54,
+        "librispeech_other": 5.41,
+        "ami_cleaned": 12.97,
+        "earnings22_aa_chunked": 10.13,
+        "gigaspeech_cleaned": 9.49,
+        "spgispeech": 2.61,
+        "voxpopuli": 3.89,
+        "tedlium_v3": 3.97
+      }
+    }
+  }
+}

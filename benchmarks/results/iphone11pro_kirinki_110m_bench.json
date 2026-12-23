@@ -1,0 +1,152 @@
+{
+  "devicePhysicalMemoryMB" : 3769.2,
+  "downloadDurationSec" : 3.98,
+  "downloadedFresh" : true,
+  "installMarker" : "4e2fbc0dd3acbc2b71c68f467099b5b3ab5d5f74ab2acbb04663eacf9e818ea1",
+  "modes" : [
+    {
+      "availableMemoryAfterLoadMB" : 1961.4,
+      "availableMemoryBeforeMB" : 1974.2,
+      "clips" : [
+        {
+          "asrColdMs" : 306.9,
+          "asrWarmMs" : 265.4,
+          "asrWarmRTFx" : 79.4,
+          "audioDurationSec" : 21.07,
+          "cleanTranscript" : "I'm on the checkout v2 feature branch. How do I undo my last get commit but keep the changes staged? The last three commits, not just one.",
+          "clipName" : "01_dict_0014.wav",
+          "editMs" : 8.13,
+          "itnMs" : 8.677,
+          "rawITNTranscript" : "I'm on the checkout v2 feature branch. How do I undo my last get commit but keep the changes staged? Actually, no. The last three commits, not just one.",
+          "rawTranscript" : "I'm on the checkout V two feature branch. How do I undo my last get commit but keep the changes staged? Actually, no. The last three commits, not just one."
+        },
+        {
+          "asrWarmMs" : 288.5,
+          "asrWarmRTFx" : 72,
+          "audioDurationSec" : 20.78,
+          "cleanTranscript" : "I have $150 to spend on a beginner telescope Compare refractor, a Dubsonian and a decent pair of binoculars for looking at the moon and Saturn",
+          "clipName" : "02_dict_0228.wav",
+          "editMs" : 8.83,
+          "itnMs" : 0.59,
+          "rawITNTranscript" : "I have $150 to spend on a beginner telescope. Compare a refractor, a Dubsonian and a decent pair of binoculars for looking at the moon and Saturn",
+          "rawTranscript" : "I have a hundred and fifty dollars to spend on a beginner telescope. Compare a refractor, a Dubsonian and a decent pair of binoculars for looking at the moon and Saturn"
+        },
+        {
+          "asrWarmMs" : 330.4,
+          "asrWarmRTFx" : 75.4,
+          "audioDurationSec" : 24.9,
+          "cleanTranscript" : "I coordinate volunteers for a food bank and I need a short guide for first time volunteers. It should tell them what to wear, where to check in, what a typical shift looks like, and who to ask if they're unsure about Write it in plain friendly language, something I can print on one page and hand out at the door.",
+          "clipName" : "03_dict_0235.wav",
+          "editMs" : 8.21,
+          "itnMs" : 1.122,
+          "rawITNTranscript" : "I coordinate volunteers for a food bank and I need a short guide for first time volunteers. It should tell them what to wear, where to check in, what a typical shift looks like, and who to ask if they're unsure about something. Write it in plain friendly language, something I can print on one page and hand out at the door.",
+          "rawTranscript" : "I coordinate volunteers for a food bank and I need a short guide for first time volunteers. It should tell them what to wear, where to check in, what a typical shift looks like, and who to ask if they're unsure about something. Write it in plain friendly language, something I can print on one page and hand out at the door."
+        },
+        {
+          "asrWarmMs" : 254.1,
+          "asrWarmRTFx" : 68.4,
+          "audioDurationSec" : 17.38,
+          "cleanTranscript" : "Agenda for the parent volunteer meeting, introductions, review last year's fall festival, assigned booth leads and open floor for questions at the end.",
+          "clipName" : "04_dict_0066.wav",
+          "editMs" : 8.07,
+          "itnMs" : 0.616,
+          "rawITNTranscript" : "Agenda for the parent volunteer meeting, introductions, review last year's fall festival, assigned booth leads and open floor for questions at the end.",
+          "rawTranscript" : "Agenda for the parent volunteer meeting, introductions, review last year's fall festival, assigned booth leads and open floor for questions at the end."
+        },
+        {
+          "asrWarmMs" : 476.3,
+          "asrWarmRTFx" : 67.1,
+          "audioDurationSec" : 31.96,
+          "cleanTranscript" : "Q4 budget review. Marketing is at 62% of their annual spend and there's 10 weeks left. The Austin Trade Show booth came in at 14,200, which is about three grand over the estimate. Jordan Okafar wants to move 8000 from events into paid search for December, and finance needs to revise forecast by Friday, november 6th, tracking sheets in the share drive under budget\/2026",
+          "clipName" : "05_dict_0077.wav",
+          "editMs" : 8.38,
+          "itnMs" : 1.696,
+          "rawITNTranscript" : "Q4 budget review. Marketing is at 62% of their annual spend and there's 10 weeks left. The Austin Trade Show booth came in at 14,200, which is about three grand over the estimate. Jordan Okafar wants to move 8000 from events into paid search for December, and finance needs to revise forecast by Friday, november 6th, tracking sheets in the share drive under budget\/2026",
+          "rawTranscript" : "Q four budget review. Marketing is at sixty two percent of their annual spend and there's ten weeks left. The Austin Trade Show booth came in at fourteen thousand two hundred, which is about three grand over the estimate. Jordan Okafar wants to move eight thousand from events into paid search for December, and finance needs to revise forecast by Friday, november sixth, tracking sheets in the share drive under budget slash twenty twenty six"
+        }
+      ],
+      "editLoadMs" : 309,
+      "editWarmMeanMs" : 8.21,
+      "editWarmP50Ms" : 8.14,
+      "loadMs" : 2139.6,
+      "mode" : "foreground",
+      "peakResidentMemoryMB" : 480.2,
+      "residentMemoryAfterLoadMB" : 200.4,
+      "residentMemoryBeforeMB" : 263.7,
+      "resolvedComputeUnits" : "cpuOnly"
+    },
+    {
+      "availableMemoryAfterLoadMB" : 2038.5,
+      "availableMemoryBeforeMB" : 2037.6,
+      "clips" : [
+        {
+          "asrColdMs" : 290.2,
+          "asrWarmMs" : 267.4,
+          "asrWarmRTFx" : 78.8,
+          "audioDurationSec" : 21.07,
+          "cleanTranscript" : "I'm on the checkout v2 feature branch. How do I undo my last get commit but keep the changes staged? The last three commits, not just one.",
+          "clipName" : "01_dict_0014.wav",
+          "editMs" : 8.16,
+          "itnMs" : 0.556,
+          "rawITNTranscript" : "I'm on the checkout v2 feature branch. How do I undo my last get commit but keep the changes staged? Actually, no. The last three commits, not just one.",
+          "rawTranscript" : "I'm on the checkout V two feature branch. How do I undo my last get commit but keep the changes staged? Actually, no. The last three commits, not just one."
+        },
+        {
+          "asrWarmMs" : 278.1,
+          "asrWarmRTFx" : 74.7,
+          "audioDurationSec" : 20.78,
+          "cleanTranscript" : "I have $150 to spend on a beginner telescope Compare refractor, a Dubsonian and a decent pair of binoculars for looking at the moon and Saturn",
+          "clipName" : "02_dict_0228.wav",
+          "editMs" : 8.06,
+          "itnMs" : 0.645,
+          "rawITNTranscript" : "I have $150 to spend on a beginner telescope. Compare a refractor, a Dubsonian and a decent pair of binoculars for looking at the moon and Saturn",
+          "rawTranscript" : "I have a hundred and fifty dollars to spend on a beginner telescope. Compare a refractor, a Dubsonian and a decent pair of binoculars for looking at the moon and Saturn"
+        },
+        {
+          "asrWarmMs" : 330,
+          "asrWarmRTFx" : 75.5,
+          "audioDurationSec" : 24.9,
+          "cleanTranscript" : "I coordinate volunteers for a food bank and I need a short guide for first time volunteers. It should tell them what to wear, where to check in, what a typical shift looks like, and who to ask if they're unsure about Write it in plain friendly language, something I can print on one page and hand out at the door.",
+          "clipName" : "03_dict_0235.wav",
+          "editMs" : 8.29,
+          "itnMs" : 1.123,
+          "rawITNTranscript" : "I coordinate volunteers for a food bank and I need a short guide for first time volunteers. It should tell them what to wear, where to check in, what a typical shift looks like, and who to ask if they're unsure about something. Write it in plain friendly language, something I can print on one page and hand out at the door.",
+          "rawTranscript" : "I coordinate volunteers for a food bank and I need a short guide for first time volunteers. It should tell them what to wear, where to check in, what a typical shift looks like, and who to ask if they're unsure about something. Write it in plain friendly language, something I can print on one page and hand out at the door."
+        },
+        {
+          "asrWarmMs" : 255.2,
+          "asrWarmRTFx" : 68.1,
+          "audioDurationSec" : 17.38,
+          "cleanTranscript" : "Agenda for the parent volunteer meeting, introductions, review last year's fall festival, assigned booth leads and open floor for questions at the end.",
+          "clipName" : "04_dict_0066.wav",
+          "editMs" : 8.02,
+          "itnMs" : 0.452,
+          "rawITNTranscript" : "Agenda for the parent volunteer meeting, introductions, review last year's fall festival, assigned booth leads and open floor for questions at the end.",
+          "rawTranscript" : "Agenda for the parent volunteer meeting, introductions, review last year's fall festival, assigned booth leads and open floor for questions at the end."
+        },
+        {
+          "asrWarmMs" : 480.8,
+          "asrWarmRTFx" : 66.5,
+          "audioDurationSec" : 31.96,
+          "cleanTranscript" : "Q4 budget review. Marketing is at 62% of their annual spend and there's 10 weeks left. The Austin Trade Show booth came in at 14,200, which is about three grand over the estimate. Jordan Okafar wants to move 8000 from events into paid search for December, and finance needs to revise forecast by Friday, november 6th, tracking sheets in the share drive under budget\/2026",
+          "clipName" : "05_dict_0077.wav",
+          "editMs" : 8.46,
+          "itnMs" : 1.752,
+          "rawITNTranscript" : "Q4 budget review. Marketing is at 62% of their annual spend and there's 10 weeks left. The Austin Trade Show booth came in at 14,200, which is about three grand over the estimate. Jordan Okafar wants to move 8000 from events into paid search for December, and finance needs to revise forecast by Friday, november 6th, tracking sheets in the share drive under budget\/2026",
+          "rawTranscript" : "Q four budget review. Marketing is at sixty two percent of their annual spend and there's ten weeks left. The Austin Trade Show booth came in at fourteen thousand two hundred, which is about three grand over the estimate. Jordan Okafar wants to move eight thousand from events into paid search for December, and finance needs to revise forecast by Friday, november sixth, tracking sheets in the share drive under budget slash twenty twenty six"
+        }
+      ],
+      "editLoadMs" : 86.3,
+      "editWarmMeanMs" : 8.29,
+      "editWarmP50Ms" : 8.26,
+      "loadMs" : 10.1,
+      "mode" : "background_cpu",
+      "peakResidentMemoryMB" : 480.2,
+      "residentMemoryAfterLoadMB" : 206.3,
+      "residentMemoryBeforeMB" : 186.8,
+      "resolvedComputeUnits" : "cpuOnly"
+    }
+  ],
+  "status" : "ok",
+  "variantIdentifier" : "parakeet-110m-int8-linear"
+}
