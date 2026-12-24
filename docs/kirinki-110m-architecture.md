@@ -49,7 +49,7 @@ All Kirinki-110M numbers were measured directly on Apple Silicon macOS (`MLCompu
 |---|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
 | **Kirinki-110M + Edit-14M** | **74.2 MB** | **CC BY 4.0 / Apache-2.0** | **Core ML (ANE)** | **6.72%** | **2.54%** | **5.41%** | **12.97%** | **10.13%** | **9.49%** | **2.61%** | **3.89%** |
 | Whisper large-v3-turbo (`v1.13.2`) | 1.62 GB | MIT | GPU BF16 | 6.58% | 2.13% | 3.71% | 13.88% | 8.09% | 8.47% | 2.79% | 7.02% |
-| Whisper large-v3 (`v1.13.2`) | 9.26 GB | MIT | GPU BF16 | 6.04% | 1.56% | 3.52% | 13.63% | 7.99% | 8.35% | 2.71% | 4.53% |
+| Whisper large-v3 (`v1.13.2`) | 3.09 GB | MIT | GPU BF16 | 6.04% | 1.56% | 3.52% | 13.63% | 7.99% | 8.35% | 2.71% | 4.53% |
 | Parakeet TDT 0.6B v3 (`v1.13.2`) | 2.51 GB | CC BY 4.0 | NeMo | 4.94% | 1.52% | 3.13% | 9.42% | 5.85% | 7.99% | 3.63% | 3.05% |
 | Bark 3.0 *(no commercial use)* | 163 MB | CC-BY-NC-4.0 | MLX | 4.94% | 1.89% | 4.08% | 7.82% | 7.05% | 7.95% | 3.72% | 2.05% |
 | Fluid Speech Mini *(no edit)* | 253 MB | Apache-2.0 | Core ML | 4.62% | 1.45% | 3.25% | 8.34% | 6.29% | 7.67% | 3.56% | 1.76% |
@@ -72,7 +72,7 @@ All Kirinki-110M numbers were measured directly on Apple Silicon macOS (`MLCompu
 
 ### 2.3 Full 11-Split Per-Dataset Breakdown (Mac Apple Silicon ANE)
 
-![Open ASR Leaderboard Breakdown and ANE Scorecard](../assets/open_asr_leaderboard_breakdown.png)
+![Open ASR Leaderboard v1.18 Comparison](../assets/english_open_asr.png)
 
 | Benchmark Split | Suite | Scored Clips | Audio Hours | Kirinki-110M WER ↓ | Throughput (RTFx) ↑ | ms / min Audio ↓ | Median Clip Latency |
 |---|---|---:|---:|---:|---:|---:|---:|
@@ -95,7 +95,7 @@ All Kirinki-110M numbers were measured directly on Apple Silicon macOS (`MLCompu
 
 ## 3. Disfluencies, Self-Corrections & Accented Entities
 
-![DisfluencySpeech and VoiceArena Dictation Results](../assets/disfluency_and_dictation_cleanup.png)
+![Removing Fillers on DisfluencySpeech](../assets/clean_mode_disfluencyspeech.png)
 
 ### 3.1 `amaai-lab/DisfluencySpeech` (250 Clips, 27.22 Min)
 
@@ -103,7 +103,7 @@ All Kirinki-110M numbers were measured directly on Apple Silicon macOS (`MLCompu
 |---|---:|---|---:|---:|---:|---:|
 | **Kirinki-110M + Kirinki-Edit-14M** (`tau = 0.65`) | **74.2 MB** | **Mac ANE** | **8.93%** | **10.08%** | **7.27%** *(raw)* | **173 ms/min** (`347×`) |
 | Kirinki-110M (raw ASR only) | 72.8 MB | Mac ANE | 11.35% | 12.86% | 7.27% | 163 ms/min (`368×`) |
-| Whisper large-v3 | 9.26 GB | H200 BF16 | — | 10.02% | — | 3,573 ms/min |
+| Whisper large-v3 | 3.09 GB | H200 BF16 | — | 10.02% | — | 3,573 ms/min |
 | Whisper large-v3-turbo | 1.62 GB | H200 BF16 | — | 10.21% | — | 1,339 ms/min |
 | Distil-Whisper large-v3.5 | 1.51 GB | H200 BF16 | — | 11.29% | — | 813 ms/min |
 | Parakeet TDT 0.6B v3 | 2.51 GB | H200 FP32 | — | 16.57% | — | 443 ms/min |
@@ -136,7 +136,7 @@ Evaluated on Apple Silicon ANE (`496.1×` RTFx, `120.9 ms/min`, `0` errors). `Of
 
 ## 4. Apple Silicon Hardware Telemetry & Runtime RAM
 
-![Apple Silicon Real-Device Speed and Measured Core ML Runtime RAM](../assets/apple_silicon_on_device_speed.png)
+![Apple Silicon Speed and Core ML Memory](../assets/apple_silicon_speed_and_ram.png)
 
 | Device | Compute Units | ASR Throughput (RTFx) | ASR p50 | Edit-14M p50 | ITN v2 p50 | Memory / Install Notes |
 |---|---|---:|---:|---:|---:|---|
