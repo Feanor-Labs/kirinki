@@ -151,7 +151,7 @@ Across all `8,897` FLEURS test clips (`0` empty transcripts), Kirinki-Global ave
 
 ![English Accuracy on the Open ASR Leaderboard v1.18](assets/english_open_asr.png)
 
-On the **Open ASR Leaderboard (`v1.18`, `69,884` clips across 7 benchmarks)**, `Kirinki-Global` averages **`6.27%` WER**, beating `Parakeet TDT 0.6B v3`, `Qwen3-ASR-0.6B`, `Granite 5.0 470M`, `Whisper large-v3`, and `Whisper large-v3-turbo`. On the **Open ASR suite with LibriSpeech**, `Kirinki-Global` reaches **`4.96%`** (matching `2.51 GB` Parakeet v3 at `4.94%`) and `74 MB` `Kirinki-110M` reaches **`6.72%`** (beating `3.09 GB` Whisper large-v3 on SPGISpeech `2.61%` vs. `2.71%`, AMI `12.97%` vs. `13.63%`, and VoxPopuli `3.89%` vs. `4.53%`).
+On the **Open ASR Leaderboard (`v1.18`, `69,884` clips across 7 public English benchmarks)**, `Kirinki-Global` averages **`6.27%` WER**, beating `Parakeet TDT 0.6B v3`, `Qwen3-ASR-0.6B`, `Granite 5.0 470M`, `Whisper large-v3`, and `Whisper large-v3-turbo`. On the **Open ASR suite with LibriSpeech**, `Kirinki-Global` reaches **`4.96%`** (matching `2.51 GB` Parakeet v3 at `4.94%`) and `74 MB` `Kirinki-110M` reaches **`6.72%`** (beating `3.09 GB` Whisper large-v3 on SPGISpeech `2.61%` vs. `2.71%`, AMI `12.97%` vs. `13.63%`, and VoxPopuli `3.89%` vs. `4.53%`). Raw per-dataset JSON logs and scripts live in [`benchmarks/`](benchmarks/), and official Open ASR Leaderboard submissions are open in [PR #371](https://github.com/huggingface/open_asr_leaderboard/pull/371) (`Kirinki-Global`) and [PR #357](https://github.com/huggingface/open_asr_leaderboard/pull/357) (`Kirinki-110M`).
 
 | Model | Size | Languages | License | Open ASR v1.18 WER |
 | :--- | :---: | :---: | :---: | :---: |

@@ -39,7 +39,7 @@
 
 ## 2. Open ASR Leaderboard Benchmarks (11 Public Splits, 169.89 Hours)
 
-All Kirinki-110M numbers were measured directly on Apple Silicon macOS (`MLComputeUnits.cpuAndNeuralEngine`) across full public test splits with zero subsampling, scored using the vendored `huggingface/open_asr_leaderboard` `EnglishTextNormalizer` (full JSON in [`../benchmarks/results/public_benchmarks_results.json`](../benchmarks/results/public_benchmarks_results.json)).
+All Kirinki-110M numbers were run on Apple Silicon macOS (`MLComputeUnits.cpuAndNeuralEngine`) across the full public test splits with zero subsampling, scored using the official `huggingface/open_asr_leaderboard` `EnglishTextNormalizer` (full JSON in [`../benchmarks/results/public_benchmarks_results.json`](../benchmarks/results/public_benchmarks_results.json); official Open ASR Leaderboard submission in [PR #357](https://github.com/huggingface/open_asr_leaderboard/pull/357)).
 
 ![Kirinki Size vs Accuracy Pareto Frontier](../assets/pareto_size_vs_accuracy.png)
 
