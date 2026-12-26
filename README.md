@@ -2,11 +2,12 @@
 
 # Kirinki
 
-**Kirinki** is an open-source SDK and family of compact on-device speech-to-text and dictation cleanup models for iPhone, iOS keyboard extensions, macOS, Python, ONNX, and WebAssembly, built by [Feanor Labs](https://huggingface.co/FeanorLabs) for [Auri](https://auri.ai). Choose between **`Kirinki-Global` (`135 MB`, 12 languages, Apache-2.0)** for multilingual accuracy with single-pass filler removal, or **`Kirinki-110M + Edit-14M` (`74 MB`, English)** for `500×` speed, deterministic self-correction, and cross-platform ONNX/WASM deployment.
+**Kirinki** is an open-source SDK and family of compact on-device speech-to-text and dictation cleanup models for iPhone, iOS keyboard extensions, Android (`arm64-v8a` / `x86_64`), macOS, Linux, Python, ONNX, and WebAssembly, built by [Feanor Labs](https://huggingface.co/FeanorLabs) for [Auri](https://auri.ai). Choose between **`Kirinki-Global` (`135 MB` Core ML / `133 MB` `.kbin`, 12 languages, Apache-2.0)** for multilingual accuracy with single-pass filler removal, or **`Kirinki-110M + Edit-14M` (`74 MB` Core ML / `76 MB` `.kbin`, English)** for `500×` speed, deterministic self-correction, and cross-platform deployment.
 
 [![Kirinki-Global HF](https://img.shields.io/badge/Kirinki--Global-135%20MB%20%C2%B7%2012%20Languages-0D9488?style=flat-square)](https://huggingface.co/FeanorLabs/Kirinki-Global)
 [![Kirinki-110M HF](https://img.shields.io/badge/Kirinki--110M-74%20MB%20%C2%B7%20English-0F766E?style=flat-square)](https://huggingface.co/FeanorLabs/Kirinki-110M)
 [![SwiftPM](https://img.shields.io/badge/SwiftPM-iOS%2017%2B%20%7C%20macOS%2014%2B-F05138?style=flat-square)](#1-swift-package-ios-ios-keyboard-extensions--macos)
+[![Android C++20/NEON](https://img.shields.io/badge/Android-C%2B%2B20%20NEON%20%7C%20Kotlin-3DDC84?style=flat-square)](#3-android-sdk--portable-c20--arm64-neon-runtime)
 [![Live WASM Demo](https://img.shields.io/badge/Live%20Demo-In--Browser%20WASM-4F46E5?style=flat-square)](https://huggingface.co/spaces/FeanorLabs/Kirinki-110M-Demo)
 
 ## Choose Your Model
@@ -16,9 +17,9 @@ Model weights live in separate Hugging Face repositories and download on demand.
 | Spec | [Kirinki-Global](https://huggingface.co/FeanorLabs/Kirinki-Global) | [Kirinki-110M + Edit-14M](https://huggingface.co/FeanorLabs/Kirinki-110M) |
 | :--- | :--- | :--- |
 | **Best for** | Multilingual apps (12 languages), pure Apache-2.0, single-pass filler removal | Ultra-small `500×` English dictation, deterministic self-correction, ONNX & browser WASM |
-| **Core ML download** | **135 MB** ZIP (`142 MB` unpacked) | **74 MB** ZIP (`80 MB` unpacked) |
+| **Core ML / Portable `.kbin` download** | **135 MB** Core ML · **133 MB** `.kbin` ZIP (`139 MB` `.kbin`) | **74 MB** Core ML · **76 MB** `.kbin` ZIP (`82 MB` `.kbin`) |
 | **Languages** | 12: English, Spanish, French, German, Italian, Portuguese, Polish, Chinese, Japanese, Korean, Arabic, Vietnamese (auto-detect) | English |
-| **Formats** | Core ML, Hugging Face Safetensors (`transformers >= 5.27.0`) | Core ML, INT8 ONNX Runtime, NVIDIA NeMo, Safetensors, WebAssembly |
+| **Formats** | Core ML, Portable `.kbin` v1 (Android/C++20 NEON), Hugging Face Safetensors (`transformers >= 5.27.0`) | Core ML, Portable `.kbin` v1 (Android/C++20 NEON), INT8 ONNX Runtime, NVIDIA NeMo, Safetensors, WebAssembly |
 | **Open ASR English (with LibriSpeech)** | **4.96%** (matches `2.51 GB` Parakeet v3 at `4.94%`, beats `3.09 GB` Whisper large-v3 at `6.04%`) | **6.72%** (beats `3.09 GB` Whisper large-v3 on SPGISpeech, AMI, and VoxPopuli) |
 | **Open ASR v1.18 English** | **6.27%** (beats Parakeet v3 `6.38%`, Qwen3-ASR `6.60%`, Whisper large-v3 `7.84%`) | 8.68% |
 | **12-language FLEURS avg** | **5.39%** (`0` empty transcripts across `8,897` clips) | — |
@@ -39,7 +40,7 @@ Add `https://github.com/Feanor-Labs/kirinki` in Xcode or `Package.swift`:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/Feanor-Labs/kirinki.git", from: "0.1.0")
+    .package(url: "https://github.com/Feanor-Labs/kirinki.git", from: "0.2.0")
 ]
 ```
 
@@ -109,7 +110,22 @@ res_en = asr_110m.transcribe_file(Path("sample.wav"), clean=True, itn=True)
 print(res_en.text, f"({res_en.rtfx:.1f}x)")
 ```
 
-### 3. Cross-Platform Backends (CUDA, Linux, Windows, Android, WebAssembly)
+### 3. Android SDK & Portable C++20 / ARM64 NEON Runtime
+
+Both models run on Android (`arm64-v8a`, `x86_64`), Linux, and macOS through a **single zero-dependency C++20 / ARM64 NEON runtime (`cpp/`)** and a unified **Android Kotlin/JNI AAR (`android/`, `ai.feanorlabs:kirinki-android`)** with `0.0` weight difference vs. Core ML:
+
+- **Single shared `.kbin` v1 binary format:** Read-only `MAP_SHARED` `mmap` weights with pre-split ARM64 NEON LUTs (`vqtbl1q_u8`/`vqtbl4q_u8`) and runtime-dispatched FP16/DotProd kernels, built-in tied `embed`/`lm_head` offset aliasing, embedded vocabularies, and zero external runtime dependencies (`525 KB` stripped `arm64-v8a` / `516 KB` stripped `x86_64` `libkirinki_jni.so` with Android NDK r30, `c++_shared`).
+- **Single-repo-per-model distribution plan:** Portable archives live alongside Core ML under `portable/` in each model's existing Hugging Face repository—`portable/kirinki-global-v1.zip` (`133.23 MB` ZIP / `138.55 MB` `.kbin`) in `FeanorLabs/Kirinki-Global` and `portable/kirinki-110m-v1.zip` (`75.71 MB` ZIP / `82.32 MB` `.kbin`) in `FeanorLabs/Kirinki-110M`—downloaded on demand with SHA-256 verification.
+- **Native CLI & C ABI (`cpp/include/kirinki.h`):**
+  ```bash
+  cmake -S cpp -B cpp/build -DCMAKE_BUILD_TYPE=Release
+  cmake --build cpp/build -j
+  ctest --test-dir cpp/build --output-on-failure
+  ./cpp/build/kirinki_cli --model global --kbin kirinki-global-v1.kbin --wav sample.wav --mode clean
+  ```
+- See [`docs/android-deployment.md`](docs/android-deployment.md) for Kotlin/Gradle integration, `InputMethodService` keyboard `lmkd` guidance, `Core12LanguageIdentifier` / ML Kit hooks, and verified ARM64 CPU telemetry, and [`docs/portable-kbin-spec.md`](docs/portable-kbin-spec.md) for the `.kbin` v1 binary format and C ABI specification.
+
+### 4. Other Cross-Platform Backends (CUDA, ONNX, WebAssembly)
 
 - **Kirinki-Global (`transformers >= 5.27.0`):** Ships exact FP16 quantized centroids in `model.safetensors` (`887 MB`) on [`FeanorLabs/Kirinki-Global`](https://huggingface.co/FeanorLabs/Kirinki-Global):
   ```bash
@@ -223,6 +239,30 @@ On **VoiceArena Dictation** (`151` real dictated messages), `Kirinki-Global` Cle
 
 The Swift SDK selects Neural Engine or CPU automatically (routing A13 devices to CPU so `Kirinki-Global` stays at `77 MB` instead of hitting a `1.18 GB` fallback). In iOS keyboard extensions, use `.keyboardResident5s`: Apple does not publish a fixed keyboard RAM limit, and keeping the 5-second CPU profile loaded holds `Kirinki-Global` flat at `56 MB` across repeated dictations. See [`docs/ios-keyboard-deployment.md`](docs/ios-keyboard-deployment.md) for the full iOS deployment guide.
 
+### Portable C++20 / ARM64 NEON Speed & Memory (`.kbin` v1)
+
+Verified directly on **Google Pixel 11** (Google Tensor G6 `1+4+2` 7-core ARM64, Android 17 / SDK 37, default flags `--threads 0`, `Thermal Status: 0`, **`64/64` bit-exact text & token parity** vs. Apple M3 Pro C++) and on Apple M3 Pro pure-CPU ARM64 (`5` P-cores, `-O3`) running the identical `libkirinki.a` kernels (`525 KB` stripped `arm64-v8a` / `516 KB` stripped `x86_64` `libkirinki_jni.so` with Android NDK r30, verified under OpenJDK 21 `-Xcheck:jni` with `0` warnings).
+
+#### Google Pixel 11 (Tensor G6, Android 17 — Real Device, Default Flags)
+
+| Model & Profile | Parity (64 Runs) | Warm Median Speed (Max) | `RssAnon` Dirty (Med / Max) | `RssFile` Clean `mmap` | `VmRSS` |
+| :--- | :--- | :---: | :---: | :---: | :---: |
+| **Kirinki-110M + Edit-14M + ITN (`MAIN_APP_15S`, auto `3T`)** | `6/7` Core ML · `6/6` Edit · `7/7` M3 Pro | **`81.17×`** (max `91.82×`; `86.89×` preempted) | **`43.92 MiB`** / `44.23 MiB` | `80.86 MiB` | `125.3 MiB` |
+| **Kirinki-Global (`MAIN_APP_15S`, auto `4T`)** | `33/35` Core ML (`10/10` FLEURS `en..vi`) · `35/35` M3 Pro | **`25.88×`** (max `30.67×`; `32.81×` / `35.88×` at `5T`) | **`76.69 MiB`** / `77.07 MiB` | `135.64 MiB` | `212.6 MiB` |
+| **Kirinki-Global (`KEYBOARD_RESIDENT_5S`, auto `4T`)** | `8/10` Core ML 5 s · `10/10` M3 Pro (`0.00 MiB` 10× drift) | **`22.57×`** (1-ch `29.10×` / max `30.30×`; `36.19×` at `5T`) | **`31.28 MiB`** (`30.86` 1-ch) / `31.42 MiB` | `135.63 MiB` | `167.2 MiB` |
+| **Standalone Kirinki-Edit-14M (auto `1T` Prime)** | `6/6` exact pre- & post-ITN | **`17.08 ms`** cold (`1.46–4.07 ms` warm in 110M) | Demand-paged | — | — |
+
+#### Desktop ARM64 CPU Reference (Apple M3 Pro, 5 P-Cores)
+
+| Model & Profile | Core ML Parity | Warm Median ARM64 CPU Speed | Clean `mmap` Weights | Scratch Heap | OS Dirty RSS (Med / Max) |
+| :--- | :--- | :---: | :---: | :---: | :---: |
+| **Kirinki-110M + Edit-14M + ITN (`MAIN_APP_15S`)** | `6/7` exact ASR · `6/6` Edit · `288/288` ITN | **`158.30×`** (max `181.74×`) | `78.5 MiB` | `40.9 MiB` | `48.1 MiB` / `50.5 MiB` |
+| **Kirinki-Global (`MAIN_APP_15S`)** | `33/35` exact (`10/10` FLEURS `en..vi`) | **`42.64×`** (max `48.03×`) | `132.1 MiB` | `73.3 MiB` | `82.0 MiB` / `86.1 MiB` |
+| **Kirinki-Global (`KEYBOARD_RESIDENT_5S`)** | `8/10` exact vs. Core ML 5 s | **`35.13×`** (max `47.45×`) | `132.1 MiB` | `28.6 MiB` | `33.5 MiB` / `34.8 MiB` |
+| **Standalone Kirinki-Edit-14M** | `6/6` exact pre- & post-ITN | **`1.88 ms`** / clip (`1.12–3.15 ms`) | Demand-paged | `2.0 MiB` | — |
+
+See [`docs/android-deployment.md`](docs/android-deployment.md) for the full Pixel 11 telemetry, NDK r30 size breakdown, ARMv8.0 safety audit, and `InputMethodService` memory guidance.
+
 ## Enterprise & Custom Deployments
 
 Both **`Kirinki-Global` (`Apache-2.0`)** and **`Kirinki-110M + Edit-14M` (`CC BY 4.0` + `Apache-2.0`)** allow commercial use with zero non-commercial clauses and zero cloud dependencies. Feanor Labs partners with product teams and enterprises on:
@@ -241,18 +281,20 @@ Open a GitHub discussion or reach out via [Feanor Labs](https://huggingface.co/F
 ├── Package.swift                  # Swift Package (`Kirinki`) for iOS 17+ / macOS 14+
 ├── Sources/Kirinki/               # Swift Core ML SDK for Kirinki-110M and Kirinki-Global
 ├── Tests/KirinkiTests/            # Swift unit tests (`swift test`)
+├── cpp/                           # Portable C++20 / ARM64 NEON `.kbin` v1 engine, C ABI (`kirinki.h`), CLI & tests
+├── android/                       # Unified Android Kotlin/JNI AAR (`ai.feanorlabs:kirinki-android`) for both models
 ├── pyproject.toml                 # Python SDK & `kirinki` CLI
-├── python/kirinki/                # Core ML runners, Transformers runner, OfflineITNFormatter, CLI
+├── python/kirinki/                # Core ML runners, Transformers runner, OfflineITNFormatter, CLI & registry
 ├── python/tests/                  # Python pytest suite (`pytest`)
 ├── benchmarks/                    # Standalone Swift RAM harnesses and verified JSON results
-├── docs/                          # Architecture deep-dives and iOS keyboard deployment guide
+├── docs/                          # Architecture deep-dives, iOS keyboard guide, and Android deployment guide
 ├── examples/                      # Runnable Python and Swift quickstart scripts
 └── assets/                        # Benchmark and architecture visuals for both models
 ```
 
 ## Licensing & Attribution
 
-- **SDK Code (`Sources/`, `python/`, `benchmarks/`, `examples/`):** [Apache License 2.0](LICENSE).
+- **SDK & Runtime Code (`Sources/`, `cpp/`, `android/`, `python/`, `benchmarks/`, `examples/`):** [Apache License 2.0](LICENSE).
 - **`Kirinki-Global` weights:** [Apache License 2.0](https://huggingface.co/FeanorLabs/Kirinki-Global), derived from [`CohereLabs/cohere-transcribe-2.0-nano`](https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano).
 - **`Kirinki-110M` ASR weights:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), derived from [`nvidia/parakeet-tdt_ctc-110m`](https://huggingface.co/nvidia/parakeet-tdt_ctc-110m).
 - **`Kirinki-Edit-14M` weights & `OfflineITNFormatter`:** [Apache License 2.0](LICENSE), derived from [`google/electra-small-discriminator`](https://huggingface.co/google/electra-small-discriminator).

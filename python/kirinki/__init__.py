@@ -8,10 +8,11 @@ from .registry import (
     ModelSpec,
     default_cache_dir,
     download_coreml_bundle,
+    download_portable_bundle,
     get_model_spec,
 )
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 __all__ = [
     "CORE12_LANGUAGES",
@@ -20,6 +21,7 @@ __all__ = [
     "__version__",
     "default_cache_dir",
     "download_coreml_bundle",
+    "download_portable_bundle",
     "format_offline_itn",
     "get_model_spec",
 ]

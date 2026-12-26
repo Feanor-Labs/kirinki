@@ -46,3 +46,4 @@ swiftc -O benchmarks/measure_cohere_keyboard_ram.swift -framework CoreML -framew
 | `iphone15pro_kirinki_global_bench.json` | Physical iPhone 15 Pro (`A17 Pro`, iOS 27.4) main-app ANE & `.cpuOnly` benchmark for `Kirinki-Global`. |
 | `iphone15pro_kirinki_global_5s_keyboard_bench.json` | Physical iPhone 15 Pro (`A17 Pro`, iOS 27.4) resident `5 s` `.cpuOnly` (`56.28 MiB`) vs. sequential reload (`+44.94 MiB` `BNNSGraph` leak) and long-form overlap stitching benchmark. |
 | `iphone11pro_kirinki_global_bench.json` | Physical 4 GB iPhone 11 Pro (`A13`, iOS 27.3.1) `MLComputePlan` `0%`-ANE trap (`1,177.5 MiB`) vs. auto-routed `.cpuOnly` (`77.14 MiB`). |
+| `pixel11_portable_bench.json` | Physical Google Pixel 11 (`Tensor G6`, Android 17, `arm64-v8a`) C++20/NEON `.kbin` v1 telemetry, `64/64` parity vs. M3 Pro C++, big.LITTLE scheduler sweeps, and `RssAnon`/`RssFile` memory receipts for both models. |
