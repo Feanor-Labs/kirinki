@@ -1,6 +1,6 @@
 # Android Integration & Keyboard (`InputMethodService`) Deployment Guide
 
-The **Kirinki Android SDK** (`ai.feanorlabs:kirinki-android`) brings both **Kirinki-Global** (`133.23 MB` / `127.06 MiB` ZIP, `138.55 MB` unpacked, 12 languages, native `<|verbatim|>`/`<|clean|>`) and **Kirinki-110M + Kirinki-Edit-14M** (`75.71 MB` / `72.21 MiB` ZIP, `82.32 MB` unpacked, English dictation + zero-hallucination word-edit tagger + Offline ITN v2) to Android apps and `InputMethodService` keyboards through a **single shared C++20 / ARM64 NEON native engine (`libkirinki.so`)**.
+The **Kirinki Android SDK** (`ai.feanorlabs:kirinki-android`) brings both **Kirinki-Global** (`133.23 MB` / `127.06 MiB` ZIP, `138.55 MB` unpacked, 12 languages, native `<|verbatim|>`/`<|clean|>`) and **Kirinki-110M v2 + Kirinki-Edit-14M** (`75.77 MB` / `72.26 MiB` ZIP, `82.32 MB` unpacked, English dictation + zero-hallucination word-edit tagger + Offline ITN v2) to Android apps and `InputMethodService` keyboards through a **single shared C++20 / ARM64 NEON native engine (`libkirinki.so`)**.
 
 Both models load bit-exact `pgc16` k-means palettized weights (`0.0` max weight diff vs. Core ML) from self-contained `.kbin` v1 files mapped read-only via POSIX `MAP_SHARED` `mmap` — zero ONNX Runtime, zero PyTorch Mobile, zero TensorFlow Lite, and zero sidecar JSON/vocab files.
 
@@ -12,7 +12,7 @@ Add the Kirinki AAR (or include `android/` as a Gradle module):
 
 ```kotlin
 dependencies {
-    implementation("ai.feanorlabs:kirinki-android:0.2.0")
+    implementation("ai.feanorlabs:kirinki-android:0.3.0")
 }
 ```
 
@@ -45,7 +45,9 @@ Model weights live in two separate Hugging Face repositories (`FeanorLabs/Kirink
 | Model | HF Repo & Archive Path | Download ZIP (DEFLATE-1) | Unpacked `.kbin` | Archive SHA-256 |
 |---|---|---:|---:|---|
 | **Kirinki-Global** | `FeanorLabs/Kirinki-Global` · `portable/kirinki-global-v1.zip` | `133.23 MB` (`127.06 MiB`) | `138.55 MB` (`132.13 MiB`) | `ac0e9efac7337aac28cd6973a9b3bb8741a36a7e578417e9153ed451063d39e9` |
-| **Kirinki-110M + Edit-14M** | `FeanorLabs/Kirinki-110M` · `portable/kirinki-110m-v1.zip` | `75.71 MB` (`72.21 MiB`) | `82.32 MB` (`78.51 MiB`) | `ab428781de62b1b1b1d3d89bf346b00ecfe84feb676c09b0463ac37585b02ae2` |
+| **Kirinki-110M v2 + Edit-14M** | `FeanorLabs/Kirinki-110M` · `portable/kirinki-110m-v2-719d142a0191ac46.zip` | `75.77 MB` (`72.26 MiB`) | `82.32 MB` (`78.51 MiB`) | `719d142a0191ac46a5f030460d5048e6e45138eb095f869c747cef5504ac2074` |
+
+> **Backward compatibility:** Legacy `portable/kirinki-110m-v1.zip` stays untouched on `FeanorLabs/Kirinki-110M` `main` so `0.1.0`/`v0.2.0` SDK builds continue verifying SHA-256 checksums cleanly.
 
 ```kotlin
 import ai.feanorlabs.kirinki.*
@@ -120,7 +122,7 @@ Kirinki110MTranscriber(en110mKbinFile, KirinkiRuntimeConfig.mainApp()).use { asr
 
 ### Standalone Kirinki-Edit-14M + Offline ITN v2
 
-`KirinkiEditTagger` opens either a standalone `kirinki-edit-14m-v1.kbin` or the combined `kirinki-110m-v1.kbin` (demand-paging **only** the `~6.9 MB` `edit.*` weight pages via `mmap` without faulting ASR pages):
+`KirinkiEditTagger` opens either a standalone `kirinki-edit-14m-v1.kbin` or the combined `kirinki-110m-v2.kbin` (demand-paging **only** the `~6.9 MB` `edit.*` weight pages via `mmap` without faulting ASR pages):
 
 ```kotlin
 KirinkiEditTagger(en110mKbinFile).use { editor ->
@@ -282,7 +284,7 @@ When `numThreads = 0` (recommended default) and `bigCoreAffinity = true`, `libki
 | Target Context | Model | Recommended Config | Notes |
 |---|---|---|---|
 | **Android Keyboard (`InputMethodService`, 12-lang + Clean)** | `Kirinki-Global` | `KirinkiRuntimeConfig.keyboardResident5s(numThreads = 0)` | Resident 5 s scratchpad (`30.9–31.3 MiB` dirty `RssAnon`), clean `mmap` weights, auto `4T` big-core pool + Chunk-1 auto-LID |
-| **Android Keyboard (Ultra-fast English + Self-Correction)** | `Kirinki-110M + Edit-14M` | `KirinkiRuntimeConfig.mainApp(numThreads = 0)` | `75.71 MB` download, auto `3T` perf-core pool (`81×–92×` on Pixel 11), `43.9 MiB` dirty `RssAnon` + deterministic ITN v2 |
+| **Android Keyboard (Ultra-fast English + Self-Correction)** | `Kirinki-110M + Edit-14M` | `KirinkiRuntimeConfig.mainApp(numThreads = 0)` | `75.77 MB` download, auto `3T` perf-core pool (`81×–92×` on Pixel 11), `43.9 MiB` dirty `RssAnon` + deterministic ITN v2 |
 | **Main App (Long-form 15 s+ Dictation / Notes)** | `Kirinki-Global` or `Kirinki-110M` | `KirinkiRuntimeConfig.mainApp(numThreads = 0)` | 15 s windows (2 s overlap), RAII perf-core affinity + auto big-core thread count (`bigCoreAffinity = true`) |
 | **Low-end 4 GB / Background Batch Processing** | `Kirinki-110M` | `KirinkiRuntimeConfig(profile = MAIN_APP_15S, numThreads = 2, bigCoreAffinity = false)` | Reduced thermal draw and peak scratchpad pressure |
 
@@ -323,4 +325,4 @@ Runtime ISA detected on device: `arm64-neon-fp16-dotprod` (`cores=7`, `perf=5` `
 | **Kirinki-110M + Edit-14M + ITN (`MAIN_APP_15S`)** | `6/7` exact raw/final ASR · `6/6` standalone Edit-14M · `288/288` ITN v2 | **`158.30×`** (max `181.74×`, `53.8×` vs. scalar) | `78.5 MiB` | **`40.9 MiB`** | **`48.1 MiB`** / `50.5 MiB` |
 | **Standalone Kirinki-Edit-14M (on combined `.kbin`)** | `6/6` exact pre- and post-ITN | **`1.88 ms`** / clip (`1.12–3.15 ms`) | Demand-paged (`edit.*` only) | **`2.0 MiB`** | — |
 
-> **Distribution status:** Deterministic `.kbin` v1 archives (`portable/kirinki-global-v1.zip` and `portable/kirinki-110m-v1.zip`) are generated by `scripts/export_portable_kbin.py` for single-repo-per-model hosting under `FeanorLabs/Kirinki-Global` and `FeanorLabs/Kirinki-110M`.
+> **Distribution status:** Deterministic `.kbin` v1 archives (`portable/kirinki-global-v1.zip` and `portable/kirinki-110m-v2-719d142a0191ac46.zip`, plus legacy `portable/kirinki-110m-v1.zip` for `0.1.0`/`v0.2.0` compatibility) are generated by `scripts/export_portable_kbin.py` for single-repo-per-model hosting under `FeanorLabs/Kirinki-Global` and `FeanorLabs/Kirinki-110M`.

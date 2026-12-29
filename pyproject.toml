@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "kirinki"
-version = "0.2.0"
+version = "0.3.0"
 description = "Ultra-compact on-device speech recognition and disfluency-cleaning SDK for Apple Silicon Core ML and cross-platform runtimes."
 readme = "README.md"
 license = { text = "Apache-2.0" }
@@ -62,7 +62,6 @@ Homepage = "https://github.com/Feanor-Labs/kirinki"
 Repository = "https://github.com/Feanor-Labs/kirinki"
 "Hugging Face (Kirinki-110M)" = "https://huggingface.co/FeanorLabs/Kirinki-110M"
 "Hugging Face (Kirinki-Global)" = "https://huggingface.co/FeanorLabs/Kirinki-Global"
-"Live Demo" = "https://huggingface.co/spaces/FeanorLabs/Kirinki-110M-Demo"
 
 [tool.setuptools.packages.find]
 where = ["python"]

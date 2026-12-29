@@ -54,18 +54,18 @@ MODELS: Dict[str, ModelSpec] = {
         fallback_hf_repo_id=None,
         license="CC BY 4.0 (ASR) + Apache-2.0 (Edit-14M & ITN)",
         languages=("en",),
-        coreml_zip_path="kirinki-110m-coreml.zip",
-        coreml_zip_bytes=74_147_000,
-        coreml_zip_sha256="4e2fbc0dd3acbc2b71c68f467099b5b3ab5d5f74ab2acbb04663eacf9e818ea1",
-        uncompressed_mb=79.87,
-        summary="74.2 MB English dictation stack (FastConformer-TDT-CTC + 14M word-edit tagger + ITN v2); 507x iPhone 15 Pro RTFx, 27.3 MB peak phys_footprint.",
+        coreml_zip_path="coreml/kirinki-110m-v2-f88fb40a6f1ae65e.zip",
+        coreml_zip_bytes=77_461_600,
+        coreml_zip_sha256="f88fb40a6f1ae65eb5055b1cb0bf6b2566b343563fee6aa478f9ee2fc66bd355",
+        uncompressed_mb=83.76,
+        summary="77.5 MB (73.9 MiB) English dictation stack (Kirinki-110M v2 FastConformer-TDT-CTC + 14M word-edit tagger + ITN v2); 7.84% Open ASR v1.19 7-set WER (HF Jobs H200, 5,530x RTFx), 507x iPhone 15 Pro RTFx (v1 telemetry), 27.3 MB peak phys_footprint.",
         requires_kebd_rebuild=False,
-        portable_zip_path="portable/kirinki-110m-v1.zip",
-        portable_zip_bytes=75_714_552,
-        portable_zip_sha256="ab428781de62b1b1b1d3d89bf346b00ecfe84feb676c09b0463ac37585b02ae2",
-        portable_kbin_filename="kirinki-110m-v1.kbin",
+        portable_zip_path="portable/kirinki-110m-v2-719d142a0191ac46.zip",
+        portable_zip_bytes=75_768_395,
+        portable_zip_sha256="719d142a0191ac46a5f030460d5048e6e45138eb095f869c747cef5504ac2074",
+        portable_kbin_filename="kirinki-110m-v2.kbin",
         portable_kbin_bytes=82_320_960,
-        portable_kbin_sha256="002f59e7f70b7f970915b3ac0edcd9d33153d6462461b77675101d97cfdbad87",
+        portable_kbin_sha256="2fb22bebc06c4b0a3a999cd9a12eb2ca34da75677db4b004b38954c83963554f",
     ),
     "global": ModelSpec(
         key="global",
@@ -140,6 +140,7 @@ def download_coreml_bundle(
     cache_dir: Optional[Path] = None,
     verify_sha256: bool = True,
     force: bool = False,
+    revision: Optional[str] = None,
 ) -> Path:
     """Download, verify, and unpack an official Kirinki Core ML bundle from Hugging Face."""
     from huggingface_hub import hf_hub_download
@@ -161,6 +162,7 @@ def download_coreml_bundle(
 
     root.mkdir(parents=True, exist_ok=True)
     repos = [spec.hf_repo_id] + ([spec.fallback_hf_repo_id] if spec.fallback_hf_repo_id else [])
+    dl_kwargs = {"revision": revision} if revision is not None else {}
     zip_local: Optional[Path] = None
     last_err: Optional[Exception] = None
     for repo_id in repos:
@@ -169,12 +171,14 @@ def download_coreml_bundle(
                 repo_id=repo_id,
                 filename=spec.coreml_zip_path,
                 cache_dir=str(root / "hf_cache"),
+                **dl_kwargs,
             )
             try:
                 hf_hub_download(
                     repo_id=repo_id,
                     filename="config.json",
                     cache_dir=str(root / "hf_cache"),
+                    **dl_kwargs,
                 )
             except HfHubHTTPError:
                 pass
@@ -232,11 +236,12 @@ def download_portable_bundle(
     cache_dir: Optional[Path] = None,
     verify_sha256: bool = True,
     force: bool = False,
+    revision: Optional[str] = None,
 ) -> Path:
     """Download, verify, and unpack a portable `.kbin` v1 bundle from Hugging Face.
 
     Returns the path to the extracted `.kbin` file (e.g., `kirinki-global-v1.kbin` or
-    `kirinki-110m-v1.kbin`) ready for `libkirinki` (`kirinki_cli`, Android JNI, or C++ SDK).
+    `kirinki-110m-v2.kbin`) ready for `libkirinki` (`kirinki_cli`, Android JNI, or C++ SDK).
     """
     from huggingface_hub import hf_hub_download
     from huggingface_hub.utils import HfHubHTTPError
@@ -260,6 +265,7 @@ def download_portable_bundle(
 
     root.mkdir(parents=True, exist_ok=True)
     repos = [spec.hf_repo_id] + ([spec.fallback_hf_repo_id] if spec.fallback_hf_repo_id else [])
+    dl_kwargs = {"revision": revision} if revision is not None else {}
     zip_local: Optional[Path] = None
     last_err: Optional[Exception] = None
     for repo_id in repos:
@@ -268,6 +274,7 @@ def download_portable_bundle(
                 repo_id=repo_id,
                 filename=spec.portable_zip_path,
                 cache_dir=str(root / "hf_cache"),
+                **dl_kwargs,
             )
             zip_local = Path(downloaded)
             break

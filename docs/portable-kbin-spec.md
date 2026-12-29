@@ -13,7 +13,7 @@
 1. **Zero retraining & bit-for-bit weight parity:** `max |W_kbin - W_coreml| == 0.0` across every palettized (`lut2`, `lut3`, `lut4`, `lut6`), per-channel symmetric `int8`, and dense `fp16`/`fp32` weight matrix.
 2. **Matching download & disk budgets:**
    - **Kirinki-Global (`FeanorLabs/Kirinki-Global`):** `portable/kirinki-global-v1.zip` → unpacks single `kirinki-global-v1.kbin` (`~138.5 MB` raw, `~134.1 MB` DEFLATE-1 / `~133.8 MB` DEFLATE-6 vs. `135.11 MB` Core ML ZIP).
-   - **Kirinki-110M + Kirinki-Edit-14M (`FeanorLabs/Kirinki-110M`):** `portable/kirinki-110m-v1.zip` → unpacks single combined `kirinki-110m-v1.kbin` (`~82.0 MB` / `78.2 MiB` raw vs. `83.75 MB` / `79.87 MiB` Core ML unpacked; `~77.4 MB` / `73.8 MiB` DEFLATE-1 ZIP vs. `77.76 MB` / `74.15 MiB` Core ML ZIP). Opening this same file with `kirinki_edit_open()` demand-pages **only** the `~6.9 MB` `edit.*` pages via `mmap` without touching the `asr.*` pages.
+   - **Kirinki-110M v2 + Kirinki-Edit-14M (`FeanorLabs/Kirinki-110M`):** `portable/kirinki-110m-v2-719d142a0191ac46.zip` → unpacks single combined `kirinki-110m-v2.kbin` (`82.32 MB` / `78.51 MiB` raw vs. `83.76 MB` / `79.88 MiB` Core ML unpacked; `75.77 MB` / `72.26 MiB` DEFLATE-1 ZIP vs. `77.46 MB` / `73.87 MiB` Core ML v2 ZIP). Legacy `portable/kirinki-110m-v1.zip` remains untouched on Hub `main` for `0.1.0`/`v0.2.0` SDK compatibility. Opening this same file with `kirinki_edit_open()` demand-pages **only** the `~6.9 MB` `edit.*` pages via `mmap` without touching the `asr.*` pages.
 3. **Built-in tied-embedding deduplication:** Tied weights (`dec.embed.weight` and `dec.lm_head.weight` in Kirinki-Global) share identical `(data_offset, data_bytes, aux_offset, aux_bytes)` descriptors—saving `6,307,840 B` raw (`~6.17 MB` zipped) with **zero install-time KEBD reconstruction**.
 4. **Zero runtime LUT shuffle overhead on ARM64 NEON:** Every `pgc16` LUT stores pre-split byte planes `[lut_lo[K], lut_hi[K]]` per group (identical byte count to interleaved FP16, ~47 KB smaller in DEFLATE) paired with 16-lane SIMD block-planar index packing (`vqtbl1q_u8` for `lut2/3/4`, `vqtbl4q_u8` for `lut6`).
 5. **Zero external sidecar files & zero JSON parser in C++:** Model configs, SentencePiece decode tables, pre-sorted WordPiece vocabularies (for zero-heap O(log V) mmap binary search), and mel frontends live inside `.kbin` as 64-byte aligned binary assets.
@@ -227,7 +227,7 @@ Runtime layers MUST dispatch matrix ops dynamically by each tensor's `desc.dtype
 
 ### 5.2 Kirinki-110M ASR (`asr.*`, in `KBIN_MODEL_KIRINKI_110M` or `KBIN_MODEL_KIRINKI_110M_EDIT_BUNDLE`)
 
-**617 active tensors** (`101 LUT4_PGC16`, `72 LUT6_PGC16`, `6 INT8_SYM_PC`, `438 FP16`; extracted bit-exact from `kirinki-110m-coreml.zip` with `0.0` max weight diff):
+**617 active tensors** (`101 LUT4_PGC16`, `72 LUT6_PGC16`, `6 INT8_SYM_PC`, `438 FP16`; extracted bit-exact from `coreml/kirinki-110m-v2-f88fb40a6f1ae65e.zip` with `0.0` max weight diff):
 
 - **Assets:** `asr.config` (`KBIN_ASSET_110M_CONFIG`, `enc_pos_proj_len = 375`), `asr.vocab` (`KBIN_ASSET_SP_VOCAB`, 1,024 pieces), `asr.mel` (`KBIN_ASSET_MEL_FRONTEND`, 80-mel Slaney with `HAS_FB_F32 | HAS_WINDOW_F32 | SLANEY_NORM | REFLECT_PAD`, exact FP32 `fb [80, 257]` matching Core ML `const_6`, symmetric Hann `window [400]`, reflect STFT padding of `n_fft / 2 = 256` samples matching `Preprocessor.mlmodelc`), `metadata.json`.
 - **Spatial conv FP16 normalization rule:** The 20 tiny spatial convolutions (`3x subs c0/dw1/dw2 [256, 1, 3, 3]` + `17x BN-folded conv.dw [512, 1, 9]`, `85,248` total params) are dequantized from Core ML's FP16 LUT centroids into dense **`KBIN_DTYPE_FP16`** (`+107 KB` raw / `~+80 KB` ZIP, **0.0 max weight diff**). As a result, **every** spatial conv across both Kirinki models is dense `FP16`, and **every** `LUT2/3/4/6_PGC16` tensor across both shipping models is a 2D Linear/Embedding/pointwise-Conv matrix with `R % 16 == 0` and `C % 128 == 0` (zero SIMD tail overhead).
@@ -283,7 +283,7 @@ Runtime layers MUST dispatch matrix ops dynamically by each tensor's `desc.dtype
 - **Token Classification Head (2 tensors):**
   - `edit.classifier.{weight,bias}` `[16, 256]` (`LUT4_PGC16`) / `[16]` (`FP16`)
 
-**Combined 110M + Edit-14M Bundle Total:** **818 tensors** (`176 LUT4_PGC16`, `72 LUT6_PGC16`, `6 INT8_SYM_PC`, `564 FP16`), `~82.0 MB` (`78.2 MiB`) raw, `~77.4 MB` (`73.8 MiB`) DEFLATE-1 ZIP (`< 74.15 MiB` Core ML ZIP).
+**Combined 110M + Edit-14M Bundle Total:** **818 tensors** (`176 LUT4_PGC16`, `72 LUT6_PGC16`, `6 INT8_SYM_PC`, `564 FP16`), `82.32 MB` (`78.51 MiB`) raw, `75.77 MB` (`72.26 MiB`) DEFLATE-1 ZIP (`< 73.87 MiB` Core ML v2 ZIP).
 
 ---
 
@@ -293,7 +293,7 @@ Portable archives live under `portable/` in the existing Hugging Face repositori
 
 | Model Family | HF Repo | Archive Path | Extracted File | Target ZIP Size |
 |---|---|---|---|---:|
-| **Kirinki-110M + Edit-14M** | `FeanorLabs/Kirinki-110M` | `portable/kirinki-110m-v1.zip` | `kirinki-110m-v1.kbin` | `~73–74 MB` |
+| **Kirinki-110M v2 + Edit-14M** | `FeanorLabs/Kirinki-110M` | `portable/kirinki-110m-v2-719d142a0191ac46.zip` | `kirinki-110m-v2.kbin` | `75.77 MB` (`72.26 MiB`) |
 | **Kirinki-Global** | `FeanorLabs/Kirinki-Global` | `portable/kirinki-global-v1.zip` | `kirinki-global-v1.kbin` | `~133–135 MB` |
 
 - Deterministic ZIP rules (matching `package_r2_archives.py`): fixed timestamp `(2026, 1, 1, 0, 0, 0)`, `create_system = 3`, permissions `0o644`, sorted entries, `ZIP_DEFLATED` (`compresslevel = 1` or `6`, recorded alongside SHA-256 and raw/zip byte counts in `portable/manifest.json`).

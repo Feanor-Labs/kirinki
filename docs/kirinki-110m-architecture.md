@@ -1,9 +1,9 @@
-# Kirinki-110M + Kirinki-Edit-14M: A 74.2 MB On-Device English Dictation Stack for Apple Silicon & Cross-Platform ONNX
+# Kirinki-110M v2 + Kirinki-Edit-14M: A 77.5 MB (73.9 MiB) On-Device English Dictation Stack for Apple Silicon, Android & Cross-Platform ONNX
 
-**Kirinki-110M** ([`FeanorLabs/Kirinki-110M`](https://huggingface.co/FeanorLabs/Kirinki-110M)) is a complete offline English dictation stack built by **Feanor Labs** combining three specialized components into a single **`74.15 MB`** compressed Core ML archive (**`79.87 MB`** unpacked on disk):
+**Kirinki-110M v2** ([`FeanorLabs/Kirinki-110M`](https://huggingface.co/FeanorLabs/Kirinki-110M)) is a complete offline English dictation stack built by **Feanor Labs** combining three specialized components into a single **`77.46 MB` (`73.87 MiB`)** compressed Core ML v2 archive (**`83.76 MB` / `79.88 MiB`** unpacked on disk) or **`75.77 MB` (`72.26 MiB`)** portable `.kbin` v2 archive (**`82.32 MB` / `78.51 MiB`** unpacked):
 
-1. **`Kirinki-110M`** (`72.82 MB` Core ML): Mixed 4-bit/6-bit per-grouped-channel (`lut4-pgc16` / `lut6-pgc16`) FastConformer-TDT-CTC English ASR derived from `nvidia/parakeet-tdt_ctc-110m`, adapted via 1,024-token knowledge distillation from `nvidia/parakeet-tdt-0.6b-v2` and 40% WiSE-FT weight interpolation.
-2. **`Kirinki-Edit-14M`** (`6.84 MB` Core ML + `0.22 MB` vocab): 4-bit STE-QAT non-autoregressive 16-class word-edit tagger derived from `google/electra-small-discriminator` that removes fillers (`um`, `uh`, `you know`), stutters, and mid-sentence self-corrections (`"build four point two, wait no, four point three"` -> `"build 4.3"`) in **`1.13 ms`** on Apple Neural Engine. Because it only predicts word-level `DELETE` / `KEEP` / casing / punctuation labels, **it cannot invent words outside stage-1 ASR**.
+1. **`Kirinki-110M` v2** (`72.81 MiB` Core ML): Mixed 4-bit/6-bit per-grouped-channel (`lut4-pgc16` / `lut6-pgc16`) FastConformer-TDT-CTC English ASR derived from `nvidia/parakeet-tdt_ctc-110m`, trained via **3,000 audio hours** of Clean-Teacher / Noisy-Student knowledge distillation from `nvidia/parakeet-tdt-0.6b-v2`, a **20% WiSE-FT** weight soup with the base checkpoint, and **800 audio hours** of closed-loop STE `mixed-lut4-lut6` QAT (`101/101` `lut4` + `72/72` `lut6` encoder tensors bit-exact `0.0` max diff vs. `Kirinki-110M.nemo`).
+2. **`Kirinki-Edit-14M`** (`6.84 MiB` Core ML + `0.22 MiB` vocab): 4-bit STE-QAT non-autoregressive 16-class word-edit tagger derived from `google/electra-small-discriminator` that removes fillers (`um`, `uh`, `you know`), stutters, and mid-sentence self-corrections (`"build four point two, wait no, four point three"` -> `"build 4.3"`) in **`1.13 ms`** on Apple Neural Engine. Because it only predicts word-level `DELETE` / `KEEP` / casing / punctuation labels, **it cannot invent words outside stage-1 ASR**.
 3. **`OfflineITNFormatter`** (`0 MB`, `< 0.2 ms`): Deterministic English Inverse Text Normalization (`python/kirinki/itn.py`) covering numbers, currencies, percentages, times, dates, versions, phone numbers, invoice IDs, and domains.
 
 ![Kirinki Three-Stage Core ML Pipeline](../assets/kirinki_pipeline_architecture.png)
@@ -12,42 +12,63 @@
 
 ## 1. Bundle Inventory & Distribution Formats
 
-### Core ML Bundle (`74.15 MB` ZIP / `79.87 MB` Unpacked)
+### Core ML v2 Bundle (`77.46 MB` / `73.87 MiB` ZIP · `83.76 MB` / `79.88 MiB` Unpacked)
 
 | Component | Unpacked Size | Precision / Quantization | Role |
 |---|---:|---|---|
-| `coreml/Preprocessor.mlmodelc` | `67.67 MB` | Mixed `lut4-pgc16` (60.9% params) + `lut6-pgc16` (39.1% params) | Mel spectrogram + fused FastConformer-110M encoder (15 s windows) |
-| `coreml/Decoder.mlmodelc` | `3.78 MB` | `lut6-pgc16` | 1-layer 640-hidden TDT prediction network |
-| `coreml/JointDecision.mlmodelc` | `1.35 MB` | `lut6-pgc16` | Lean TDT joint network (1,024 tokens + blank + 5 duration outputs) |
-| `coreml/parakeet_vocab.json` | `0.01 MB` | JSON | 1,024-token SentencePiece vocabulary |
-| `coreml/KirinkiEdit.mlmodelc` | `6.84 MB` | `lut4-pgc16` (vectorized STE 4-bit QAT) | 16-class word-edit tagger (`seq_len = 192`, `96.37%` val deletion F1, `0.047%` clean false-delete rate) |
-| `coreml/kirinki_edit_vocab.txt` | `0.22 MB` | Text | Uncased BERT/ELECTRA WordPiece vocabulary (30,522 entries) |
-| `coreml/kirinki_edit_config.json` | `<0.01 MB` | JSON | `seq_len = 192`, `default_delete_threshold = 0.65`, retention guard metadata |
+| `coreml/Preprocessor.mlmodelc` | `67.67 MiB` | Mixed `lut4-pgc16` (60.9% params) + `lut6-pgc16` (39.1% params) | Mel spectrogram + fused FastConformer-110M v2 encoder (15 s windows; bit-exact vs. `Kirinki-110M.nemo`) |
+| `coreml/Decoder.mlmodelc` | `3.78 MiB` | Per-channel symmetric INT8 | 1-layer 640-hidden TDT prediction network |
+| `coreml/JointDecision.mlmodelc` | `1.35 MiB` | Per-channel symmetric INT8 | Lean TDT joint network (1,024 tokens + blank + 5 duration outputs) |
+| `coreml/parakeet_vocab.json` | `0.01 MiB` | JSON | 1,024-token SentencePiece vocabulary |
+| `coreml/KirinkiEdit.mlmodelc` | `6.84 MiB` | `lut4-pgc16` (vectorized STE 4-bit QAT) | 16-class word-edit tagger (`seq_len = 192`, `96.37%` val deletion F1, `0.047%` clean false-delete rate) |
+| `coreml/kirinki_edit_vocab.txt` | `0.22 MiB` | Text | Uncased BERT/ELECTRA WordPiece vocabulary (30,522 entries) |
+| `coreml/kirinki_edit_config.json` | `<0.01 MiB` | JSON | `seq_len = 192`, `default_delete_threshold = 0.65`, retention guard metadata |
 
-- **Core ML Archive SHA-256 (`kirinki-110m-coreml.zip`):** `4e2fbc0dd3acbc2b71c68f467099b5b3ab5d5f74ab2acbb04663eacf9e818ea1`
+- **Core ML v2 Archive SHA-256 (`coreml/kirinki-110m-v2-f88fb40a6f1ae65e.zip`):** `f88fb40a6f1ae65eb5055b1cb0bf6b2566b343563fee6aa478f9ee2fc66bd355`
+- **Portable `.kbin` v2 Archive SHA-256 (`portable/kirinki-110m-v2-719d142a0191ac46.zip`):** `719d142a0191ac46a5f030460d5048e6e45138eb095f869c747cef5504ac2074` (unpacks `kirinki-110m-v2.kbin`, `82,320,960 B`, `file_sha256=2fb22bebc06c4b0a3a999cd9a12eb2ca34da75677db4b004b38954c83963554f`)
 
 ### All Published Formats on [`FeanorLabs/Kirinki-110M`](https://huggingface.co/FeanorLabs/Kirinki-110M)
 
 | Path | Format & Size | Target Platforms |
 |---|---|---|
-| `coreml/` & `kirinki-110m-coreml.zip` | Mixed `lut4-pgc16`/`lut6-pgc16` Core ML (`74.15 MB` ZIP / `79.87 MB` disk) | iOS 17+, iOS Keyboard Extensions, macOS 14+ (Apple Silicon ANE & CPU) |
+| `coreml/` & `coreml/kirinki-110m-v2-f88fb40a6f1ae65e.zip` | Mixed `lut4-pgc16`/`lut6-pgc16` Core ML v2 (`77.46 MB` / `73.87 MiB` ZIP · `83.76 MB` / `79.88 MiB` disk) | iOS 17+, iOS Keyboard Extensions, macOS 14+ (Apple Silicon ANE & CPU) |
+| `portable/kirinki-110m-v2-719d142a0191ac46.zip` | Portable `.kbin` v1 container, Kirinki-110M v2 (`75.77 MB` / `72.26 MiB` ZIP · `82.32 MB` / `78.51 MiB` unpacked `kirinki-110m-v2.kbin`, `0.0` diff vs. Core ML) | Android (`arm64-v8a`, `x86_64`), Linux, macOS via zero-dependency C++20/NEON runtime |
 | `onnx/` | INT8 ONNX Runtime (`encoder.int8.onnx`, `decoder.onnx`, `joint_decision.onnx`, `kirinki_edit.int8.onnx`, `mel_frontend.npz`) | Linux, Windows, Android, and WebAssembly (`onnxruntime-web`) |
-| `nemo/kirinki-110m.nemo` | Full-precision NVIDIA NeMo checkpoint (`438 MB`) | PyTorch / CUDA training, fine-tuning, and Open ASR evaluation |
+| `Kirinki-110M.nemo` | Root FP16 STE-QAT NVIDIA NeMo checkpoint (`229.90 MB` / `219.25 MiB`, SHA-256 `93f4395f85cf375b46e4e0849684ce71e8b62edc14707390598b72ed917ea643`) | PyTorch / CUDA training, fine-tuning, and Open ASR evaluation |
 | `pytorch_edit/` | Hugging Face `Safetensors` (`ElectraForTokenClassification`, `51.5 MB`) + tokenizer | Standard `transformers` inference & fine-tuning |
+
+> **Backward compatibility:** Legacy v1 archives (`kirinki-110m-coreml.zip` and `portable/kirinki-110m-v1.zip`) remain on Hub `main` untouched for `0.1.0`/`v0.2.0` SDK clients.
 
 ---
 
-## 2. Open ASR Leaderboard Benchmarks (11 Public Splits, 169.89 Hours)
+## 2. Open ASR Leaderboard Benchmarks
 
-All Kirinki-110M numbers were run on Apple Silicon macOS (`MLComputeUnits.cpuAndNeuralEngine`) across the full public test splits with zero subsampling, scored using the official `huggingface/open_asr_leaderboard` `EnglishTextNormalizer` (full JSON in [`../benchmarks/results/public_benchmarks_results.json`](../benchmarks/results/public_benchmarks_results.json); official Open ASR Leaderboard submission in [PR #357](https://github.com/huggingface/open_asr_leaderboard/pull/357)).
+We separate **Kirinki-110M v2**'s official HF Jobs H200 Open ASR `v1.19.1` verification (`cr.hf.co/hf-audio/open-asr-leaderboard-nemo:20261222`, `Kirinki-110M.nemo` FP16 STE-QAT `mixed-lut4-lut6`-exact encoder, `greedy_batch` `bs=128`, Hub commit `394e1c35`, scored via exact `open_asr_leaderboard` `normalizer/eval_utils.py` `score_results` + `kaldialign==0.12.0`) from **Kirinki-110M v1**'s earlier 11-split Apple Silicon Core ML ANE suite (`MLComputeUnits.cpuAndNeuralEngine`, zero subsampling; full JSON in [`../benchmarks/results/public_benchmarks_results.json`](../benchmarks/results/public_benchmarks_results.json); official Open ASR Leaderboard submission in [PR #357](https://github.com/huggingface/open_asr_leaderboard/pull/357)).
 
 ![Kirinki Size vs Accuracy Pareto Frontier](../assets/pareto_size_vs_accuracy.png)
 
-### 2.1 Same-Suite Comparison: Open ASR Cleaned 7-Set (`v1.13.2`)
+### 2.0 Kirinki-110M v2: Official HF Jobs H200 Open ASR `v1.19.1` Public 7-Set (`7.84%` Macro WER · `5,530×` RTFx)
+
+| Benchmark Split (`v1.19.1`) | Scored Clips | Kirinki-110M v2 H200 WER ↓ | v2 H200 RTFx ↑ | v1 H200 WER | Δ (v2 vs. v1 H200) | v1 Core ML ANE |
+|---|---:|---:|---:|---:|---:|---:|
+| AMI Meeting Corpus (`Cleaned`) | 7,715 | **10.28%** | 4,352× | 12.35% | **-2.07 pp** | 12.97% |
+| Earnings22 (`Cleaned-AA-chunked`) | 341 chunks (6 calls) | **8.90%** | 3,623× | 9.05% | **-0.15 pp** | 10.13% |
+| GigaSpeech (`Cleaned`) | 18,757 | **8.56%** | 5,148× | 8.81% | **-0.25 pp** | 9.49% |
+| SPGISpeech (`test`) | 39,341 | 3.05% | 6,042× | **2.31%** | +0.74 pp | 2.61% |
+| URGENT 2024 (`Noisy`) | 1,000 | **14.52%** | 4,109× | 15.24% | **-0.72 pp** | 15.70% |
+| Voice Arena Monsoon (`en-IN`) | 2,102 | **5.52%** | 4,921× | 5.63% | **-0.11 pp** | 5.97% |
+| VoxPopuli (`AA-Cleaned`) | 628 | 4.03% | 3,298× | **3.81%** | +0.22 pp | 3.89% |
+| **Open ASR `v1.19.1` 7-Set Macro Avg** | **69,884** (`154.61 h`) | **7.84%** | **5,530×** *(pooled)* | **8.17%** | **-0.33 pp** | **8.68%** |
+| *Extra: URGENT 2024 (`Clean`)* | *1,000* | ***6.40%*** | *4,086×* | *6.86%* | ***-0.46 pp*** | *7.07%* |
+| *Extra: VoiceCodeBench (WER)* | *300* | ***7.77%*** | *3,069×* | *8.18%* | ***-0.41 pp*** | — |
+
+Official VoiceCodeBench CTEM (`Qwen/Qwen3.8-27B` judge) is pending maintainer rerun on [PR #357](https://github.com/huggingface/open_asr_leaderboard/pull/357) acceptance (prior v1 reference CTEM was `49.46%` on `8.18%` WER; not attributed to v2).
+
+### 2.1 Same-Suite Comparison: Open ASR Cleaned 7-Set (`v1.13.2`, v1 Core ML ANE)
 
 | Model | Download Size | License | Runtime | 7-Set Avg ↓ | LS Clean | LS Other | AMI-C | E22-AA | Giga-C | SPGI | VoxPop-AA |
 |---|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| **Kirinki-110M + Edit-14M** | **74.2 MB** | **CC BY 4.0 / Apache-2.0** | **Core ML (ANE)** | **6.72%** | **2.54%** | **5.41%** | **12.97%** | **10.13%** | **9.49%** | **2.61%** | **3.89%** |
+| **Kirinki-110M v1 + Edit-14M** | **74.2 MiB** | **CC BY 4.0 / Apache-2.0** | **Core ML (ANE)** | **6.72%** | **2.54%** | **5.41%** | **12.97%** | **10.13%** | **9.49%** | **2.61%** | **3.89%** |
 | Whisper large-v3-turbo (`v1.13.2`) | 1.62 GB | MIT | GPU BF16 | 6.58% | 2.13% | 3.71% | 13.88% | 8.09% | 8.47% | 2.79% | 7.02% |
 | Whisper large-v3 (`v1.13.2`) | 3.09 GB | MIT | GPU BF16 | 6.04% | 1.56% | 3.52% | 13.63% | 7.99% | 8.35% | 2.71% | 4.53% |
 | Parakeet TDT 0.6B v3 (`v1.13.2`) | 2.51 GB | CC BY 4.0 | NeMo | 4.94% | 1.52% | 3.13% | 9.42% | 5.85% | 7.99% | 3.63% | 3.05% |
@@ -70,7 +91,7 @@ All Kirinki-110M numbers were run on Apple Silicon macOS (`MLComputeUnits.cpuAnd
 | `moonshine-ai/moonshine-streaming-tiny` *(v2)* | 34M | ~64 MB INT8 ONNX | Legacy | 12.85% | 12.01% | 4.49% | 12.09% | 19.03% | 20.27% | 13.90% | 6.16% | 14.02% | 6.12% | No | Yes (`MIT`) |
 | `openai/whisper-tiny.en` | 39M | 75 MB | `v1.1.0` | 13.78% | — | 5.66% | 15.45% | 24.24% | 19.12% | 14.08% | 5.93% | 12.00% | — | No | Yes (`MIT`) |
 
-### 2.3 Full 11-Split Per-Dataset Breakdown (Mac Apple Silicon ANE)
+### 2.3 Full 11-Split Per-Dataset Breakdown (Kirinki-110M v1, Mac Apple Silicon ANE)
 
 ![Open ASR Leaderboard v1.18 Comparison](../assets/english_open_asr.png)
 
@@ -87,7 +108,7 @@ All Kirinki-110M numbers were run on Apple Silicon macOS (`MLComputeUnits.cpuAnd
 | Earnings22 (`Cleaned-AA-chunked`) | `v1.19.1` + `v1.13.2` | 341 chunks (6 calls) | 1.92 h | **10.13%** | 398.9× | 150.4 ms | 53 ms |
 | AMI Meeting Corpus (`Cleaned`) | `v1.19.1` + `v1.13.2` | 7,715 | 8.02 h | **12.97%** | 228.6× | 262.4 ms | 15 ms |
 | URGENT 2024 (`Noisy`) | `v1.19.1` | 1,000 | 1.93 h | **15.70%** | 337.3× | 177.9 ms | 19 ms |
-| **Open ASR `v1.19.1` 7-Set Macro Avg** | **7 sets** | **69,884** | **154.61 h** | **8.68%** | **377.4×** | **168.5 ms** | — |
+| **Open ASR `v1.19.1` 7-Set Macro Avg (v1 Core ML ANE; v2 H200 NeMo: `7.84%` / `5,530×`)** | **7 sets** | **69,884** | **154.61 h** | **8.68%** | **377.4×** | **168.5 ms** | — |
 | **Open ASR Cleaned 7-Set Macro Avg (`v1.13.2`)** | **7 sets** | **72,341** | **157.81 h** | **6.72%** | **365.5×** | **172.0 ms** | — |
 | **Open ASR Cleaned 8-Set Macro Avg (+TED-3)** | **8 sets** | **73,496** | **160.42 h** | **6.38%** | **367.0×** | **170.4 ms** | — |
 
@@ -134,7 +155,7 @@ Evaluated on Apple Silicon ANE (`496.1×` RTFx, `120.9 ms/min`, `0` errors). `Of
 
 ---
 
-## 4. Apple Silicon Hardware Telemetry & Runtime RAM
+## 4. Apple Silicon Hardware Telemetry & Runtime RAM *(v1 device measurements; identical graph & quantization layout in v2)*
 
 ![Apple Silicon Speed and Core ML Memory](../assets/apple_silicon_speed_and_ram.png)
 
@@ -151,5 +172,5 @@ Evaluated on Apple Silicon ANE (`496.1×` RTFx, `120.9 ms/min`, `0` errors). `Of
 
 - **English only:** For 12-language multilingual ASR, use [`Kirinki-Global`](kirinki-global-architecture.md).
 - **No generative word correction:** By design, `Kirinki-Edit-14M` only deletes, keeps, recapitalizes, or re-punctuates words emitted by `Kirinki-110M`; it cannot rewrite an upstream ASR proper-noun or homophone substitution into a new word.
-- **Heavy background noise:** Under severe synthetic acoustic degradation (`URGENT 2024 Noisy`: `15.70%` WER), larger encoders such as `Kirinki-Global` (`11.65%`) maintain a clear advantage.
+- **Heavy background noise:** Under severe synthetic acoustic degradation (`URGENT 2024 Noisy`: `14.52%` WER in v2 official HF Jobs H200 NeMo; `15.70%` in v1 Core ML ANE), larger encoders such as `Kirinki-Global` (`11.65%`) maintain a clear advantage.
 - **15-second Core ML windowing:** `Preprocessor.mlmodelc` uses a fixed 15-second (`240,000`-sample) window for ANE compilation speed; longer audio is automatically segmented with 2-second overlap stitching by `Kirinki110MTranscriber`.

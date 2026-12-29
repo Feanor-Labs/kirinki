@@ -1,7 +1,7 @@
 import CoreML
 import Foundation
 
-/// Native Apple Silicon & iOS Core ML transcriber for **Kirinki-110M + Kirinki-Edit-14M** (English, 74.2 MB ZIP).
+/// Native Apple Silicon & iOS Core ML transcriber for **Kirinki-110M v2 + Kirinki-Edit-14M** (English, 77.5 MB ZIP).
 public final class Kirinki110MTranscriber {
     public static let sampleRate = 16_000
     public static let maxAudioSamples = 240_000 // 15.0 s

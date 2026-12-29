@@ -3,7 +3,7 @@ import Foundation
 
 /// Official Kirinki model families published by Feanor Labs on Hugging Face.
 public enum KirinkiModel: String, CaseIterable, Codable, Sendable {
-    /// 74.2 MB English dictation stack (Kirinki-110M + Kirinki-Edit-14M + Offline ITN v2).
+    /// 77.5 MB (73.9 MiB) English dictation stack (Kirinki-110M v2 + Kirinki-Edit-14M + Offline ITN v2).
     case en110M = "110m"
     /// 135.1 MB 12-language (core12) ASR + native `<|verbatim|>` / `<|clean|>` disfluency control.
     case global = "global"
@@ -24,14 +24,14 @@ public enum KirinkiModel: String, CaseIterable, Codable, Sendable {
 
     public var coreMLArchivePath: String {
         switch self {
-        case .en110M: return "kirinki-110m-coreml.zip"
+        case .en110M: return "coreml/kirinki-110m-v2-f88fb40a6f1ae65e.zip"
         case .global: return "coreml/kirinki-global-v1-badcb260076e723a.zip"
         }
     }
 
     public var coreMLArchiveSHA256: String {
         switch self {
-        case .en110M: return "4e2fbc0dd3acbc2b71c68f467099b5b3ab5d5f74ab2acbb04663eacf9e818ea1"
+        case .en110M: return "f88fb40a6f1ae65eb5055b1cb0bf6b2566b343563fee6aa478f9ee2fc66bd355"
         case .global: return "badcb260076e723a58c4e72f22c154459ff66406c8f55ce33a70bf4373e16b75"
         }
     }

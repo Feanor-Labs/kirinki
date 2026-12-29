@@ -23,10 +23,10 @@ enum class KirinkiModel(
     val supportedLanguages: List<String>,
 ) {
     /**
-     * 75.71 MB (72.21 MiB) ZIP / 82.32 MB (78.51 MiB) unpacked English dictation stack
-     * (Kirinki-110M FastConformer-TDT-CTC + Kirinki-Edit-14M + Offline ITN v2).
+     * 75.77 MB (72.26 MiB) ZIP / 82.32 MB (78.51 MiB) unpacked English dictation stack
+     * (Kirinki-110M v2 FastConformer-TDT-CTC + Kirinki-Edit-14M + Offline ITN v2).
      *
-     * Ships as a single self-contained `kirinki-110m-v1.kbin` combining `asr.*` and `edit.*`
+     * Ships as a single self-contained `kirinki-110m-v2.kbin` combining `asr.*` and `edit.*`
      * tensors plus embedded vocab/config assets (zero sidecar files).
      */
     EN_110M(
@@ -34,12 +34,12 @@ enum class KirinkiModel(
         displayName = "Kirinki-110M + Kirinki-Edit-14M",
         huggingFaceRepoId = "FeanorLabs/Kirinki-110M",
         fallbackHuggingFaceRepoId = null,
-        portableArchivePath = "portable/kirinki-110m-v1.zip",
-        kbinFileName = "kirinki-110m-v1.kbin",
-        portableArchiveSha256 = "ab428781de62b1b1b1d3d89bf346b00ecfe84feb676c09b0463ac37585b02ae2",
-        expectedArchiveBytes = 75_714_552L,
+        portableArchivePath = "portable/kirinki-110m-v2-719d142a0191ac46.zip",
+        kbinFileName = "kirinki-110m-v2.kbin",
+        portableArchiveSha256 = "719d142a0191ac46a5f030460d5048e6e45138eb095f869c747cef5504ac2074",
+        expectedArchiveBytes = 75_768_395L,
         unpackedKbinBytes = 82_320_960L,
-        kbinFileSha256 = "002f59e7f70b7f970915b3ac0edcd9d33153d6462461b77675101d97cfdbad87",
+        kbinFileSha256 = "2fb22bebc06c4b0a3a999cd9a12eb2ca34da75677db4b004b38954c83963554f",
         license = "CC BY 4.0 (ASR) + Apache-2.0 (Edit-14M & ITN)",
         supportedLanguages = listOf("en"),
     ),
@@ -218,7 +218,7 @@ data class KirinkiRuntimeConfig @JvmOverloads constructor(
     val bigCoreAffinity: Boolean = true,
     /** Verify full-file `.kbin` SHA-256 on open (`false` by default for <1 ms mmap cold start). */
     val verifyChecksum: Boolean = false,
-    /** Load embedded Kirinki-Edit-14M weights when opening `kirinki-110m-v1.kbin`. */
+    /** Load embedded Kirinki-Edit-14M weights when opening `kirinki-110m-v2.kbin`. */
     val loadEditModel: Boolean = true,
     /** Default delete probability threshold for Kirinki-Edit-14M (`0.65f` matches Swift/Python SDKs). */
     val deleteThreshold: Float = 0.65f,

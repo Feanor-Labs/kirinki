@@ -22,21 +22,26 @@ class KirinkiModelsAndDownloaderTest {
         assertEquals("FeanorLabs/Kirinki-110M", KirinkiModel.EN_110M.huggingFaceRepoId)
         assertEquals("FeanorLabs/Kirinki-Global", KirinkiModel.GLOBAL.huggingFaceRepoId)
         assertEquals("mgrev/Kirinki-Global", KirinkiModel.GLOBAL.fallbackHuggingFaceRepoId)
-        assertEquals("kirinki-110m-v1.kbin", KirinkiModel.EN_110M.kbinFileName)
+        assertEquals("portable/kirinki-110m-v2-719d142a0191ac46.zip", KirinkiModel.EN_110M.portableArchivePath)
+        assertEquals("kirinki-110m-v2.kbin", KirinkiModel.EN_110M.kbinFileName)
         assertEquals("kirinki-global-v1.kbin", KirinkiModel.GLOBAL.kbinFileName)
         assertEquals(64, KirinkiModel.EN_110M.portableArchiveSha256.length)
         assertEquals(64, KirinkiModel.GLOBAL.portableArchiveSha256.length)
         assertEquals(64, KirinkiModel.EN_110M.kbinFileSha256.length)
         assertEquals(64, KirinkiModel.GLOBAL.kbinFileSha256.length)
         assertEquals(
-            "ab428781de62b1b1b1d3d89bf346b00ecfe84feb676c09b0463ac37585b02ae2",
+            "719d142a0191ac46a5f030460d5048e6e45138eb095f869c747cef5504ac2074",
             KirinkiModel.EN_110M.portableArchiveSha256,
+        )
+        assertEquals(
+            "2fb22bebc06c4b0a3a999cd9a12eb2ca34da75677db4b004b38954c83963554f",
+            KirinkiModel.EN_110M.kbinFileSha256,
         )
         assertEquals(
             "ac0e9efac7337aac28cd6973a9b3bb8741a36a7e578417e9153ed451063d39e9",
             KirinkiModel.GLOBAL.portableArchiveSha256,
         )
-        assertEquals(75_714_552L, KirinkiModel.EN_110M.expectedArchiveBytes)
+        assertEquals(75_768_395L, KirinkiModel.EN_110M.expectedArchiveBytes)
         assertEquals(82_320_960L, KirinkiModel.EN_110M.unpackedKbinBytes)
         assertEquals(133_233_274L, KirinkiModel.GLOBAL.expectedArchiveBytes)
         assertEquals(138_551_104L, KirinkiModel.GLOBAL.unpackedKbinBytes)
@@ -113,7 +118,7 @@ class KirinkiModelsAndDownloaderTest {
     fun testDownloaderRejectsSha256MismatchAndZipSlip() {
         val tmpDir = Files.createTempDirectory("kirinki-dl-sec").toFile()
         try {
-            val goodZip = createZipBytes(mapOf("kirinki-110m-v1.kbin" to byteArrayOf(1, 2, 3, 4)))
+            val goodZip = createZipBytes(mapOf("kirinki-110m-v2.kbin" to byteArrayOf(1, 2, 3, 4)))
             val wrongSha = "0".repeat(64)
             val dlBadSha = KirinkiModelDownloader { _ -> ByteArrayInputStream(goodZip) to goodZip.size.toLong() }
             try {

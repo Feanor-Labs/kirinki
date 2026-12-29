@@ -5,11 +5,11 @@ import java.io.File
 import java.util.concurrent.atomic.AtomicLong
 
 /**
- * Native Android ARM64/NEON transcriber for **Kirinki-110M + Kirinki-Edit-14M + Offline ITN v2**
- * (~74 MB English dictation stack).
+ * Native Android ARM64/NEON transcriber for **Kirinki-110M v2 + Kirinki-Edit-14M + Offline ITN v2**
+ * (~76 MB portable `.kbin` ZIP English dictation stack).
  *
  * Mirrors Swift's `Kirinki110MTranscriber` and Python's `Kirinki110MTranscriber` 1:1.
- * Opens the self-contained `kirinki-110m-v1.kbin` via read-only `MAP_SHARED` `mmap`.
+ * Opens the self-contained `kirinki-110m-v2.kbin` via read-only `MAP_SHARED` `mmap`.
  */
 class Kirinki110MTranscriber internal constructor(
     handle: Long,
@@ -25,7 +25,7 @@ class Kirinki110MTranscriber internal constructor(
 
     /**
      * Loads Kirinki-110M (+ embedded Kirinki-Edit-14M when `config.loadEditModel == true`)
-     * from a `.kbin` file or directory containing `kirinki-110m-v1.kbin`.
+     * from a `.kbin` file or directory containing `kirinki-110m-v2.kbin`.
      */
     @JvmOverloads
     constructor(

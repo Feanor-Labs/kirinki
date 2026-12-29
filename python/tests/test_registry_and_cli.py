@@ -25,14 +25,18 @@ def test_registry_specs_and_aliases() -> None:
     assert len(MODELS["110m"].coreml_zip_sha256) == 64
     assert len(MODELS["global"].coreml_zip_sha256) == 64
 
-    # Portable .kbin v1 archive metadata (verified against manifest.json)
+    # Kirinki-110M v2 Core ML & portable .kbin archive metadata (verified against manifest.json)
     m110 = MODELS["110m"]
-    assert m110.portable_zip_path == "portable/kirinki-110m-v1.zip"
-    assert m110.portable_zip_bytes == 75_714_552
-    assert m110.portable_zip_sha256 == "ab428781de62b1b1b1d3d89bf346b00ecfe84feb676c09b0463ac37585b02ae2"
-    assert m110.portable_kbin_filename == "kirinki-110m-v1.kbin"
+    assert m110.coreml_zip_path == "coreml/kirinki-110m-v2-f88fb40a6f1ae65e.zip"
+    assert m110.coreml_zip_bytes == 77_461_600
+    assert m110.coreml_zip_sha256 == "f88fb40a6f1ae65eb5055b1cb0bf6b2566b343563fee6aa478f9ee2fc66bd355"
+    assert m110.uncompressed_mb == 83.76
+    assert m110.portable_zip_path == "portable/kirinki-110m-v2-719d142a0191ac46.zip"
+    assert m110.portable_zip_bytes == 75_768_395
+    assert m110.portable_zip_sha256 == "719d142a0191ac46a5f030460d5048e6e45138eb095f869c747cef5504ac2074"
+    assert m110.portable_kbin_filename == "kirinki-110m-v2.kbin"
     assert m110.portable_kbin_bytes == 82_320_960
-    assert m110.portable_kbin_sha256 == "002f59e7f70b7f970915b3ac0edcd9d33153d6462461b77675101d97cfdbad87"
+    assert m110.portable_kbin_sha256 == "2fb22bebc06c4b0a3a999cd9a12eb2ca34da75677db4b004b38954c83963554f"
 
     mglob = MODELS["global"]
     assert mglob.portable_zip_path == "portable/kirinki-global-v1.zip"
@@ -61,9 +65,27 @@ def test_download_coreml_bundle_fetches_config_json(tmp_path: Path) -> None:
 
     assert (bundle_dir / "Dummy.mlmodelc" / "metadata.json").is_file()
     assert requested == [
-        ("FeanorLabs/Kirinki-110M", "kirinki-110m-coreml.zip"),
+        ("FeanorLabs/Kirinki-110M", "coreml/kirinki-110m-v2-f88fb40a6f1ae65e.zip"),
         ("FeanorLabs/Kirinki-110M", "config.json"),
     ]
+
+
+def test_download_revision_forwarding(tmp_path: Path) -> None:
+    fake_zip = tmp_path / "portable.zip"
+    with zipfile.ZipFile(fake_zip, "w") as zf:
+        zf.writestr("kirinki-110m-v2.kbin", b"KBIN" + b"\x00" * 124)
+
+    seen_revisions: list[str | None] = []
+
+    def fake_hf_hub_download(*, repo_id: str, filename: str, cache_dir: str, revision: str | None = None) -> str:
+        seen_revisions.append(revision)
+        return str(fake_zip)
+
+    with patch("huggingface_hub.hf_hub_download", side_effect=fake_hf_hub_download):
+        kbin = download_portable_bundle("110m", cache_dir=tmp_path / "cache", verify_sha256=False, revision="v2.0")
+
+    assert kbin.name == "kirinki-110m-v2.kbin"
+    assert seen_revisions == ["v2.0"]
 
 
 def test_cli_models_and_itn_edit(capsys) -> None:

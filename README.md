@@ -2,13 +2,12 @@
 
 # Kirinki
 
-**Kirinki** is an open-source SDK and family of compact on-device speech-to-text and dictation cleanup models for iPhone, iOS keyboard extensions, Android (`arm64-v8a` / `x86_64`), macOS, Linux, Python, ONNX, and WebAssembly, built by [Feanor Labs](https://huggingface.co/FeanorLabs) for [Auri](https://auri.ai). Choose between **`Kirinki-Global` (`135 MB` Core ML / `133 MB` `.kbin`, 12 languages, Apache-2.0)** for multilingual accuracy with single-pass filler removal, or **`Kirinki-110M + Edit-14M` (`74 MB` Core ML / `76 MB` `.kbin`, English)** for `500×` speed, deterministic self-correction, and cross-platform deployment.
+**Kirinki** is an open-source SDK and family of compact on-device speech-to-text and dictation cleanup models for iPhone, iOS keyboard extensions, Android (`arm64-v8a` / `x86_64`), macOS, Linux, Python, ONNX, and WebAssembly, built by [Feanor Labs](https://huggingface.co/FeanorLabs) for [Auri](https://auri.ai). Choose between **`Kirinki-Global` (`135 MB` Core ML / `133 MB` `.kbin`, 12 languages, Apache-2.0)** for multilingual accuracy with single-pass filler removal, or **`Kirinki-110M v2 + Edit-14M` (`77 MB` Core ML / `76 MB` `.kbin`, English)** for `500×` speed, deterministic self-correction, and cross-platform deployment.
 
 [![Kirinki-Global HF](https://img.shields.io/badge/Kirinki--Global-135%20MB%20%C2%B7%2012%20Languages-0D9488?style=flat-square)](https://huggingface.co/FeanorLabs/Kirinki-Global)
-[![Kirinki-110M HF](https://img.shields.io/badge/Kirinki--110M-74%20MB%20%C2%B7%20English-0F766E?style=flat-square)](https://huggingface.co/FeanorLabs/Kirinki-110M)
+[![Kirinki-110M HF](https://img.shields.io/badge/Kirinki--110M%20v2-77%20MB%20%C2%B7%20English-0F766E?style=flat-square)](https://huggingface.co/FeanorLabs/Kirinki-110M)
 [![SwiftPM](https://img.shields.io/badge/SwiftPM-iOS%2017%2B%20%7C%20macOS%2014%2B-F05138?style=flat-square)](#1-swift-package-ios-ios-keyboard-extensions--macos)
 [![Android C++20/NEON](https://img.shields.io/badge/Android-C%2B%2B20%20NEON%20%7C%20Kotlin-3DDC84?style=flat-square)](#3-android-sdk--portable-c20--arm64-neon-runtime)
-[![Live WASM Demo](https://img.shields.io/badge/Live%20Demo-In--Browser%20WASM-4F46E5?style=flat-square)](https://huggingface.co/spaces/FeanorLabs/Kirinki-110M-Demo)
 
 ## Choose Your Model
 
@@ -17,11 +16,11 @@ Model weights live in separate Hugging Face repositories and download on demand.
 | Spec | [Kirinki-Global](https://huggingface.co/FeanorLabs/Kirinki-Global) | [Kirinki-110M + Edit-14M](https://huggingface.co/FeanorLabs/Kirinki-110M) |
 | :--- | :--- | :--- |
 | **Best for** | Multilingual apps (12 languages), pure Apache-2.0, single-pass filler removal | Ultra-small `500×` English dictation, deterministic self-correction, ONNX & browser WASM |
-| **Core ML / Portable `.kbin` download** | **135 MB** Core ML · **133 MB** `.kbin` ZIP (`139 MB` `.kbin`) | **74 MB** Core ML · **76 MB** `.kbin` ZIP (`82 MB` `.kbin`) |
+| **Core ML / Portable `.kbin` download** | **135 MB** Core ML · **133 MB** `.kbin` ZIP (`139 MB` `.kbin`) | **77.5 MB** (`73.9 MiB`) Core ML · **75.8 MB** `.kbin` ZIP (`82.3 MB` `.kbin`) |
 | **Languages** | 12: English, Spanish, French, German, Italian, Portuguese, Polish, Chinese, Japanese, Korean, Arabic, Vietnamese (auto-detect) | English |
-| **Formats** | Core ML, Portable `.kbin` v1 (Android/C++20 NEON), Hugging Face Safetensors (`transformers >= 5.27.0`) | Core ML, Portable `.kbin` v1 (Android/C++20 NEON), INT8 ONNX Runtime, NVIDIA NeMo, Safetensors, WebAssembly |
-| **Open ASR English (with LibriSpeech)** | **4.96%** (matches `2.51 GB` Parakeet v3 at `4.94%`, beats `3.09 GB` Whisper large-v3 at `6.04%`) | **6.72%** (beats `3.09 GB` Whisper large-v3 on SPGISpeech, AMI, and VoxPopuli) |
-| **Open ASR v1.18 English** | **6.27%** (beats Parakeet v3 `6.38%`, Qwen3-ASR `6.60%`, Whisper large-v3 `7.84%`) | 8.68% |
+| **Formats** | Core ML, Portable `.kbin` v1 (Android/C++20 NEON), Hugging Face Safetensors (`transformers >= 5.27.0`) | Core ML, Portable `.kbin` v1 (Android/C++20 NEON), INT8 ONNX Runtime, NVIDIA NeMo (`Kirinki-110M.nemo`), Safetensors, WebAssembly |
+| **Open ASR English (with LibriSpeech)** | **4.96%** (matches `2.51 GB` Parakeet v3 at `4.94%`, beats `3.09 GB` Whisper large-v3 at `6.04%`) | **6.72%** *(v1 Core ML ANE; beats `3.09 GB` Whisper large-v3 on SPGISpeech, AMI, and VoxPopuli)* |
+| **Open ASR v1.18 / v1.19 English** | **6.27%** (beats Parakeet v3 `6.38%`, Qwen3-ASR `6.60%`, Whisper large-v3 `7.84%`) | **7.84%** *(v2 official HF Jobs H200, `5,530×` RTFx; v1 H200: `8.17%`, v1 Core ML ANE: `8.68%`)* |
 | **12-language FLEURS avg** | **5.39%** (`0` empty transcripts across `8,897` clips) | — |
 | **Dictation cleanup (DisfluencySpeech)** | **9.10%** (`93%` of fillers removed in one pass) | **10.08%** (zero-hallucination word tagger + self-corrections in `1.1 ms`) |
 | **VoiceArena Dictation / Entity ASR** | **8.50%** / **14.56%** (`-25.8%` vs. 110M across 7 accents) | **8.69%** / 19.62% |
@@ -40,7 +39,7 @@ Add `https://github.com/Feanor-Labs/kirinki` in Xcode or `Package.swift`:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/Feanor-Labs/kirinki.git", from: "0.2.0")
+    .package(url: "https://github.com/Feanor-Labs/kirinki.git", from: "0.3.0")
 ]
 ```
 
@@ -61,7 +60,7 @@ let keyboardASR = try KirinkiGlobalTranscriber(
 )
 let kbResult = try keyboardASR.transcribe(samples: pcm16kSamples, language: nil, mode: .clean)
 
-// Kirinki-110M + Kirinki-Edit-14M (74 MB English stack, 507x on iPhone 15 Pro)
+// Kirinki-110M v2 + Kirinki-Edit-14M (77.5 MB English stack, 507x on iPhone 15 Pro)
 let enASR = try Kirinki110MTranscriber(bundleURL: en110MBundleURL)
 let enResult = try enASR.transcribe(wavURL: audioURL, mode: .clean) // or .verbatim (enResult.rawText always keeps raw output)
 ```
@@ -107,7 +106,7 @@ with KirinkiGlobalCoreMLTranscriber(download_coreml_bundle("global")) as asr_glo
     res = asr_global.transcribe_file(Path("sample.wav"), language=None, mode="clean")  # or mode="verbatim"
     print(res.text, f"({res.rtfx:.1f}x)")
 
-# Kirinki-110M + Kirinki-Edit-14M + number formatter (74 MB English)
+# Kirinki-110M v2 + Kirinki-Edit-14M + number formatter (77.5 MB English)
 asr_110m = Kirinki110MTranscriber(download_coreml_bundle("110m"))
 res_en = asr_110m.transcribe_file(Path("sample.wav"), clean=True, itn=True)  # clean=False keeps fillers
 print(res_en.text, f"({res_en.rtfx:.1f}x)")
@@ -118,7 +117,7 @@ print(res_en.text, f"({res_en.rtfx:.1f}x)")
 Both models run on Android (`arm64-v8a`, `x86_64`), Linux, and macOS through a **single zero-dependency C++20 / ARM64 NEON runtime (`cpp/`)** and a unified **Android Kotlin/JNI AAR (`android/`, `ai.feanorlabs:kirinki-android`)** with `0.0` weight difference vs. Core ML:
 
 - **Single shared `.kbin` v1 binary format:** Read-only `MAP_SHARED` `mmap` weights with pre-split ARM64 NEON LUTs (`vqtbl1q_u8`/`vqtbl4q_u8`) and runtime-dispatched FP16/DotProd kernels, built-in tied `embed`/`lm_head` offset aliasing, embedded vocabularies, and zero external runtime dependencies (`525 KB` stripped `arm64-v8a` / `516 KB` stripped `x86_64` `libkirinki_jni.so` with Android NDK r30, `c++_shared`).
-- **Single-repo-per-model distribution plan:** Portable archives live alongside Core ML under `portable/` in each model's existing Hugging Face repository—`portable/kirinki-global-v1.zip` (`133.23 MB` ZIP / `138.55 MB` `.kbin`) in `FeanorLabs/Kirinki-Global` and `portable/kirinki-110m-v1.zip` (`75.71 MB` ZIP / `82.32 MB` `.kbin`) in `FeanorLabs/Kirinki-110M`—downloaded on demand with SHA-256 verification.
+- **Single-repo-per-model distribution plan:** Portable archives live alongside Core ML under `portable/` in each model's existing Hugging Face repository—`portable/kirinki-global-v1.zip` (`133.23 MB` ZIP / `138.55 MB` `.kbin`) in `FeanorLabs/Kirinki-Global` and `portable/kirinki-110m-v2-719d142a0191ac46.zip` (`75.77 MB` ZIP / `82.32 MB` `kirinki-110m-v2.kbin`) in `FeanorLabs/Kirinki-110M`—downloaded on demand with SHA-256 verification. Legacy v1 archives (`kirinki-110m-coreml.zip` and `portable/kirinki-110m-v1.zip`) remain on Hub `main` untouched for `0.1.0`/`v0.2.0` SDK compatibility.
 - **Native CLI & C ABI (`cpp/include/kirinki.h`):**
   ```bash
   cmake -S cpp -B cpp/build -DCMAKE_BUILD_TYPE=Release
@@ -135,7 +134,7 @@ Both models run on Android (`arm64-v8a`, `x86_64`), Linux, and macOS through a *
   pip install "kirinki[transformers] @ git+https://github.com/Feanor-Labs/kirinki.git"
   kirinki transcribe sample.wav --model global --backend transformers --language auto --mode clean
   ```
-- **Kirinki-110M (ONNX, NeMo, Safetensors, WebAssembly):** Ships INT8 ONNX Runtime (`onnx/`), NVIDIA NeMo (`nemo/kirinki-110m.nemo`), and Hugging Face Safetensors (`pytorch_edit/`) on [`FeanorLabs/Kirinki-110M`](https://huggingface.co/FeanorLabs/Kirinki-110M), plus an in-browser WebAssembly demo at [`FeanorLabs/Kirinki-110M-Demo`](https://huggingface.co/spaces/FeanorLabs/Kirinki-110M-Demo).
+- **Kirinki-110M v2 (ONNX, NeMo, Safetensors):** Ships INT8 ONNX Runtime (`onnx/`), root FP16 STE-QAT NVIDIA NeMo (`Kirinki-110M.nemo`, `229.90 MB` / `219.25 MiB`), and Hugging Face Safetensors (`pytorch_edit/`) on [`FeanorLabs/Kirinki-110M`](https://huggingface.co/FeanorLabs/Kirinki-110M).
 
 See [`examples/swift_quickstart.swift`](examples/swift_quickstart.swift) and [`examples/python_quickstart.py`](examples/python_quickstart.py) for runnable scripts.
 
@@ -170,9 +169,9 @@ Across all `8,897` FLEURS test clips (`0` empty transcripts), Kirinki-Global ave
 
 ![English Accuracy on the Open ASR Leaderboard v1.18](assets/english_open_asr.png)
 
-On the **Open ASR Leaderboard (`v1.18`, `69,884` clips across 7 public English benchmarks)**, `Kirinki-Global` averages **`6.27%` WER**, beating `Parakeet TDT 0.6B v3`, `Qwen3-ASR-0.6B`, `Granite 5.0 470M`, `Whisper large-v3`, and `Whisper large-v3-turbo`. On the **Open ASR suite with LibriSpeech**, `Kirinki-Global` reaches **`4.96%`** (matching `2.51 GB` Parakeet v3 at `4.94%`) and `74 MB` `Kirinki-110M` reaches **`6.72%`** (beating `3.09 GB` Whisper large-v3 on SPGISpeech `2.61%` vs. `2.71%`, AMI `12.97%` vs. `13.63%`, and VoxPopuli `3.89%` vs. `4.53%`). Raw per-dataset JSON logs and scripts live in [`benchmarks/`](benchmarks/), and official Open ASR Leaderboard submissions are open in [PR #371](https://github.com/huggingface/open_asr_leaderboard/pull/371) (`Kirinki-Global`) and [PR #357](https://github.com/huggingface/open_asr_leaderboard/pull/357) (`Kirinki-110M`).
+On the **Open ASR Leaderboard (`v1.18` / `v1.19.1`, `69,884` clips across 7 public English benchmarks)**, `Kirinki-Global` averages **`6.27%` WER**, beating `Parakeet TDT 0.6B v3`, `Qwen3-ASR-0.6B`, `Granite 5.0 470M`, `Whisper large-v3`, and `Whisper large-v3-turbo`, while **`Kirinki-110M v2`** reaches **`7.84%` WER** at **`5,530×` pooled H200 RTFx** (official HF Jobs H200 verified on the FP16 STE-QAT `mixed-lut4-lut6`-exact encoder—`0.16 pp` below the `8.00%` Open ASR Pareto bar, `-0.33 pp` vs. v1 H200 `8.17%` and `-0.84 pp` vs. v1 Core ML ANE `8.68%`, matching `Whisper large-v3` and beating `Whisper large-v3-turbo`; plus `URGENT24-Clean` `6.40%` and `VoiceCodeBench` `7.77%` WER). On the **Open ASR suite with LibriSpeech**, `Kirinki-Global` reaches **`4.96%`** (matching `2.51 GB` Parakeet v3 at `4.94%`) and `Kirinki-110M v1` Core ML ANE reaches **`6.72%`** (beating `3.09 GB` Whisper large-v3 on SPGISpeech `2.61%` vs. `2.71%`, AMI `12.97%` vs. `13.63%`, and VoxPopuli `3.89%` vs. `4.53%`). Raw per-dataset JSON logs and scripts live in [`benchmarks/`](benchmarks/), and official Open ASR Leaderboard submissions are open in [PR #371](https://github.com/huggingface/open_asr_leaderboard/pull/371) (`Kirinki-Global`) and [PR #357](https://github.com/huggingface/open_asr_leaderboard/pull/357) (`Kirinki-110M`).
 
-| Model | Size | Languages | License | Open ASR v1.18 WER |
+| Model | Size | Languages | License | Open ASR v1.18 / v1.19 WER |
 | :--- | :---: | :---: | :---: | :---: |
 | Cohere Transcribe 2.0 Nano (base) | 887 MB | 14 | Apache-2.0 | **5.22%**³ |
 | Rumble-2-Flash | 1.02 GB | Multilingual | Apache-2.0 | 6.08% |
@@ -181,13 +180,14 @@ On the **Open ASR Leaderboard (`v1.18`, `69,884` clips across 7 public English b
 | Qwen3-ASR-0.6B | 1.88 GB | 52 | Apache-2.0 | 6.60% |
 | Granite 5.0 470M | 946 MB | 7 | Apache-2.0 | 6.84% |
 | Whisper large-v3 | 3.09 GB | 99 | MIT | 7.84% |
+| **Kirinki-110M v2 + Edit-14M** | **77.5 MB** | **1 (English)** | **CC BY 4.0 / Apache-2.0** | **7.84%**⁴ |
 | Whisper large-v3-turbo | 1.62 GB | 99 | MIT | 8.39% |
-| **Kirinki-110M + Edit-14M** | **74 MB** | **1 (English)** | **CC BY 4.0 / Apache-2.0** | 8.68% |
 
 ³ `5.57%` when evaluated under the same uniform verbatim settings as Kirinki-Global (`5.22%` on Cohere's model card).
+⁴ `Kirinki-110M v2` official HF Jobs H200 `v1.19.1` 7-set WER (`7.84%`, `5,530×` pooled H200 RTFx: `AMI 10.28%`, `E22 8.90%`, `GigaSpeech 8.56%`, `SPGISpeech 3.05%`, `URGENT24 14.52%`, `Monsoon 5.52%`, `VoxPopuli 4.03%`; plus `URGENT24-Clean 6.40%` and `VoiceCodeBench 7.77%` WER) is verified on the root FP16 STE-QAT `Kirinki-110M.nemo` checkpoint whose `101` `lut4` + `72` `lut6` encoder weights are bit-exact (`0.0` max diff) with the Core ML `Preprocessor.mlmodelc` export (`Kirinki-110M v1` scored `8.17%` on H200 NeMo and `8.68%` on Core ML ANE).
 
 <details>
-<summary>Open ASR suite with LibriSpeech (4.96% Kirinki-Global · 6.72% Kirinki-110M)</summary>
+<summary>Open ASR suite with LibriSpeech (4.96% Kirinki-Global · 6.72% Kirinki-110M v1 Core ML)</summary>
 
 | Model | Size | Languages | License | Avg WER |
 | :--- | :---: | :---: | :---: | :---: |
@@ -198,12 +198,12 @@ On the **Open ASR Leaderboard (`v1.18`, `69,884` clips across 7 public English b
 | **Kirinki-Global** | **135 MB** | **12** | **Apache-2.0** | 4.96% |
 | Whisper large-v3 | 3.09 GB | 99 | MIT | 6.04% |
 | Whisper large-v3-turbo | 1.62 GB | 99 | MIT | 6.58% |
-| **Kirinki-110M + Edit-14M** | **74 MB** | **1 (English)** | **CC BY 4.0 / Apache-2.0** | 6.72% |
-| Moonshine v2 Medium⁴ | 269 MB | 1 (English) | MIT | 7.18% |
-| Moonshine v2 Small⁴ | 143 MB | 1 (English) | MIT | 8.42% |
-| Moonshine v2 Tiny⁴ | 45 MB | 1 (English) | MIT | 12.85% |
+| **Kirinki-110M v1 + Edit-14M** | **74.2 MiB** | **1 (English)** | **CC BY 4.0 / Apache-2.0** | 6.72% |
+| Moonshine v2 Medium⁵ | 269 MB | 1 (English) | MIT | 7.18% |
+| Moonshine v2 Small⁵ | 143 MB | 1 (English) | MIT | 8.42% |
+| Moonshine v2 Tiny⁵ | 45 MB | 1 (English) | MIT | 12.85% |
 
-⁴ Moonshine v2 scores come from its official model cards on older uncleaned transcripts and are not directly comparable to the cleaned splits above.
+⁵ Moonshine v2 scores come from its official model cards on older uncleaned transcripts and are not directly comparable to the cleaned splits above.
 
 </details>
 

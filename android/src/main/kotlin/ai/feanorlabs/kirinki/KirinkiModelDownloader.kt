@@ -315,7 +315,7 @@ class KirinkiModelDownloader @JvmOverloads constructor(
                     connectTimeout = CONNECT_TIMEOUT_MS
                     readTimeout = READ_TIMEOUT_MS
                     requestMethod = "GET"
-                    setRequestProperty("User-Agent", "kirinki-android/0.2.0")
+                    setRequestProperty("User-Agent", "kirinki-android/0.3.0")
                 }
                 val code = conn.responseCode
                 if (code in 300..399) {

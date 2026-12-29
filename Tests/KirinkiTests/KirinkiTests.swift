@@ -7,6 +7,11 @@ final class KirinkiTests: XCTestCase {
     func testModelRegistryAndCore12Metadata() {
         XCTAssertEqual(KirinkiModel.en110M.huggingFaceRepoID, "FeanorLabs/Kirinki-110M")
         XCTAssertEqual(KirinkiModel.global.huggingFaceRepoID, "FeanorLabs/Kirinki-Global")
+        XCTAssertEqual(KirinkiModel.en110M.coreMLArchivePath, "coreml/kirinki-110m-v2-f88fb40a6f1ae65e.zip")
+        XCTAssertEqual(
+            KirinkiModel.en110M.coreMLArchiveSHA256,
+            "f88fb40a6f1ae65eb5055b1cb0bf6b2566b343563fee6aa478f9ee2fc66bd355"
+        )
         XCTAssertEqual(KirinkiModel.en110M.coreMLArchiveSHA256.count, 64)
         XCTAssertEqual(KirinkiModel.global.coreMLArchiveSHA256.count, 64)
         XCTAssertEqual(Core12Language.allCases.count, 12)

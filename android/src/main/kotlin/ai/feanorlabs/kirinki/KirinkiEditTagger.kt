@@ -9,7 +9,7 @@ import java.util.concurrent.atomic.AtomicLong
  * fillers, stutters, and self-corrections with zero hallucination.
  *
  * Mirrors Swift's `KirinkiEditTagger` and Python's `KirinkiEditCoreML` 1:1.
- * Can open either the combined `kirinki-110m-v1.kbin` (demand-paging ONLY `edit.*` weights
+ * Can open either the combined `kirinki-110m-v2.kbin` (demand-paging ONLY `edit.*` weights
  * via `mmap` without touching ASR pages) or a standalone `kirinki-edit-14m-v1.kbin`.
  */
 class KirinkiEditTagger internal constructor(
@@ -28,7 +28,7 @@ class KirinkiEditTagger internal constructor(
         get() = handleRef.get() == 0L
 
     /**
-     * Loads Kirinki-Edit-14M from `kirinki-110m-v1.kbin`, `kirinki-edit-14m-v1.kbin`,
+     * Loads Kirinki-Edit-14M from `kirinki-110m-v2.kbin`, `kirinki-edit-14m-v1.kbin`,
      * or a directory containing either file.
      */
     @JvmOverloads
