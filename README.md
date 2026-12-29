@@ -52,7 +52,7 @@ let globalASR = try await KirinkiGlobalTranscriber.load(
     bundleURL: globalBundleURL,
     profile: .mainAppAutomatic
 )
-let globalResult = try globalASR.transcribe(wavURL: audioURL, language: nil, mode: .clean)
+let globalResult = try globalASR.transcribe(wavURL: audioURL, language: nil, mode: .clean) // or .verbatim to keep fillers
 
 // Kirinki-Global — iOS keyboard extension (resident 5-second CPU profile, 56 MB peak RAM)
 let keyboardASR = try KirinkiGlobalTranscriber(
@@ -63,7 +63,7 @@ let kbResult = try keyboardASR.transcribe(samples: pcm16kSamples, language: nil,
 
 // Kirinki-110M + Kirinki-Edit-14M (74 MB English stack, 507x on iPhone 15 Pro)
 let enASR = try Kirinki110MTranscriber(bundleURL: en110MBundleURL)
-let enResult = try enASR.transcribe(wavURL: audioURL, mode: .clean)
+let enResult = try enASR.transcribe(wavURL: audioURL, mode: .clean) // or .verbatim (enResult.rawText always keeps raw output)
 ```
 
 ### 2. Python CLI & Core ML SDK (macOS Apple Silicon)
@@ -80,6 +80,9 @@ kirinki models
 
 # Kirinki-Global: 12 languages, auto-detect, single-pass Clean filler removal
 kirinki transcribe sample.wav --model global --language auto --mode clean
+
+# Keep spoken fillers verbatim ("um", "uh", false starts) in either model
+kirinki transcribe sample.wav --model global --language auto --mode verbatim
 
 # Kirinki-Global in 5-second CPU keyboard profile
 kirinki transcribe sample.wav --model global --keyboard-mode --mode clean
@@ -101,12 +104,12 @@ from kirinki.global_coreml import KirinkiGlobalCoreMLTranscriber
 
 # Kirinki-Global (135 MB, 12 languages + Clean / Verbatim)
 with KirinkiGlobalCoreMLTranscriber(download_coreml_bundle("global")) as asr_global:
-    res = asr_global.transcribe_file(Path("sample.wav"), language=None, mode="clean")
+    res = asr_global.transcribe_file(Path("sample.wav"), language=None, mode="clean")  # or mode="verbatim"
     print(res.text, f"({res.rtfx:.1f}x)")
 
 # Kirinki-110M + Kirinki-Edit-14M + number formatter (74 MB English)
 asr_110m = Kirinki110MTranscriber(download_coreml_bundle("110m"))
-res_en = asr_110m.transcribe_file(Path("sample.wav"), clean=True, itn=True)
+res_en = asr_110m.transcribe_file(Path("sample.wav"), clean=True, itn=True)  # clean=False keeps fillers
 print(res_en.text, f"({res_en.rtfx:.1f}x)")
 ```
 
@@ -121,7 +124,7 @@ Both models run on Android (`arm64-v8a`, `x86_64`), Linux, and macOS through a *
   cmake -S cpp -B cpp/build -DCMAKE_BUILD_TYPE=Release
   cmake --build cpp/build -j
   ctest --test-dir cpp/build --output-on-failure
-  ./cpp/build/kirinki_cli --model global --kbin kirinki-global-v1.kbin --wav sample.wav --mode clean
+  ./cpp/build/kirinki_cli --model global --kbin kirinki-global-v1.kbin --wav sample.wav --mode clean  # or --mode verbatim
   ```
 - See [`docs/android-deployment.md`](docs/android-deployment.md) for Kotlin/Gradle integration, `InputMethodService` keyboard `lmkd` guidance, `Core12LanguageIdentifier` / ML Kit hooks, and verified ARM64 CPU telemetry, and [`docs/portable-kbin-spec.md`](docs/portable-kbin-spec.md) for the `.kbin` v1 binary format and C ABI specification.
 
@@ -210,8 +213,8 @@ On the **Open ASR Leaderboard (`v1.18`, `69,884` clips across 7 public English b
 
 Both models clean spoken disfluencies offline on-device without calling an LLM:
 
-- **`Kirinki-Global` (Clean mode):** Strips **`93%` of spoken fillers** ("um", "uh", "you know", "I mean") and word stutters in a single decoding pass for **`9.10%` strict WER** on `DisfluencySpeech` (`250` conversational clips, where leftover fillers count as errors). Switch to Verbatim mode (`2.82%` WER) with a single parameter.
-- **`Kirinki-110M + Kirinki-Edit-14M`:** Chains `Kirinki-110M` into a `6.8 MB` 4-bit word-edit tagger (`1.1 ms` on Neural Engine) plus our deterministic English number formatter (`OfflineITNFormatter`, `0 MB`). Because `Kirinki-Edit-14M` only assigns word-level delete/keep/casing/punctuation tags, it removes multi-word self-corrections (`"build 4.2, wait, no, 4.3"` -> `"build 4.3"`) with **zero hallucination** and reaches **`10.08%` strict WER** on `DisfluencySpeech` (cutting `2.78 pp` vs. `12.86%` raw ASR).
+- **`Kirinki-Global` (Clean / Verbatim modes):** Clean mode strips **`93%` of spoken fillers** ("um", "uh", "you know", "I mean") and single-word stutters in a single decoding pass for **`9.10%` strict WER** on `DisfluencySpeech` (`250` conversational clips, where leftover fillers count as errors). To keep spoken fillers verbatim (`2.82%` WER, `0.945` filler F1), pass `mode: .verbatim` (Swift), `TranscriptMode.VERBATIM` (Android/Kotlin), `mode="verbatim"` / `--mode verbatim` (Python & CLI), or `KIRINKI_MODE_VERBATIM` (C/C++). Clean mode does not rewrite multi-word self-corrections (*"Let's meet Thursday, sorry, Friday"*); for English multi-word revisions, use `Kirinki-110M + Edit-14M` or chain the standalone `KirinkiEditTagger` (`6.8 MB`, `1.1 ms`) onto `Kirinki-Global`'s English output.
+- **`Kirinki-110M + Kirinki-Edit-14M`:** Chains `Kirinki-110M` into a `6.8 MB` 4-bit word-edit tagger (`1.1 ms` on Neural Engine) plus our deterministic English number formatter (`OfflineITNFormatter`, `0 MB`). Because `Kirinki-Edit-14M` only assigns word-level delete/keep/casing/punctuation tags, it removes multi-word self-corrections (`"build 4.2, wait, no, 4.3"` -> `"build 4.3"`) with **zero hallucination** and reaches **`10.08%` strict WER** on `DisfluencySpeech` (cutting `2.78 pp` vs. `12.86%` raw ASR). Pass `mode: .verbatim` (Swift), `TranscriptMode.VERBATIM` (Android/Kotlin), `clean=False` / `--mode verbatim` (Python & CLI), or `KIRINKI_MODE_VERBATIM` (C/C++) to skip the edit pass and keep fillers verbatim.
 
 ![Kirinki-110M Three-Stage Zero-Hallucination Pipeline](assets/kirinki_pipeline_architecture.png)
 
