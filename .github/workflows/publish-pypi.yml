@@ -16,7 +16,7 @@ jobs:
       - name: Verify package metadata
         run: |
           uvx twine check dist/*
-          uv run --with dist/*.whl kirinki models
+          uv run --no-project --isolated --with dist/*.whl kirinki models
       - uses: actions/upload-artifact@v4
         with:
           name: kirinki-python-dist

@@ -129,7 +129,7 @@ Both models run on Android (`arm64-v8a`, `x86_64`), Linux, and macOS through a *
 
 ### 4. Other Cross-Platform Backends (CUDA, ONNX, WebAssembly)
 
-- **Kirinki-Global (`transformers >= 5.27.0`):** Ships exact FP16 quantized centroids in `model.safetensors` (`887 MB`) on [`FeanorLabs/Kirinki-Global`](https://huggingface.co/FeanorLabs/Kirinki-Global):
+- **Kirinki-Global** requires Python 3.11 or later for the optional Transformers backend (`transformers >= 5.27.0`). The base SDK supports Python 3.10. [FeanorLabs/Kirinki-Global](https://huggingface.co/FeanorLabs/Kirinki-Global) provides the exact FP16 quantized centroids in `model.safetensors` (`887 MB`).
   ```bash
   pip install "kirinki[transformers] @ git+https://github.com/Feanor-Labs/kirinki.git"
   kirinki transcribe sample.wav --model global --backend transformers --language auto --mode clean
