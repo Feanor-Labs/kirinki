@@ -1,0 +1,6 @@
+jdk:
+  - openjdk17
+before_install:
+  - yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "ndk;27.2.12479018" "cmake;3.22.1" || true
+install:
+  - ./gradlew -p android publishToMavenLocal

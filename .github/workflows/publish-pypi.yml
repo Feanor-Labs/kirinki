@@ -1,0 +1,38 @@
+name: Publish Kirinki to PyPI
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - name: Build sdist and wheel
+        run: uv build --out-dir dist
+      - name: Verify package metadata
+        run: |
+          uvx twine check dist/*
+          uv run --with dist/*.whl kirinki models
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kirinki-python-dist
+          path: dist/
+
+  publish-pypi:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/p/kirinki
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: kirinki-python-dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1

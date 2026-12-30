@@ -2,6 +2,7 @@ plugins {
     id("com.android.library") version "8.13.0"
     id("org.jetbrains.kotlin.android") version "2.0.21"
     id("maven-publish")
+    id("signing")
 }
 
 group = "ai.feanorlabs"
@@ -65,6 +66,7 @@ android {
     publishing {
         singleVariant("release") {
             withSourcesJar()
+            withJavadocJar()
         }
     }
 }
@@ -97,7 +99,37 @@ publishing {
                         url.set("https://www.apache.org/licenses/LICENSE-2.0.txt")
                     }
                 }
+                developers {
+                    developer {
+                        id.set("maxgrev")
+                        name.set("Max Grev")
+                        organization.set("Feanor Labs")
+                        organizationUrl.set("https://feanorlabs.com")
+                    }
+                }
+                scm {
+                    connection.set("scm:git:git://github.com/Feanor-Labs/kirinki.git")
+                    developerConnection.set("scm:git:ssh://github.com:Feanor-Labs/kirinki.git")
+                    url.set("https://github.com/Feanor-Labs/kirinki")
+                }
             }
         }
+    }
+
+    repositories {
+        maven {
+            name = "Staging"
+            url = uri(layout.buildDirectory.dir("staging-deploy"))
+        }
+    }
+}
+
+signing {
+    val signingKey = providers.gradleProperty("signingInMemoryKey").orNull
+    val signingPassword = providers.gradleProperty("signingInMemoryKeyPassword").orNull
+    isRequired = !signingKey.isNullOrBlank()
+    if (!signingKey.isNullOrBlank()) {
+        useInMemoryPgpKeys(signingKey, signingPassword ?: "")
+        sign(publishing.publications["release"])
     }
 }
