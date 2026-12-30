@@ -105,11 +105,13 @@ class KirinkiModelDownloader @JvmOverloads constructor(
 
         val tempArchive = File(modelDir, "${model.key}.download.tmp")
         var actualDigest: String? = null
+        var succeededUrl: String? = null
         var lastError: Throwable? = null
 
         for (url in candidateUrls) {
             try {
                 actualDigest = downloadToFileWithSha256(url, tempArchive, progressListener)
+                succeededUrl = url
                 break
             } catch (e: IOException) {
                 lastError = e
@@ -122,6 +124,21 @@ class KirinkiModelDownloader @JvmOverloads constructor(
                 "Failed to download ${model.portableArchivePath} from $candidateUrls",
                 lastError,
             )
+
+        // Best-effort fetch of Hugging Face root config.json so HF Hub counts portable downloads.
+        succeededUrl?.let(::deriveHuggingFaceConfigUrl)?.let { configUrl ->
+            try {
+                val (cfgStream, _) = transport.open(configUrl)
+                cfgStream.use { input ->
+                    val sink = ByteArray(4096)
+                    while (input.read(sink) >= 0) {
+                        // Drain small config.json response cleanly
+                    }
+                }
+            } catch (_: Exception) {
+                // Non-fatal: archive already downloaded cleanly
+            }
+        }
 
         if (verifySha256 && normalizedExpected.isNotEmpty() && digest != normalizedExpected) {
             tempArchive.delete()
@@ -290,6 +307,16 @@ class KirinkiModelDownloader @JvmOverloads constructor(
                     zis.closeEntry()
                 }
             }
+        }
+
+        internal fun deriveHuggingFaceConfigUrl(archiveUrl: String): String? {
+            if (!archiveUrl.startsWith("https://huggingface.co/")) return null
+            val marker = "/resolve/"
+            val idx = archiveUrl.indexOf(marker)
+            if (idx < 0) return null
+            val revEnd = archiveUrl.indexOf('/', idx + marker.length)
+            if (revEnd < 0) return null
+            return archiveUrl.substring(0, revEnd + 1) + "config.json"
         }
 
         internal fun findKbinFile(root: File, preferredName: String): File? {

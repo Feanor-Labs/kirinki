@@ -42,6 +42,16 @@ public enum KirinkiModel: String, CaseIterable, Codable, Sendable {
         case .global: return "Apache-2.0"
         }
     }
+
+    /// Direct Hugging Face download URL for the Core ML ZIP archive.
+    public func coreMLArchiveURL(revision: String = "main") -> URL {
+        URL(string: "https://huggingface.co/\(huggingFaceRepoID)/resolve/\(revision)/\(coreMLArchivePath)")!
+    }
+
+    /// Companion `config.json` URL (fetch alongside the archive so Hugging Face tracks downloads).
+    public func huggingFaceConfigURL(revision: String = "main") -> URL {
+        URL(string: "https://huggingface.co/\(huggingFaceRepoID)/resolve/\(revision)/config.json")!
+    }
 }
 
 /// Primary 12 shipping languages (`core12`) supported by Kirinki-Global.

@@ -276,6 +276,15 @@ def download_portable_bundle(
                 cache_dir=str(root / "hf_cache"),
                 **dl_kwargs,
             )
+            try:
+                hf_hub_download(
+                    repo_id=repo_id,
+                    filename="config.json",
+                    cache_dir=str(root / "hf_cache"),
+                    **dl_kwargs,
+                )
+            except HfHubHTTPError:
+                pass
             zip_local = Path(downloaded)
             break
         except HfHubHTTPError as exc:

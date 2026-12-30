@@ -74,18 +74,23 @@ def test_download_revision_forwarding(tmp_path: Path) -> None:
     fake_zip = tmp_path / "portable.zip"
     with zipfile.ZipFile(fake_zip, "w") as zf:
         zf.writestr("kirinki-110m-v2.kbin", b"KBIN" + b"\x00" * 124)
+    fake_cfg = tmp_path / "config.json"
+    fake_cfg.write_text('{"model_type": "test"}\n', encoding="utf-8")
 
-    seen_revisions: list[str | None] = []
+    seen_calls: list[tuple[str, str, str | None]] = []
 
     def fake_hf_hub_download(*, repo_id: str, filename: str, cache_dir: str, revision: str | None = None) -> str:
-        seen_revisions.append(revision)
-        return str(fake_zip)
+        seen_calls.append((repo_id, filename, revision))
+        return str(fake_cfg if filename == "config.json" else fake_zip)
 
     with patch("huggingface_hub.hf_hub_download", side_effect=fake_hf_hub_download):
         kbin = download_portable_bundle("110m", cache_dir=tmp_path / "cache", verify_sha256=False, revision="v2.0")
 
     assert kbin.name == "kirinki-110m-v2.kbin"
-    assert seen_revisions == ["v2.0"]
+    assert seen_calls == [
+        ("FeanorLabs/Kirinki-110M", "portable/kirinki-110m-v2-719d142a0191ac46.zip", "v2.0"),
+        ("FeanorLabs/Kirinki-110M", "config.json", "v2.0"),
+    ]
 
 
 def test_cli_models_and_itn_edit(capsys) -> None:
@@ -119,7 +124,10 @@ def test_download_portable_bundle_caches_and_validates(tmp_path: Path) -> None:
     assert kbin_path == kbin_path_cached
     assert kbin_path.name == "kirinki-global-v1.kbin"
     assert kbin_path.read_bytes().startswith(b"KBIN")
-    assert calls == [("FeanorLabs/Kirinki-Global", "portable/kirinki-global-v1.zip")]
+    assert calls == [
+        ("FeanorLabs/Kirinki-Global", "portable/kirinki-global-v1.zip"),
+        ("FeanorLabs/Kirinki-Global", "config.json"),
+    ]
 
     # Checksum mismatch raises ValueError when verify_sha256=True.
     with patch("huggingface_hub.hf_hub_download", side_effect=fake_hf_hub_download):

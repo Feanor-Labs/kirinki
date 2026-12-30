@@ -155,6 +155,44 @@ class KirinkiModelsAndDownloaderTest {
         }
     }
 
+    @Test
+    fun testDownloaderFetchesHuggingFaceConfigJson() {
+        val tmpDir = Files.createTempDirectory("kirinki-dl-hf-cfg").toFile()
+        try {
+            val zipBytes = createZipBytes(mapOf("kirinki-global-v1.kbin" to "KBIN".toByteArray()))
+            val expectedSha = sha256Hex(zipBytes)
+            val seen = ArrayList<String>()
+            val downloader = KirinkiModelDownloader { url ->
+                seen.add(url)
+                if (url.endsWith("/config.json")) {
+                    ByteArrayInputStream("{\"model_type\":\"cohere_asr_v2\"}".toByteArray()) to 29L
+                } else {
+                    ByteArrayInputStream(zipBytes) to zipBytes.size.toLong()
+                }
+            }
+
+            val res = downloader.ensureDownloaded(
+                model = KirinkiModel.GLOBAL,
+                cacheRoot = tmpDir,
+                expectedSha256 = expectedSha,
+                verifySha256 = true,
+                candidateUrls = listOf(
+                    "https://huggingface.co/FeanorLabs/Kirinki-Global/resolve/main/portable/kirinki-global-v1.zip",
+                ),
+            )
+            assertTrue(res.downloadedFresh)
+            assertEquals(
+                listOf(
+                    "https://huggingface.co/FeanorLabs/Kirinki-Global/resolve/main/portable/kirinki-global-v1.zip",
+                    "https://huggingface.co/FeanorLabs/Kirinki-Global/resolve/main/config.json",
+                ),
+                seen,
+            )
+        } finally {
+            tmpDir.deleteRecursively()
+        }
+    }
+
     private fun createZipBytes(entries: Map<String, ByteArray>): ByteArray {
         val baos = ByteArrayOutputStream()
         ZipOutputStream(baos).use { zos ->
